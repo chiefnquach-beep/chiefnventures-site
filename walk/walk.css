@@ -108,7 +108,7 @@ button{font:700 var(--t3)/20px var(--f);min-height:44px;padding:8px 14px;border:
 /* the glass bar sits over the ground, out of the way */
 #dock{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;inset:auto 12px 12px;display:flex;align-items:center;gap:16px;padding:0 6px;color:#fff;border-radius:16px;background:linear-gradient(#ffffff2e,#ffffff0a 45%),#10161e80;border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff1a,0 4px 18px #0004;-webkit-backdrop-filter:blur(9px) saturate(1.4);backdrop-filter:blur(9px) saturate(1.4)}
 #dock select,#dock button{min-height:44px;border:0;background:none;color:#fff;border-radius:12px;padding:6px 8px;cursor:pointer}
-#dock select{font:700 var(--t3)/20px var(--f);flex:none;max-width:60%}#dock option{color:#111;background:#fff;font-weight:400}
+#dock select{font:700 var(--t3)/20px var(--f);flex:none;max-width:60%}#dock :is(option,optgroup){color:#111;background:#fff;font-weight:400}
 #dock button{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
 #dock :focus-visible{outline:2px solid #fff;outline-offset:-2px}
 #ns{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
