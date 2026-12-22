@@ -3,101 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: data:; connect-src https://urkvmbesasulngyugoas.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>ChiefnVentures LLC</title>
-<meta name="description" content="ChiefnVentures LLC is the company behind bytie, a game that teaches you to write prompts that work.">
-<meta name="theme-color" content="#f6f4ee">
+<title>ChiefnVentures</title>
+<meta name="description" content="Walk through every venture under ChiefnVentures LLC: a small side scrolling game in twelve stages.">
+<meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/walk/walk.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap bar">
-    <a class="name" href="/" aria-current="page">ChiefnVentures LLC</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#company">Company</a></li>
-        <li><a href="#bytie">bytie</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="privacy/">Privacy</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-<main id="main">
-  <section class="wrap intro">
-    <h1>The company behind bytie.</h1>
-    <p class="lead">bytie is a game that teaches you to write prompts that work. It is for people new to AI.</p>
-  </section>
-  <section class="wrap row" id="company" aria-labelledby="h-company">
-    <h2 id="h-company">Company</h2>
-    <div class="body">
-      <p>ChiefnVentures LLC was formed in 2022. It makes and publishes bytie.</p>
-      <p>Questions about bytie, this website or your data come to us. The addresses are under <a href="#contact">Contact</a>.</p>
-    </div>
-  </section>
-  <section class="wrap row" id="bytie" aria-labelledby="h-bytie">
-    <h2 id="h-bytie">bytie</h2>
-    <div class="body">
-      <dl>
-        <div>
-          <dt>What it is</dt>
-          <dd>A game for learning to write prompts. A prompt is what you type to an AI tool to tell it what you want. A small companion levels up as you do.</dd>
-        </div>
-        <div>
-          <dt>How it works</dt>
-          <dd>Lessons and practice questions are free. Longer written answers and projects are graded by Claude, Anthropic's AI model. That grading is free in the first level and needs a one-time purchase after it. There is no subscription.</dd>
-        </div>
-        <div>
-          <dt>Time</dt>
-          <dd>It is built for 30 minutes a day.</dd>
-        </div>
-        <div>
-          <dt>Guest and offline</dt>
-          <dd>You can use the lessons and practice questions as a guest, and they work offline.</dd>
-        </div>
-        <div>
-          <dt>Exam prep</dt>
-          <dd>bytie also covers the prep for a Claude certification exam.</dd>
-        </div>
-        <div>
-          <dt>Availability</dt>
-          <dd>bytie is in testing. The iPhone app is on its way.</dd>
-        </div>
-      </dl>
-      <p class="more"><a href="https://bytie.ai" rel="noopener noreferrer">Join the waitlist at bytie.ai</a></p>
-    </div>
-    <figure class="shots">
-      <div class="set">
-        <img src="img/bytie-lesson.webp" width="520" height="1125" loading="lazy" decoding="async" alt="bytie lesson question on a phone: four answer choices with the right one marked, and under them the word correct with a short explanation and its source.">
-        <img src="img/bytie-home.webp" width="520" height="1125" loading="lazy" decoding="async" alt="bytie home screen on a phone: a key to start gate 1 lesson 1, the small pixel companion with its progress bar, three daily goals and the list of gates.">
-      </div>
-      <figcaption>bytie in testing. Screens may change.</figcaption>
-    </figure>
-  </section>
-  <section class="wrap row" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Contact</h2>
-    <div class="body">
-      <dl>
-        <div>
-          <dt>General questions</dt>
-          <dd><a href="mailto:hello@chiefnventures.com">hello@chiefnventures.com</a></dd>
-        </div>
-        <div>
-          <dt>Privacy requests</dt>
-          <dd><a href="mailto:privacy@chiefnventures.com">privacy@chiefnventures.com</a></dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <p>&copy; 2026 ChiefnVentures LLC. <a href="privacy/">Privacy</a></p>
-    <p>bytie is not made, issued or endorsed by Anthropic, and it does not issue certificates. Claude is a trademark of Anthropic, PBC.</p>
-  </div>
-</footer>
+<header><h1>ChiefnVentures</h1><p id="keys">Arrows To Walk, Space To Jump, Up To Open</p><button type="button" id="snd" aria-pressed="false">Sound: Off</button></header>
+<div id="stage" tabindex="0" role="application" aria-label="Side scrolling walk through the ventures. The same stages are in the menu at the bottom of the screen.">
+<canvas id="c"></canvas><p id="sr" aria-live="polite"></p>
+<section id="win" hidden aria-live="polite"><h2><span id="wt"></span><button id="wx" type="button" aria-label="Close">X</button></h2><div id="wb"></div></section>
+<div id="dock"><select id="jt" aria-label="Where you are. Pick a stage to jump to it"></select><p id="ns"></p><button type="button" id="bo"><canvas id="ds" aria-hidden="true"></canvas><span id="mt"></span></button></div>
+</div>
+<div id="pad"><button type="button" data-k="l">Left</button><button type="button" data-k="r">Right</button><button type="button" data-k="j">Jump</button><button type="button" data-k="o">Open</button></div>
+<dialog id="booth" aria-labelledby="bh"><div class="bd">
+<div class="tp"><h2 id="bh">DJ Booth</h2><button id="bx" type="button" aria-label="Close">X</button></div>
+<div class="dk"><button type="button" class="pl" id="d0" aria-label="Scratch Deck A"><canvas width="44" height="44"></canvas></button><div id="lcd"><b>92 BPM</b><span id="l2" aria-live="polite"></span><div id="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" class="pl" id="d1" aria-label="Scratch Deck B"><canvas width="44" height="44"></canvas></button></div>
+<div id="pads"></div>
+<div class="fx"><button type="button" id="pp">Stop</button><button type="button" id="md">Tap Mode</button><button type="button" id="dr">Drop</button><button type="button" id="ec">Echo</button></div>
+<label class="xf" id="fd"><i></i><input type="range" id="xf" min="0" max="100" value="50" aria-label="Fader, Beat To Tune"><b>Beat</b><b>Tune</b></label>
+</div></dialog>
+<dialog id="guest" aria-labelledby="gt"><h2><span id="gt">Guestbook</span><button id="gx" type="button" aria-label="Close">X</button></h2>
+<div class="gb"><div class="ge">
+<canvas id="gc" width="208" height="104" role="img" aria-label="Your tag on the wall"></canvas>
+<p id="gh">Tap A Letter To Pick It, Drag To Move It</p>
+<div class="g2"><label>Your Tag<input id="gn" maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" value="Your Name"></label><label>Message<input id="gm" maxlength="60" autocomplete="off" placeholder="Optional"></label></div>
+<div class="row" id="gy" role="group" aria-label="Style"></div>
+<div class="row" id="gp" role="group" aria-label="Color"></div>
+<div class="g2"><label>Size<input type="range" id="gz" min="50" max="160" value="100"></label><label>Tilt<input type="range" id="gr" min="-45" max="45" value="0"></label></div>
+<div class="row"><button type="button" id="gw">On Brick</button><button type="button" id="gq">Shuffle</button><button type="button" id="gk">Spray It</button></div>
+</div>
+<p id="gn2" role="status"></p>
+<h3 id="gl"></h3><div id="ga"></div>
+</div></dialog>
+<footer><p>ChiefnVentures LLC</p><p><a href="mailto:hello@chiefnventures.com">hello@chiefnventures.com</a><a href="/company/">Company</a><a href="/privacy/">Privacy</a></p></footer>
+<noscript><p>The walk needs JavaScript. <a href="/company/">The company page</a> works without it.</p></noscript>
+<script src="/walk/walk.js"></script>
 </body>
 </html>
