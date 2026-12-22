@@ -2,7 +2,7 @@
 
 The website of ChiefnVentures LLC, for chiefnventures.com. Hosted on GitHub Pages from `main`: a push is live in about a minute.
 
-- `index.html`, `walk/`: the walkthrough, a side scrolling game in twelve stages. `walk/walk.js` holds the stages (`Z`), their drawings (`D`), the shelf items (`IT`), the clickable bits of lore (`LO`), the movie player (`FILM`), the pop ups, the final boss (`boss`, `fight`), the TV game (`pong`), the DJ booth and the guestbook
+- `index.html`, `walk/`: the walkthrough, a side scrolling game in twelve stages. `walk/walk.js` holds the stages (`Z`), their drawings (`D`), the shelf items (`IT`), the clickable bits of lore (`LO`), the pop ups, the final boss (`boss`, `fight`), the TV game (`pong`), the DJ booth and the guestbook
 - `company/index.html`: company, bytie, contact in plain HTML. It works without JavaScript. Keep it linked from the home page
 - `privacy/index.html`: the privacy notice for this site
 - `404.html`: the page shown for an address that does not exist
