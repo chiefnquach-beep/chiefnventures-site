@@ -47,6 +47,14 @@
   src: url(vt323.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* registered as colours so a change of stage can fade them */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#c0c0c0}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#000}
+@property --link{syntax:'<color>';inherits:true;initial-value:#0000ee}
+@property --box{syntax:'<color>';inherits:true;initial-value:#fff}
+@property --edge{syntax:'<color>';inherits:true;initial-value:#808080}
+@property --on{syntax:'<color>';inherits:true;initial-value:#000080}
+@property --onink{syntax:'<color>';inherits:true;initial-value:#fff}
 /* --k evens out how large each typeface looks, so every stage shares the same three sizes */
 :root{color-scheme:light;--bg:#c0c0c0;--ink:#000;--link:#0000ee;--box:#fff;--edge:#808080;--f:"Times New Roman",Times,serif;--r:0;--on:#000080;--onink:#fff;--k:1.15;--t1:calc(28px*var(--k));--t2:calc(20px*var(--k));--t3:calc(16px*var(--k))}
 [data-z="1"]{--k:1;--bg:#f7a823;--ink:#2a1400;--link:#7a1f00;--box:#fff3cf;--edge:#7a3b00;--f:Tahoma,Verdana,sans-serif;--r:8px;--on:#7a1f00;--onink:#fff}
@@ -60,13 +68,17 @@
 [data-z="h"]{color-scheme:dark;--k:1;--bg:#1b4aa0;--ink:#fff;--link:#bfe0ff;--box:#163d86;--edge:#bfd6ff;--f:Archivo,sans-serif;--r:0;--on:#fff;--onink:#123472}
 [data-z="q"]{--k:1;--bg:#f4f4f2;--ink:#111;--link:#a3320b;--box:#fff;--edge:#111;--f:Archivo,sans-serif;--r:0;--on:#111;--onink:#fff}
 [data-z="7"]{--k:1;--bg:#a9dcdf;--ink:#17363a;--link:#7a2c00;--box:#fff;--edge:#17363a;--f:Archivo,sans-serif;--r:10px;--on:#17363a;--onink:#fff}
+@media(prefers-reduced-motion:no-preference){:root{transition:--bg .7s,--ink .7s,--link .7s,--box .7s,--edge .7s,--on .7s,--onink .7s}h1,#keys,#snd,#jt,#ns,footer{transition:opacity .28s}.swap :is(h1,#keys,#snd,#jt,#ns,footer){opacity:0;transition-duration:.16s}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:var(--t3)/24px var(--f)}
 a{color:var(--link)}
-header{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center;padding:16px 24px}
+/* the title strip is a tint of the stage's colour that thins out downward, with the stage showing through. --hh is its height, set in walk.js */
+:root{--hh:76px}
+header{position:relative;z-index:1;margin-bottom:calc(var(--hh)*-1);display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center;padding:16px 24px}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -20px;pointer-events:none;background:var(--bg);opacity:.78;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
 h1{margin:0;font-size:var(--t1);line-height:32px}
 header p{margin:0}
-#stage{position:relative;flex:1 1 auto;min-height:320px;max-height:900px;background:#000;overflow:hidden;touch-action:manipulation}
+#stage{position:relative;flex:1 1 auto;min-height:calc(320px + var(--hh));max-height:calc(900px + var(--hh));background:#000;overflow:hidden;touch-action:manipulation}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#c{position:absolute;inset:0}#sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #stage:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 #stage:focus-visible{outline-offset:-3px}
@@ -74,10 +86,10 @@ button{font:700 var(--t3)/20px var(--f);min-height:44px;padding:8px 14px;border:
 #pad{display:none;gap:8px;padding:10px 16px 0;user-select:none;-webkit-user-select:none}
 #pad button{flex:1;min-height:56px;touch-action:none}
 @media(max-width:600px){:root{--t1:calc(22px*var(--k))}header{gap:2px 8px;padding:10px 12px}#snd{padding-inline:8px}}
-@media(hover:none),(max-width:600px){#pad{display:flex}#keys{display:none}#stage{flex:none;height:52vh}}
+@media(hover:none),(max-width:600px){#pad{display:flex}#keys{display:none}#stage{flex:none;height:calc(52vh + var(--hh))}}
 /* a phone held sideways: the game and its buttons fit one screen */
-@media(hover:none) and (max-height:500px){header{padding:4px 12px;flex-wrap:nowrap}#stage{min-height:0;height:calc(100vh - 122px);height:calc(100dvh - 122px)}#stage>#c{height:calc(100% - 38px)}#stage #dock{inset:auto 6px 4px}#pad{padding-top:6px}#pad button{min-height:50px}}
-#win{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));max-height:calc(100% - 20px);overflow:auto;background:var(--box);color:var(--ink);border:2px solid var(--edge);border-radius:var(--r);box-shadow:6px 6px 0 #0006}
+@media(hover:none) and (max-height:500px){header{padding:4px 12px;flex-wrap:nowrap}#stage{min-height:0;height:calc(100vh - 122px + var(--hh));height:calc(100dvh - 122px + var(--hh))}#stage>#c{height:calc(100% - 38px)}#stage #dock{inset:auto 6px 4px}#pad{padding-top:6px}#pad button{min-height:50px}}
+#win{position:absolute;z-index:2;left:50%;top:calc(50% + var(--hh)/2);transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));max-height:calc(100% - 20px - var(--hh));overflow:auto;background:var(--box);color:var(--ink);border:2px solid var(--edge);border-radius:var(--r);box-shadow:6px 6px 0 #0006}
 #win[hidden]{display:none}
 #win h2{margin:0;padding:6px 6px 6px 14px;background:var(--on);color:var(--onink);font-size:var(--t2);line-height:26px;display:flex;justify-content:space-between;align-items:center}
 #win h2 button{min-width:44px;padding:0}
@@ -86,7 +98,7 @@ button{font:700 var(--t3)/20px var(--f);min-height:44px;padding:8px 14px;border:
 #snd{margin-left:auto}
 #win ul{margin:0 0 10px;padding-left:20px}#win .dt{font-weight:700}
 #win.art{width:max-content;max-width:calc(100% - 32px)}#win.art h2{font-size:var(--t3);line-height:20px;padding-block:2px}#win.art div{padding:10px}#win.art p{text-align:center}
-@media(max-width:600px),(max-height:500px){#win.big{position:fixed;z-index:3;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
+@media(max-width:600px),(max-height:500px){#win.big{position:fixed;z-index:3;top:50%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
 #win .sm{font-size:calc(var(--t3)*.85)}
 #win .row{display:flex;flex-wrap:wrap;gap:8px}
 #pc{display:block;margin:0 auto 6px;width:auto;height:auto;max-width:100%;border:4px solid #111}

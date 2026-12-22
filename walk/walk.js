@@ -15,8 +15,8 @@ const Z=[
 {k:'6',n:'bytie',y:'2026',s:'The Game That Teaches You To Prompt',d:'December 2026 To Now',p:['A game that teaches you to write prompts that work.','The library book, for the next kid.'],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
 {k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['Some things about the internet never change.','Whatever comes next gets built here.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
 const NZ=Z.length,AT=k=>Z.findIndex(o=>o.k===k);
-const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),ZW=480,H=225,GY=188,WW=Z.length*ZW,calm=matchMedia('(prefers-reduced-motion: reduce)');
-let W=400,S=3,cam=0,t=0,z=-1,near=-1,msg='',msgT=0;
+const $=i=>document.getElementById(i),cv=$('c'),main=cv.getContext('2d'),ZW=480,H=225,GY=188,WW=Z.length*ZW,calm=matchMedia('(prefers-reduced-motion: reduce)');
+let g=main,W=400,S=3,TP=0,cam=0,t=0,z=-1,near=-1,msg='',msgT=0;
 const P={x:165,y:GY,vx:0,vy:0,d:1,on:1,j:0},K={},got=new Set(),seen=new Set();
 let hack=false;
 // one-way platforms: x,y,w in world units
@@ -29,6 +29,8 @@ const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 const T=(s,x,y,c,f='13px VT323',al='left')=>{g.font=f;g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y)};
 const box=(x,y,w,h,c,hi,lo)=>{r(x,y,w,h,c);r(x,y,w,1,hi);r(x,y,1,h,hi);r(x,y+h-1,w,1,lo);r(x+w-1,y,1,h,lo)};
 const dither=(x,y,w,h,c)=>{g.fillStyle=c;for(let j=0;j<h;j+=2)for(let i=(j/2%2)*2;i<w;i+=4)g.fillRect(x+i,y+j,2,2)};
+// to the nearest screen pixel, so slow layers glide instead of stepping
+const sn=v=>Math.round(v*S)/S;
 const rnd=i=>{const v=Math.sin(i*127.1)*43758.5;return v-Math.floor(v)};
 const disc=(x,y,q,c)=>{g.fillStyle=c;for(let j=-q;j<=q;j++){const w=Math.round(Math.sqrt(q*q-j*j));g.fillRect(x-w,y+j,w*2,1)}};
 const cloud=(x,y,c,d)=>{r(x+6,y,18,6,c);r(x,y+5,34,7,c);r(x+2,y+12,30,2,d)};
@@ -113,7 +115,7 @@ const D={
  items(1);
  r(0,GY,ZW,H,'#3a1a08');r(0,GY+1,ZW,6,'#8fd14f');r(0,GY+7,ZW,H,'#6b3413');for(let i=0;i<ZW;i+=24)r(i+(i%48?6:0),GY+14+(i%5)*3,8,3,'#84451d')},
 v:f=>{ // event floor: a patio at night
- r(0,0,ZW,H,'#2a1020');r(0,60,ZW,130,'#4a1d2c');dither(0,54,ZW,10,'#4a1d2c');disc(400+Math.round(f(.7)),34,14,'#ffe2b0');
+ r(0,0,ZW,H,'#2a1020');r(0,60,ZW,130,'#4a1d2c');dither(0,54,ZW,10,'#4a1d2c');disc(400+f(.7),34,14,'#ffe2b0');
  for(let j=0;j<10;j++)for(let i=-1;i<21;i++)r(i*24+(j%2)*12+1,98+j*9,22,7,rnd(i*7+j)>.8?'#7d3a35':'#6d2f30');
  r(0,94,ZW,5,'#c9704a');
  // string lights and paper bunting
@@ -131,9 +133,9 @@ v:f=>{ // event floor: a patio at night
  r(0,GY,ZW,H,'#8a3f33');for(let j=0;j<4;j++)for(let i=-1;i<17;i++)r(i*32+(j%2)*16+1,GY+1+j*10,30,8,(i+j)%3?'#a04c3c':'#964637')},
 2:f=>{ // onchain
  r(0,0,ZW,H,'#1b1340');r(0,90,ZW,60,'#2c1c66');dither(0,82,ZW,14,'#2c1c66');r(0,140,ZW,60,'#47308f');dither(0,132,ZW,14,'#47308f');
- for(let i=0;i<50;i++)r(Math.floor(rnd(i)*520+f(.8)),Math.floor(rnd(i+70)*110),i%7?1:2,i%7?1:2,'#d9d2f2');
+ for(let i=0;i<50;i++)r(Math.floor(rnd(i)*520)+f(.8),Math.floor(rnd(i+70)*110),i%7?1:2,i%7?1:2,'#d9d2f2');
  // candle chart skyline
- let y=130;for(let i=0;i<30;i++){const d=Math.round((rnd(i+5)-.46)*34),a=y,b=Math.max(60,Math.min(168,y+d)),x=i*18-20+f(.35);r(Math.round(x)+4,Math.min(a,b)-8,1,Math.abs(d)+16,d<0?'#38c793':'#e0567a');r(Math.round(x),Math.min(a,b),9,Math.max(4,Math.abs(b-a)),d<0?'#38c793':'#e0567a');y=b}
+ let y=130;for(let i=0;i<30;i++){const d=Math.round((rnd(i+5)-.46)*34),a=y,b=Math.max(60,Math.min(168,y+d)),x=i*18-20+f(.35);r(x+4,Math.min(a,b)-8,1,Math.abs(d)+16,d<0?'#38c793':'#e0567a');r(x,Math.min(a,b),9,Math.max(4,Math.abs(b-a)),d<0?'#38c793':'#e0567a');y=b}
  for(const[x,yy]of[[120,152],[176,124],[232,96]]){const c=x===176?['#ffb14a','#ffd08c','#b96c10']:['#7a5be0','#a78bff','#4d35a5'];for(let k=0;k<2;k++)box(x+k*22,yy,22,20,c[0],c[1],c[2]);for(let k=0;k<2;k++)r(x+7+k*22,yy+6,8,8,c[1]);r(x+20,yy+8,4,4,'#fff')}
  sign(28,140,'Gas: Yes','#ffb14a','#1b1340');sign(286,100,'WAGMI (Results Vary)','#f1ecff','#1b1340');
  r(0,GY,ZW,H,'#120c2c');for(let i=0;i<ZW;i+=24)box(i,GY,24,16,'#5f43bd','#a78bff','#3a2784');for(let i=-12;i<ZW;i+=24)box(i,GY+16,24,24,'#3a2784','#5f43bd','#1b1340')},
@@ -219,7 +221,7 @@ q:f=>{ // gallery, opening night. The art is chief's Perpetuals collection
  for(const[x,y,w]of[[260,146,60],[340,112,70]]){r(x,y,w,7,'#33ff88');r(x+1,y+1,w-2,5,'#0c2a17');for(let i=3;i<w-4;i+=6)r(x+i,y+3,3,1,'#33ff88')}
  r(0,GY,ZW,H,'#04140a');r(0,GY,ZW,1,'#33ff88');for(let i=0;i<ZW;i+=16)r(i,GY+6+(i%3)*6,9,1,'#134a27')},
 7:f=>{ // next
- r(0,0,ZW,H,'#a9dcdf');disc(90+Math.round(f(.8)),52,18,'#fff7d6');for(let i=0;i<5;i++)cloud(Math.round(i*120-30+f(.6)),28+(i%3)*22,'#fff','#d6eff0');
+ r(0,0,ZW,H,'#a9dcdf');disc(90+f(.8),52,18,'#fff7d6');for(let i=0;i<5;i++)cloud(i*120-30+f(.6),28+(i%3)*22,'#fff','#d6eff0');
  g.fillStyle='#7cc0a4';g.beginPath();g.moveTo(-50,H);for(let i=-50;i<=ZW+50;i+=10)g.lineTo(i,158+Math.sin((i-f(.3))/50)*12);g.lineTo(ZW+50,H);g.fill();
  // scaffold + crane
  r(330,30,5,158,'#e08a1d');r(270,30,150,5,'#e08a1d');for(let i=0;i<9;i++)r(330,44+i*16,5,2,'#8a4d06');r(286,35,1,34,'#17363a');box(272,69,28,18,'#d9a86c','#f0cd9c','#8f6840');
@@ -227,7 +229,7 @@ q:f=>{ // gallery, opening night. The art is chief's Perpetuals collection
  r(372,140,60,48,'#fff');r(372,140,60,48,'#17363a');r(374,142,56,44,'#fffaf0');for(let i=0;i<6;i++)r(374+i*10,142,5,6,i%2?'#17363a':'#ffd21f');T('Under',402,160,'#17363a',undefined,'center');T('Construction',402,169,'#17363a','10px VT323','center');T('As Usual',402,180,'#b8480a','10px VT323','center');
  r(0,GY,ZW,H,'#8f6840');r(0,GY,ZW,6,'#6fae60');for(let i=0;i<ZW;i+=30)r(i+(i%7),GY+14,6,3,'#6f4e2d')}};
 const bear=()=>{const mv=Math.abs(P.vx)>.2,fr=P.on?(mv?Math.floor(t/6)%4:0):1,b=mv&&P.on?fr%2:0;
- g.save();g.translate(Math.round(P.x),Math.round(P.y)-b);g.scale(P.d,1);
+ g.save();g.translate(sn(P.x),sn(P.y)-b);g.scale(P.d,1);
  const l=[[0,0],[2,-2],[0,0],[-2,2]][fr];
  r(-6+l[1],-5+b,5,5,'#23272e');r(1+l[0],-5+b,5,5,'#23272e');r(-7+l[1],-1+b,6,1,'#f4f4f4');r(1+l[0],-1+b,6,1,'#f4f4f4');
  r(-8,-16,16,12,'#39414d');r(-8,-16,3,12,'#2a313b');r(-1,-15,1,9,'#5a6575');r(3+l[0],-14,5,8,'#4a5463');r(4+l[0],-7,4,3,'#7a4a2b');
@@ -289,7 +291,7 @@ $('snd').onclick=()=>sound(!snd);
 const say=s=>{msg=s;msgT=150};
 let gal=-1,code='',lit=0;const QZ=Z.findIndex(o=>o.k==='q');
 const save=()=>({v:3,x:P.x,got:[...got],seen:[...seen],b:boss.hp});
-const go=(i,show)=>{shut();P.x=door[i];P.y=GY;P.vx=P.vy=0;msgT=0;cam=lim(P.x-W/2);zone();if(show)open(i);$('stage').scrollIntoView({block:'nearest'})};
+const go=(i,show)=>{shut();P.x=door[i];P.y=GY;P.vx=P.vy=0;msgT=0;ghost();cam=lim(P.x-W/2);was=[cam,P.x,P.y];zone(1);if(show)open(i);$('stage').scrollIntoView({block:'nearest'})};
 const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('ns').textContent=o.s;$('mt').textContent=all?'DJ Booth':got.size+'/'+NZ;$('bo').classList.toggle('all',all);$('bo').setAttribute('aria-label',all?'Open the DJ booth':`${got.size} of ${NZ} CDs found. Find them all to open the DJ booth`);
  // a row of 9 px pixel CDs, softened toward silver. Missing ones are a faint ring
  const c=$('ds'),q=c.getContext('2d');c.width=NZ*11-2;c.height=9;
@@ -423,7 +425,9 @@ const spin=()=>{const now=ac?ac.currentTime:0;while(hits.length&&hits[0][0]<=now
  dsc.forEach(s=>{if(s.last===null&&snd&&run&&!calm.matches)s.a+=.005/spd;const c=s.g;c.clearRect(0,0,44,44);
   for(let y=0;y<44;y++)for(let x=0;x<44;x++){const X=x-21.5,Y=y-21.5,q=Math.hypot(X,Y);if(q>21.6)continue;const a=Math.cos(Math.atan2(Y,X)-s.a),sh=Math.cos(2*(Math.atan2(Y,X)+.8));
    c.fillStyle=q>20.4?'#0b0c0d':q>17.6?((Math.atan2(Y,X)-s.a+12.566)*12/6.2832*2&1?'#5b616a':'#3d4249'):q>16.6?'#0b0c0d':q<2?'#0b0c0d':q<6?'#aab0b8':q<7?'#0b0c0d':a>.985&&q>9?'#ff9a3c':(q|0)%3===0?'#1b1e21':sh>.8?'#33373d':'#26292d';c.fillRect(x,y,1,1)}})};
-const zone=()=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));if(n!==z){z=n;document.documentElement.dataset.z=Z[n].k;file()}};
+// walking into a stage fades the words out, changes the theme, and fades them back in. The colours fade in walk.css. A jump from the menu changes at once
+let dt=0;const zone=now=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));if(n===z)return;z=n;clearTimeout(dt);
+ const b=document.body.classList,set=()=>{document.documentElement.dataset.z=Z[z].k;file();b.remove('swap')};if(now||calm.matches)set();else{b.add('swap');dt=setTimeout(set,180)}};
 const lim=v=>Math.max(0,Math.min(WW-W,v));
 // the first thing a visitor sees. Walking, jumping or the X closes it
 const TC=matchMedia('(hover:none)').matches,CVL='<a href="/cv.pdf" download="Chief-CV.pdf">';
@@ -461,7 +465,7 @@ const foe=()=>{const B=boss;if(B.hp&&!(B.hit&&B.hit%8>4)){const w=BS[B.hp],hh=BT
  for(const[x,y,,,c]of bits)r(Math.round(x),Math.round(y),3,3,c)};
 const jump=()=>{if(!fin&&(P.on||(hack&&P.j<2))){P.vy=-5.2;P.on=0;P.j++;shut()}};
 const act=()=>{if(near>=0)open(near);else if(P.y>GY-4&&((z===0&&P.x<150)||(z===1&&P.x<ZW+92)))next();else jump()};
-const step=()=>{if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0);if(a){P.d=a;P.vx+=a*.28;if(!$('win').hidden&&!fin)shut()}else P.vx*=.78;P.vx=Math.max(-2.3,Math.min(2.3,P.vx));
+const step=()=>{was=[cam,P.x,P.y];if(gh>0)gh-=.05;if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0);if(a){P.d=a;P.vx+=a*.28;if(!$('win').hidden&&!fin)shut()}else P.vx*=.78;P.vx=Math.max(-2.3,Math.min(2.3,P.vx));
  P.x=Math.max(16,Math.min(WW-16,P.x+P.vx));const oy=P.y;P.vy=Math.min(5,P.vy+.24);P.y+=P.vy;P.on=0;
  if(P.vy>=0){if(P.y>=GY){P.y=GY;P.vy=0;P.on=1}else for(const[x,y,w]of plat)if(P.x>x-6&&P.x<x+w+6&&oy<=y+.01&&P.y>=y){P.y=y;P.vy=0;P.on=1;break}}
  if(P.on)P.j=0;
@@ -471,8 +475,24 @@ const step=()=>{if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0);if(a){P.d=a;P.v
  fight(oy);
  near=door.findIndex(x=>Math.abs(P.x-x)<24&&P.y>GY-4);if(msgT)msgT--;zone();
  const c=lim(P.x-W/2+P.d*24);cam+=(c-cam)*.09};
-const draw=()=>{g.setTransform(S,0,0,S,0,0);const c=Math.round(cam*S)/S;
- for(let i=0;i<NZ;i++){const o=i*ZW-c;if(o>W||o+ZW<0)continue;g.save();g.beginPath();g.rect(o,0,ZW,H);g.clip();g.translate(o,0);D[Z[i].k](n=>calm.matches?0:-o*n);g.restore();if(i){r(o-1,0,2,H,'#000');}}
+// a jump from the menu fades from the old picture to the new one
+let was=[0,0,0],gh=0;const old=document.createElement('canvas');
+const ghost=()=>{if(calm.matches||!cv.width)return;old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);gh=1};
+// where two stages meet, a soft haze runs from the edge colours of one to the edge colours of the other. MW is how far it reaches each way.
+// ed holds the two edges, each averaged into a picture one pixel wide. hz keeps one finished haze per seam, redrawn a few times a second because it changes slowly
+const MW=52,EW=6,mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')},ed=[mk(1,H),mk(1,H)],hz=mk(MW*2,H),hzs=[],ease=v=>v*v*(3-2*v),
+ ramp=q=>{const m=hz.createLinearGradient(0,0,MW*2,0);for(let i=0;i<=20;i++)m.addColorStop(i/20,`rgba(0,0,0,${q(i/20)})`);return m},melt=ramp(ease),veil=ramp(v=>ease(1-Math.abs(v*2-1)));
+const par=o=>n=>calm.matches?0:sn(-o*n);
+const haze=(i,x)=>{const h=hzs[i]??=Object.assign(mk(MW*2,H),{n:0});if(h.n--<=0){h.n=8;ed.forEach((q,j)=>{g=q;q.setTransform(1/EW,0,0,1,j?0:(EW-ZW)/EW,0);D[Z[i-1+j].k](par(j?x:x-ZW))});g=main;
+ const put=(op,f)=>{hz.globalCompositeOperation=op;f()},fill=m=>()=>{hz.fillStyle=m;hz.fillRect(0,0,MW*2,H)},lay=q=>()=>hz.drawImage(q.canvas,0,0,MW*2,H);
+ put('copy',lay(ed[1]));put('destination-in',fill(melt));put('destination-over',lay(ed[0]));put('destination-in',fill(veil));h.globalCompositeOperation='copy';h.drawImage(hz.canvas,0,0)}
+ g.imageSmoothingEnabled=true;g.drawImage(h.canvas,x-MW,0,MW*2,H)};
+const land=c=>{for(let i=0;i<NZ;i++){const o=i*ZW-c;if(o>W||o+ZW<0)continue;g.save();g.beginPath();g.rect(o,0,ZW,H);g.clip();g.translate(o,0);D[Z[i].k](par(o));g.restore()}
+ for(let i=1;i<NZ;i++){const x=i*ZW-c;if(x>-MW&&x<W+MW)haze(i,x)}};
+const draw=()=>{const c=sn(cam);
+ // the top row carries on up behind the title strip: the same picture, with one row of pixels stretched over TP
+ if(TP){g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,cv.width,TP);g.clip();g.setTransform(S,0,0,S*TP,0,0);land(c);g.restore()}
+ g.setTransform(S,0,0,S,0,TP);land(c);
  g.save();g.translate(-c,0);
  for(const e of ads){const x=Math.round(e.x),y=e.ok?GY-34:GY-34+e.f*4;if(y>H)continue;const w=Math.floor(t/8)%2;r(x-12,y+28,5,6-w*2,'#111');r(x+7,y+28,5,4+w*2,'#111');box(x-26,y,52,29,'#d4d0c8','#fff','#404040');r(x-24,y+2,48,8,'#000080');T('Ad',x-21,y+8.5,'#fff','11px VT323');box(x+16,y+3,7,6,'#d4d0c8','#fff','#404040');T('x',x+17.5,y+8,'#000','11px VT323');T(e.s,x,y+22,'#c00','13px VT323','center')}
  foe();
@@ -481,10 +501,13 @@ const draw=()=>{g.setTransform(S,0,0,S,0,0);const c=Math.round(cam*S)/S;
  // plain doors where the scene has no obvious one
  ['0','1','2'].forEach((k,i)=>{const x=door[AT(k)];r(x-15,GY-46,30,46,'#000');r(x-13,GY-44,26,44,['#0000aa','#d43a1a','#ffb14a'][i]);r(x-10,GY-41,20,16,['#c0c0c0','#fff3cf','#1b1340'][i]);r(x+7,GY-20,3,3,'#fff')});
  bear();tag();g.restore();
- if(hack){g.globalCompositeOperation='color';r(0,0,W,H,'#00ff66');g.globalCompositeOperation='source-over';for(let y=0;y<H;y+=3)r(0,y,W,1,'#0003')}
+ if(hack){g.globalCompositeOperation='color';r(0,-TP/S,W,H+TP/S,'#00ff66');g.globalCompositeOperation='source-over';for(let y=0;y<H;y+=3)r(0,y,W,1,'#0003')}
  if(msgT){g.font='14px VT323';const w=g.measureText(msg).width+16;r(W/2-w/2,10,w,18,'#000');T(msg,W/2,22,'#fff','14px VT323','center')}
- else if(!seen.size&&P.x<200&&P.x>80){const s='>>>';T(s,W-34,110,'#d43a1a','25px VT323')}};
-const fit=()=>{const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S=Math.max(1,Math.ceil(b.height*d/H));W=Math.max(150,b.width/b.height*H);cv.width=Math.round(W*S);cv.height=H*S;W=cv.width/S};
+ else if(!seen.size&&P.x<200&&P.x>80){const s='>>>';T(s,W-34,110,'#d43a1a','25px VT323')}
+ if(gh>0){g.setTransform(1,0,0,1,0,0);g.globalAlpha=ease(gh);g.drawImage(old,0,0,cv.width,cv.height);g.globalAlpha=1}};
+// the title strip lies over the top of the picture, so the stage itself starts below it. TP is that strip in canvas pixels
+const top=document.querySelector('header');
+const fit=()=>{const hh=top.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),v=Math.max(1,b.height-hh);S=Math.max(1,Math.ceil(v*d/H));W=Math.max(150,b.width/v*H);TP=Math.round(hh/v*H*S);cv.width=Math.round(W*S);cv.height=H*S+TP;W=cv.width/S};
 const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
  // a cheat code, like the old days: type chief for every CD
@@ -493,10 +516,13 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.op
 addEventListener('keyup',e=>{const k=map[lk(e)];if(k)K[k]=0});addEventListener('blur',()=>{K.l=K.r=G2.k=0});
 for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);k==='j'?jump():k==='o'?act():K[k]=1};b.onpointerup=b.onpointercancel=()=>{K[k]=0};b.onclick=e=>{if(e.detail===0)k==='j'?jump():k==='o'?act():(K[k]=1,setTimeout(()=>K[k]=0,350))}}
 $('wx').onclick=()=>{shut();$('stage').focus({preventScroll:true})};
-cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+cam,y=(e.clientY-b.top)/b.height*H,p=AP.findIndex(([a,c],i)=>x-QZ*ZW>=a-2&&x-QZ*ZW<a+AS[i][2]+2&&y>=c-2&&y<c+AS[i][3]+2);if(p>=0){hang(p);return}if(x>95&&x<137&&y>98&&y<127){pong();return}const n=itemAt(x,y);if(n>=0){name(n);return}if(y>66&&y<84&&x>12&&x<200){x<48?next('b'):x<116?next('g'):guest();return}const i=door.findIndex(d=>Math.abs(d-x)<40);if(i>=0){P.x=door[i];P.y=GY;near=i;open(i)}};
-const ro=new ResizeObserver(fit);ro.observe($('stage'));fit();if(W<300)P.x=16; // a phone shows less at once, so start beside the shelves
-let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=16.6){step();acc-=16.6}bd.open?spin():draw();requestAnimationFrame(loop)};
-const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else hello();zone();file();requestAnimationFrame(n=>{last=n;loop(n)})};
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+cam,y=((e.clientY-b.top)/b.height*cv.height-TP)/S,p=AP.findIndex(([a,c],i)=>x-QZ*ZW>=a-2&&x-QZ*ZW<a+AS[i][2]+2&&y>=c-2&&y<c+AS[i][3]+2);if(p>=0){hang(p);return}if(x>95&&x<137&&y>98&&y<127){pong();return}const n=itemAt(x,y);if(n>=0){name(n);return}if(y>66&&y<84&&x>12&&x<200){x<48?next('b'):x<116?next('g'):guest();return}const i=door.findIndex(d=>Math.abs(d-x)<40);if(i>=0){P.x=door[i];P.y=GY;near=i;open(i)}};
+const ro=new ResizeObserver(fit);ro.observe($('stage'));ro.observe(top);fit();if(W<300)P.x=16; // a phone shows less at once, so start beside the shelves
+let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=16.6){step();acc-=16.6}if(bd.open)spin();else{
+  // draw between the last two steps, so the walk is even on any screen speed
+  const n=[cam,P.x,P.y],a=Math.min(1,acc/16.6);[cam,P.x,P.y]=n.map((v,i)=>was[i]+(v-was[i])*a);draw();[cam,P.x,P.y]=n}
+ requestAnimationFrame(loop)};
+const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else hello();was=[cam,P.x,P.y];zone(1);file();requestAnimationFrame(n=>{last=n;loop(n)})};
 window.claude?.hot?.snapshot(save);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 document.fonts?.load('13px VT323');document.fonts?.load('12px VT323');document.fonts?.load('900 15px Archivo');
 window.__w={IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2};
