@@ -5,7 +5,6 @@ The website of ChiefnVentures LLC, for chiefnventures.com. Hosted on GitHub Page
 - `index.html`, `walk/`: the walkthrough, a side scrolling game in twelve stages. `walk/walk.js` holds the stages (`Z`), their drawings (`D`), the shelf items (`IT`), the pop ups, the final boss (`boss`, `fight`), the TV game (`pong`), the DJ booth and the guestbook
 - `company/index.html`: company, bytie, contact in plain HTML. It works without JavaScript. Keep it linked from the home page
 - `privacy/index.html`: the privacy notice for this site
-- `cv.pdf`: the public CV, linked small from the welcome pop up, the ending and the footer
 - `404.html`: the page shown for an address that does not exist
 - `style.css`, `favicon.svg`, `img/`: used by the plain pages
 - `guestbook.sql`: the guestbook table and its rules. The key in `walk/walk.js` is Supabase's public key, made to be seen in a browser. The table's rules are what protect it
