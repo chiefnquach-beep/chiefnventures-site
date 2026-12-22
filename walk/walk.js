@@ -4,7 +4,7 @@
 const Z=[
 {k:'0',n:'The Library',y:'90s',s:'Taught Myself HTML From A Library Book',d:'The 90s',p:['No class, no teacher. One how-to-HTML book off the library shelf, right next to the comics.','So the site starts here too. Grey page, blue links, one book.'],f:[[150,150,110],[290,118,90]],cd:[335,100],o:420,t:'Home Page',c:'#2f5fa8'},
 {k:'1',n:'The Portal',y:'00s',s:'Flash Cartoons, Forums And Too Many Popups',d:'Early Internet',p:['Raised by Flash cartoons, soundboards and one hacker movie too many. Wanted the job. Still kind of want the job.','Got very good at closing popups. Jump on them, it works here too.'],f:[[190,146,70],[290,112,80]],cd:[330,94],o:430,t:'Flash Loops',c:'#d43a1a'},
-{k:'v',n:'The Event Floor',y:'2016',s:'Four Years Running Events In Texas',d:'August 2016 To October 2020',p:['Ran events and event marketing for H.I., a hospitality group in Texas.','Everything after this is the same job with different tables.'],l:['Event Logistics And Vendors','Promotions And Guests'],f:[[120,150,70],[210,116,64]],cd:[242,98],o:385,t:'Patio Set',c:'#ffc46b'},
+{k:'v',n:'The Event Floor',y:'2016',s:'Event Coordinator In Texas For Four Years',d:'August 2016 To October 2020',p:['Event Coordinator at H.I., a hospitality group in Texas. Planned the events, hosted them and managed the vendors.','Everything after this is the same job with different tables.'],l:['Planned And Hosted Events','Managed The Vendors','Event Marketing And Promotions'],f:[[120,150,70],[210,116,64]],cd:[242,98],o:385,t:'Patio Set',c:'#ffc46b'},
 {k:'2',n:'Onchain',y:'2020',s:'Went Full Time Into Crypto',d:'Full Time Since 2020',p:['Went full time in 2020. Found the next weird corner of the internet and stayed.','Here for the pixels, the memes and the people. The charts were also there.'],a:['Chief On X','https://x.com/chiefnquach'],f:[[120,152,44],[176,124,44],[232,96,44]],cd:[254,78],o:390,t:'GM Mix',c:'#ffb14a'},
 {k:'d',n:'The Dino League',y:'2021',s:'CMO For 10,000 Dinos In Basketball Jerseys',d:'February 2021 To September 2023',p:['CMO at C.D. Marketing, community and partnerships for 10,000 dinos in basketball jerseys.','Yes, a dinosaur basketball league. It made sense at the time and it still does.'],l:['The 10,000 Sold Out In 18 Minutes','Licensing Work With Players Who Were In The NBA At The Time'],f:[[60,150,80],[150,118,70]],cd:[185,100],o:330,t:'Halftime',c:'#0f8f84'},
 {k:'h',n:'ChiefnVentures',y:'2022',s:'The Company It All Sits Under',d:'Founded 2022',p:['ChiefnVentures LLC. One roof for everything that came before and everything after this door.','Small office, big parking lot of ideas.'],a:['hello@chiefnventures.com','mailto:hello@chiefnventures.com'],f:[[70,148,64],[150,114,60]],cd:[180,96],o:307,t:'Paperwork',c:'#8db4ff'},
@@ -124,7 +124,7 @@ v:f=>{ // event floor: a patio at night
  r(132,141,4,9,'#8fd6c8');r(170,143,8,7,'#ffc46b');r(172,140,4,3,'#fff6e6');
  // agave pots
  for(const x of[34,456]){r(x-10,170,20,18,'#c9704a');for(let q=-3;q<=3;q++){g.fillStyle=q%2?'#3f9a74':'#2f7d5b';g.beginPath();g.moveTo(x+q*2-2,170);g.lineTo(x+q*7,146+Math.abs(q)*4);g.lineTo(x+q*2+2,170);g.fill()}}
- sign(52,122,'Vendors: Fed','#fff6e6','#3a1420');
+ sign(52,122,'Vendor Check-In','#fff6e6','#3a1420');
  // stage and the door
  box(318,176,130,12,'#7a4a2b','#a5683f','#3a1420');for(const x of[324,424]){box(x,128,20,48,'#1b0a14','#5e2839','#000');disc(x+10,142,6,'#5e2839');disc(x+10,161,8,'#5e2839')}
  r(366,130,38,46,'#1b0a14');r(369,133,32,43,'#ffc46b');T('RSVP Is A Suggestion',385,121,'#ffe2b0',undefined,'center');
@@ -288,7 +288,7 @@ document.addEventListener('visibilitychange',()=>{if(!ac||!snd)return;if(documen
 $('snd').onclick=()=>sound(!snd);
 const say=s=>{msg=s;msgT=150};
 let gal=-1,code='',lit=0;const QZ=Z.findIndex(o=>o.k==='q');
-const save=()=>({v:3,x:P.x,got:[...got],seen:[...seen]});
+const save=()=>({v:3,x:P.x,got:[...got],seen:[...seen],b:boss.hp});
 const go=(i,show)=>{shut();P.x=door[i];P.y=GY;P.vx=P.vy=0;msgT=0;cam=lim(P.x-W/2);zone();if(show)open(i);$('stage').scrollIntoView({block:'nearest'})};
 const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('ns').textContent=o.s;$('mt').textContent=all?'DJ Booth':got.size+'/'+NZ;$('bo').classList.toggle('all',all);$('bo').setAttribute('aria-label',all?'Open the DJ booth':`${got.size} of ${NZ} CDs found. Find them all to open the DJ booth`);
  // a row of 9 px pixel CDs, softened toward silver. Missing ones are a faint ring
@@ -296,13 +296,14 @@ const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('n
  for(let i=0;i<NZ;i++)for(let y=0;y<9;y++)for(let x=0;x<9;x++){const d=Math.hypot(x-4,y-4);if(d>4.4)continue;const on=got.has(i);let f=on?(d<.8?'#10161e':d<2.4?CC[i]:(x-y>2&&d<4||y-x>2&&d<4)?'#eef3f7':'#aab4bf'):d>3.5?'#ffffff8c':'#ffffff1c';q.fillStyle=f;q.fillRect(i*11+x,y,1,1);if(on&&d>=.8&&d<2.4){q.fillStyle='#aab4bf59';q.fillRect(i*11+x,y,1,1)}}};
 $('jt').innerHTML=Z.map((o,i)=>`<option value="${i}">${o.n}${o.y?', '+o.y:''}</option>`).join('');
 $('jt').onchange=e=>{go(+e.target.value,1);$('stage').focus({preventScroll:true})};
-const open=i=>{gal=-1;$('win').className='';seen.add(i);const o=Z[i];$('wt').textContent=o.n;$('wb').innerHTML=(o.d===o.n?'':`<p class="dt">${o.d}</p>`)+o.p.map(s=>`<p>${s}</p>`).join('')+(o.l?`<ul>${o.l.map(s=>`<li>${s}</li>`).join('')}</ul>`:'')+(o.a?`<p><a href="${o.a[1]}" target="_blank" rel="noopener">${o.a[0]}</a></p>`:'')+(i===0?'<p><button type="button" id="gu">Sign The Guestbook</button></p>':'')+(o.k==='q'?`<p><button type="button" id="gs">See All ${ART.length} Pieces</button></p>`:'')+(i===NZ-1?(got.size===NZ?`<p>All ${NZ} CDs. The burner is warm.</p><p><button type="button" id="bk">Open The DJ Booth</button> <button type="button" id="hk">${hack?'Eject The Mix':'Burn The Mix'}</button></p>`:`<p>${got.size} of ${NZ} CDs. Bring them all and the DJ booth opens.</p>`):'');$('win').hidden=false;file();
+const open=i=>{gal=-1;$('win').className='';seen.add(i);const o=Z[i];$('wt').textContent=o.n;$('wb').innerHTML=(o.d===o.n?'':`<p class="dt">${o.d}</p>`)+o.p.map(s=>`<p>${s}</p>`).join('')+(o.l?`<ul>${o.l.map(s=>`<li>${s}</li>`).join('')}</ul>`:'')+(o.a?`<p><a href="${o.a[1]}" target="_blank" rel="noopener">${o.a[0]}</a></p>`:'')+(i===0?'<p><button type="button" id="gu">Sign The Guestbook</button> <button type="button" id="tv">Play TV Tennis</button></p>':'')+(o.k==='q'?`<p><button type="button" id="gs">See All ${ART.length} Pieces</button></p>`:'')+(i===NZ-1?(got.size===NZ?`<p>All ${NZ} CDs. The burner is warm.</p><p><button type="button" id="bk">Open The DJ Booth</button> <button type="button" id="hk">${hack?'Eject The Mix':'Burn The Mix'}</button></p>`:`<p>${got.size} of ${NZ} CDs. Bring them all and the DJ booth opens.</p>`):'');$('win').hidden=false;file();
+ if($('tv'))$('tv').onclick=pong;
  if($('gu'))$('gu').onclick=()=>{shut();guest()};
  if($('gs'))$('gs').onclick=()=>hang(0);
  if($('bk'))$('bk').onclick=()=>{shut();booth()};
  if($('hk'))$('hk').onclick=e=>{if(hack){hack=false;shut();say('Back To Normal');return}
   sound(true);let n=0;const b=e.currentTarget;b.disabled=true;const iv=setInterval(()=>{n+=20;b.textContent=n<100?`Burning ${n}%`:'Done';if(n>=120){clearInterval(iv);hack=true;shut();say('Access Granted. Double Jump On.')}},260)}};
-const shut=()=>{$('win').hidden=true;gal=-1};
+let fin=false;const shut=()=>{fin=false;$('win').hidden=true;gal=-1};
 // a small card for one piece: the picture, its name, the artist. Arrow keys flip through, n wraps
 const hang=n=>{const N=ART.length;gal=(n+N)%N;const[t,by,part]=ART[gal],[x,y,w,h]=AB[gal];$('win').className='art';$('wt').textContent=t;
  $('wb').innerHTML=`<canvas id="pc" width="${w}" height="${h}" role="img"></canvas><p id="pt"></p>`;
@@ -362,6 +363,24 @@ $('gk').onclick=async()=>{const T={l:G.l.map(l=>l.map(v=>typeof v==='number'?Mat
  tags.unshift({...T,m});tags.length=Math.min(tags.length,24);try{localStorage.setItem('cv.guestbook',JSON.stringify(tags))}catch{}$('gm').value='';wall2();$('ga').firstChild.scrollIntoView({block:'nearest'})};wallget();
 $('gx').onclick=()=>gd.close();gd.onclose=()=>$('stage').focus({preventScroll:true});
 
+// the TV on the game shelf: one paddle each, first to five
+const pg=$('pong'),pc=$('pc2').getContext('2d'),G2={on:0,y:75,c:75,x:120,b:75,vx:0,vy:0,s:0,o:0,k:0,sv:1,n:0};
+const beep=(n,d)=>{if(snd&&ac)tone(n,ac.currentTime,d,.07,'square')};
+const pdraw=()=>{const f=(x,y,w,q)=>pc.fillRect(Math.round(x),Math.round(y),w,q);pc.fillStyle='#000';f(0,0,240,150);pc.fillStyle='#fff';for(let y=2;y<150;y+=10)f(119,y,2,5);pc.font='32px VT323';pc.textAlign='center';pc.fillText(G2.s,90,28);pc.fillText(G2.o,150,28);f(8,G2.y-13,4,26);f(228,G2.c-13,4,26);if(G2.on)f(G2.x-2,G2.b-2,4,4)};
+const serve=()=>{if(G2.on||!pg.open)return;if(G2.s>4||G2.o>4)G2.s=G2.o=0;Object.assign(G2,{on:1,n:0,x:120,b:40+Math.random()*70,vx:1.7*G2.sv,vy:Math.random()<.5?-.9:.9});$('pn').textContent='First To Five'};
+const point=me=>{me?G2.s++:G2.o++;G2.on=0;G2.sv=me?1:-1;beep(me?79:43,.3);const go=TC?'Tap':'Click Or Press Space';$('pn').textContent=G2.s>4?`You Win. ${go} To Play Again`:G2.o>4?`The TV Wins. ${go} For A Rematch`:`${me?'Your Point':'Point To The TV'}. ${go} To Serve`};
+const ptick=()=>{G2.y=Math.max(13,Math.min(137,G2.y+G2.k*2.6));if(!G2.on)return;
+ // the TV only follows the ball while it is coming, a little slower than a fast ball
+ const aim=G2.vx>0?G2.b:75,m=1.35+G2.n*.02;G2.c=Math.max(13,Math.min(137,G2.c+Math.max(-m,Math.min(m,aim-G2.c))));
+ G2.x+=G2.vx;G2.b+=G2.vy;if(G2.b<2||G2.b>148){G2.b=G2.b<2?2:148;G2.vy*=-1;beep(57,.05)}
+ const hit=(px,py,d)=>{if(G2.vx*d<0&&Math.abs(G2.x-px)<5&&Math.abs(G2.b-py)<16){G2.n++;const v=Math.min(4.4,1.9+G2.n*.13);G2.vx=d*v;G2.vy=(G2.b-py)/16*v*.95;G2.x=px+d*5;beep(69,.05)}};hit(10,G2.y,1);hit(230,G2.c,-1);
+ if(G2.x<-4)point(0);else if(G2.x>244)point(1)};
+let pl=0,pa=0;const ploop=n=>{if(!pg.open)return;pa=Math.min(100,pa+n-pl);pl=n;while(pa>=16.6){ptick();pa-=16.6}pdraw();requestAnimationFrame(ploop)};
+const pong=()=>{shut();K.l=K.r=0;Object.assign(G2,{on:0,s:0,o:0,y:75,c:75,k:0,sv:1});$('pn').textContent=TC?'Drag To Move Your Paddle. Tap To Serve':'Mouse Or Up And Down. Click Or Space To Serve';pg.showModal();pg.focus();pa=0;pl=performance.now();requestAnimationFrame(ploop)};
+{const at=e=>{const b=$('pc2').getBoundingClientRect();G2.y=Math.max(13,Math.min(137,(e.clientY-b.top)/b.height*150))};$('pc2').onpointermove=at;$('pc2').onpointerdown=e=>{e.preventDefault();$('pc2').setPointerCapture(e.pointerId);at(e);serve()}}
+const lk=e=>e.key.length===1?e.key.toLowerCase():e.key,PK={ArrowUp:-1,w:-1,ArrowDown:1,s:1};pg.onkeydown=e=>{const k=PK[lk(e)];if(k){G2.k=k;e.preventDefault()}else if(e.key===' '&&e.target!==$('px')){e.preventDefault();if(!e.repeat)serve()}};pg.onkeyup=e=>{if(PK[lk(e)]===G2.k)G2.k=0};
+$('px').onclick=()=>pg.close();pg.onclose=()=>$('stage').focus({preventScroll:true});
+
 // the DJ booth: a pad controller. 12 tracks on two decks, every control works by touch and by keyboard
 const bd=$('booth'),dsc=[$('d0'),$('d1')].map(b=>({b,g:b.firstChild.getContext('2d'),a:0,last:null}));
 let tapMode=false,mixed=false,an=0;const hint=()=>tapMode?'Play The Pads By Hand':'Tap A Pad To Start It',lamps=()=>pad.forEach(b=>b.setAttribute('aria-pressed',!mute.has(+b.dataset.p)));const lcd=s=>{$('l2').textContent=s};
@@ -371,10 +390,10 @@ const mix=()=>{if(!ac)return;const x=$('xf').value/100;[Math.min(1,2-2*x),Math.m
 const press=(b,f)=>{b.addEventListener('pointerdown',e=>{if(e.button)return;b.classList.add('down');f()});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>b.classList.remove('down'));b.addEventListener('click',e=>{if(e.detail===0)f()})};
 const play=v=>{run=v;$('pp').textContent=v?'Stop':'Play';if(v&&ac){bt=0;cut=0;nx=ac.currentTime+.06}};
 const booth=()=>{shut();K.l=K.r=0;sound(true);mix();hits.length=stq.length=0;if(!bd.open){if(!mixed){mixed=true;RN.forEach((_,k)=>mute.add(k));lamps()}bd.showModal()}lcd(hint());setTimeout(()=>{if(bd.open&&ac?.state!=='running')lcd('Tap Again For Sound')},600)};
-$('bo').onclick=()=>got.size===NZ?booth():say(`${got.size} Of ${NZ} CDs. Find Them All For The DJ Booth.`);$('bx').onclick=()=>bd.close();bd.onclose=()=>{rel();if(!run)play(true);if(mute.size===NZ){mute.clear();mixed=false}$('stage').focus({preventScroll:true})};
+$('bo').onclick=()=>held?held=false:got.size===NZ?booth():say(`${got.size} Of ${NZ} CDs. Find Them All For The DJ Booth.`);$('bx').onclick=()=>bd.close();bd.onclose=()=>{rel();if(!run)play(true);if(mute.size===NZ){mute.clear();mixed=false}$('stage').focus({preventScroll:true})};
 // the same cheat for phones: hold the CD counter for a second
-const cheat=()=>{if(got.size===NZ)return;for(let i=0;i<NZ;i++)got.add(i);file();say('Cheat Accepted. All 12 CDs.')};let ht=0;
-$('bo').addEventListener('pointerdown',()=>{ht=setTimeout(cheat,900)});for(const n of['pointerup','pointercancel','pointerleave'])$('bo').addEventListener(n,()=>clearTimeout(ht));$('bo').oncontextmenu=e=>e.preventDefault();
+const cheat=()=>{if(got.size===NZ)return;for(let i=0;i<NZ;i++)got.add(i);file();say('Cheat Accepted. All 12 CDs.')};let ht=0,held=false;
+$('bo').addEventListener('pointerdown',()=>{held=false;ht=setTimeout(()=>{if(got.size<NZ)held=true;cheat()},900)});for(const n of['pointerup','pointercancel','pointerleave'])$('bo').addEventListener(n,()=>clearTimeout(ht));$('bo').oncontextmenu=e=>e.preventDefault();
 // the fader slides anywhere you touch it. Double tap centers it
 {const w=$('fd'),n=$('xf'),paint=()=>w.style.setProperty('--v',n.value/100),to=(v,snap)=>{n.value=snap&&Math.abs(v-50)<4?50:v;paint();mix();lcd(n.value<50?'More Beat':n.value>50?'More Tune':'Even Mix')};let on=0,lt=0;
  const at=e=>{const b=w.getBoundingClientRect();return 100*Math.max(0,Math.min(1,(e.clientX-b.left-23)/(b.width-46)))};
@@ -406,21 +425,57 @@ const spin=()=>{const now=ac?ac.currentTime:0;while(hits.length&&hits[0][0]<=now
    c.fillStyle=q>20.4?'#0b0c0d':q>17.6?((Math.atan2(Y,X)-s.a+12.566)*12/6.2832*2&1?'#5b616a':'#3d4249'):q>16.6?'#0b0c0d':q<2?'#0b0c0d':q<6?'#aab0b8':q<7?'#0b0c0d':a>.985&&q>9?'#ff9a3c':(q|0)%3===0?'#1b1e21':sh>.8?'#33373d':'#26292d';c.fillRect(x,y,1,1)}})};
 const zone=()=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));if(n!==z){z=n;document.documentElement.dataset.z=Z[n].k;file()}};
 const lim=v=>Math.max(0,Math.min(WW-W,v));
-const jump=()=>{if(P.on||(hack&&P.j<2)){P.vy=-5.2;P.on=0;P.j++;shut()}};
+// the first thing a visitor sees. Walking, jumping or the X closes it
+const TC=matchMedia('(hover:none)').matches,CVL='<a href="/cv.pdf" download="Chief-CV.pdf">';
+const hello=()=>{gal=-1;$('win').className='big';$('wt').textContent='Welcome';$('wb').innerHTML=`<p>This is my resume. You walk through it, from a library computer in the 90s to what I'm building now.</p><ul><li>12 Stages, One CD In Each</li><li>Get All 12 And You Can DJ The Mix</li><li>One Boss At The End</li></ul><p>${TC?"Don't feel like collecting? Something in the bottom bar opens up if you hold on to it.":"Don't feel like collecting? There's a five letter passcode. Type it anywhere."}</p><p class="row"><button type="button" id="hi">Start Walking</button></p><p class="sm">Here for the regular version? ${CVL}Download The CV</a></p>`;$('win').hidden=false;$('hi').focus({preventScroll:true});$('hi').onclick=()=>{shut();$('stage').focus({preventScroll:true})}};
+
+// the last boss: a paywall. Five jumps on its head close it. From the second hit it charges, and a fee that lands gives it one hit back. It guards nothing you need, so it can be skipped
+const BX=(NZ-1)*ZW,boss={x:BX+300,y:0,vy:0,v:-.6,hp:5,up:0,hit:0,n:0,end:0,c:0},fees=[],bits=[],BS=[0,46,50,54,60,66],BT=[0,38,40,42,44,46];
+// the ending closes only by its own keys or Escape, because a player is still mashing when it opens
+const beat=()=>{fin=true;K.l=K.r=0;gal=-1;$('win').className='big';$('wt').textContent='Paywall Closed';$('wb').innerHTML=`<p>That was the last popup. It dropped every CD you missed on the way here.</p><p>Thanks for walking the whole resume.</p><p class="row"><button type="button" id="wb1">Open The DJ Booth</button><button type="button" id="wb2">Sign The Guestbook</button></p><p class="sm">Hiring, or just want to talk? <a href="mailto:hello@chiefnventures.com">hello@chiefnventures.com</a>. ${CVL}Download The CV</a></p>`;$('win').hidden=false;$('wb1').onclick=()=>booth();$('wb2').onclick=()=>guest()};
+const shove=(x,s)=>{const d=P.x<x?-1:1;P.vx=d*3;P.vy=-2.4;P.x+=d*6;say(s)};
+const fight=oy=>{const B=boss;for(let i=bits.length;i--;){const b=bits[i];b[0]+=b[2];b[1]+=b[3];b[3]+=.16;if(b[1]>H)bits.splice(i,1)}
+ // nothing moves while a window is open
+ if(!$('win').hidden||bd.open||gd.open)return;
+ if(!B.hp){if(B.end&&z===NZ-1&&!--B.end)beat();return}
+ if(z!==NZ-1){fees.length=0;B.c=0;return}
+ if(!B.up){if(P.x>BX+110&&P.x<BX+384){B.up=1;say('Final Boss: The Paywall. Jump On Its Head')}else return}
+ B.n++;if(B.hit)B.hit--;const w=BS[B.hp],hh=BT[B.hp],mad=5-B.hp,lo=BX+(mad>1?120:220),hi=BX+345;
+ if(!calm.matches&&!B.hit){
+  // the charge: it stops and shakes for half a second first, so it can be read
+  if(B.c>0){if(--B.c<48)B.x+=B.v*4.2}else{B.x+=B.v*(1.1+mad*.28);if(mad>1&&!B.y&&B.n%210===0){B.c=80;B.v=P.x<B.x?-.6:.6}else if(mad>0&&!B.y&&B.n%(mad>2?95:140)===0)B.vy=mad>2?3.5:3}
+  if(B.x<lo){B.x=lo;B.v=.6;B.c=0}if(B.x>hi){B.x=hi;B.v=-.6;B.c=0}
+  if(B.n%(mad>2?125:165)===90&&fees.length<(mad>2?2:1)){fees.push([B.x,P.x<B.x?-1.3-mad*.12:1.3+mad*.12]);if(B.n<200)say('A Fee. Jump Over It')}}
+ B.y=Math.max(0,B.y+B.vy);B.vy=B.y?B.vy-.18:0;
+ for(let i=fees.length;i--;){const f=fees[i];f[0]+=f[1];if(f[0]<BX+30||f[0]>BX+470)fees.splice(i,1);else if(Math.abs(P.x-f[0])<16&&P.y>GY-10){fees.splice(i,1);const up=B.hp<5;if(up)B.hp++;shove(f[0],up?'Fee Charged. The Paywall Gets One Back':'Fee Charged. Jump Over The Next One')}}
+ const top=GY-B.y-hh;if(!B.hit&&Math.abs(P.x-B.x)<w/2+9&&P.y>top&&P.y-44<GY-B.y){
+  if(P.vy>0&&oy<top+14){B.hp--;B.hit=50;P.vy=-4.6;P.vx=P.x<B.x?-2:2;B.c=0;for(let i=0;i<(B.hp?14:46);i++)bits.push([B.x+(rnd(i+B.hp*50)-.5)*w,top+rnd(i+7)*hh,(rnd(i+90)-.5)*5,-1-rnd(i+31)*3.5,['#000080','#fff','#ffd21f','#c00','#35d06b'][i%5]]);
+   if(snd&&ac)tone(B.hp?52:40,ac.currentTime,.18,.09,'square');
+   if(B.hp)say(['','One More','Two More','It Is Mad Now. Watch For The Charge','Four More'][B.hp]);else{fees.length=0;B.end=80;for(let i=0;i<NZ;i++)got.add(i);file();blip();say('Paywall Closed. All 12 CDs.')}}
+  else shove(B.x,'Jump On Its Head')}};
+const foe=()=>{const B=boss;if(B.hp&&!(B.hit&&B.hit%8>4)){const w=BS[B.hp],hh=BT[B.hp],x=Math.round(B.x-w/2)+(B.c>47?B.n%4-2:0),y=Math.round(GY-B.y-hh),s=B.up&&!calm.matches?Math.floor(B.n/8)%2:0,m=x+w/2;
+  r(m-14,GY-B.y-6,6,6-s*2,'#111');r(m+8,GY-B.y-6,6,4+s*2,'#111');box(x,y,w,hh-5,'#d4d0c8','#fff','#404040');r(x+2,y+2,w-4,9,'#7a0000');for(let i=0;i<B.hp;i++)r(x+4+i*6,y+4,4,4,'#ffd21f');box(x+w-11,y+3,8,7,'#d4d0c8','#fff','#404040');T('x',x+w-9.5,y+9,'#000','12px VT323');
+  if(B.up){const e=P.x<B.x?-1:1;r(m-11,y+14,7,6,'#fff');r(m+4,y+14,7,6,'#fff');r(m-9+e*2,y+16,3,4,'#000');r(m+6+e*2,y+16,3,4,'#000');r(m-11,y+13,7,2,'#7a0000');r(m+4,y+13,7,2,'#7a0000')}else{r(m-11,y+17,7,2,'#000');r(m+4,y+17,7,2,'#000');T('Zzz',m+w/2-4,y-4,'#17363a','14px VT323')}
+  if(B.c>47)T('!',m,y-5,'#c00','25px VT323','center');T(['','Fine. Free','Please','Pay Less','Pay Monthly','Pay To Read'][B.hp],m,y+hh-9,'#c00','13px VT323','center')}
+ for(const[x]of fees){r(x-9,GY-12,18,12,'#404040');r(x-8,GY-11,16,10,'#ffd21f');T('Fee',x,GY-3,'#000','11px VT323','center')}
+ for(const[x,y,,,c]of bits)r(Math.round(x),Math.round(y),3,3,c)};
+const jump=()=>{if(!fin&&(P.on||(hack&&P.j<2))){P.vy=-5.2;P.on=0;P.j++;shut()}};
 const act=()=>{if(near>=0)open(near);else if(P.y>GY-4&&((z===0&&P.x<150)||(z===1&&P.x<ZW+92)))next();else jump()};
-const step=()=>{if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0);if(a){P.d=a;P.vx+=a*.28;if(!$('win').hidden)shut()}else P.vx*=.78;P.vx=Math.max(-2.3,Math.min(2.3,P.vx));
+const step=()=>{if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0);if(a){P.d=a;P.vx+=a*.28;if(!$('win').hidden&&!fin)shut()}else P.vx*=.78;P.vx=Math.max(-2.3,Math.min(2.3,P.vx));
  P.x=Math.max(16,Math.min(WW-16,P.x+P.vx));const oy=P.y;P.vy=Math.min(5,P.vy+.24);P.y+=P.vy;P.on=0;
  if(P.vy>=0){if(P.y>=GY){P.y=GY;P.vy=0;P.on=1}else for(const[x,y,w]of plat)if(P.x>x-6&&P.x<x+w+6&&oy<=y+.01&&P.y>=y){P.y=y;P.vy=0;P.on=1;break}}
  if(P.on)P.j=0;
  for(const e of ads){if(!e.ok){e.f++;continue}if(!calm.matches){e.x+=e.v;if(e.x<e.a||e.x>e.b)e.v*=-1}
   if(Math.abs(P.x-e.x)<30&&P.y>GY-34&&P.y-44<GY){if(P.vy>0&&oy<GY-22){e.ok=0;P.vy=-4.2;say(ads.some(q=>q.ok)?'Popup Closed':'No More Popups. Try That At Home.')}else{P.vx=P.x<e.x?-3:3;P.vy=-2.4;P.x+=P.x<e.x?-6:6;say('Jump On It To Close It')}}}
  disk.forEach(([x,y],i)=>{if(!got.has(i)&&Math.abs(P.x-x)<18&&Math.abs(P.y-20-y)<26){got.add(i);file();blip();$('bo').classList.add('new');clearTimeout(lit);lit=setTimeout(()=>$('bo').classList.remove('new'),1500);say(got.size===NZ?'All 12 CDs. The DJ Booth Is Open.':`CD ${got.size} Of ${NZ}: ${CD[i].toUpperCase()}`)}});
+ fight(oy);
  near=door.findIndex(x=>Math.abs(P.x-x)<24&&P.y>GY-4);if(msgT)msgT--;zone();
  const c=lim(P.x-W/2+P.d*24);cam+=(c-cam)*.09};
 const draw=()=>{g.setTransform(S,0,0,S,0,0);const c=Math.round(cam*S)/S;
  for(let i=0;i<NZ;i++){const o=i*ZW-c;if(o>W||o+ZW<0)continue;g.save();g.beginPath();g.rect(o,0,ZW,H);g.clip();g.translate(o,0);D[Z[i].k](n=>calm.matches?0:-o*n);g.restore();if(i){r(o-1,0,2,H,'#000');}}
  g.save();g.translate(-c,0);
  for(const e of ads){const x=Math.round(e.x),y=e.ok?GY-34:GY-34+e.f*4;if(y>H)continue;const w=Math.floor(t/8)%2;r(x-12,y+28,5,6-w*2,'#111');r(x+7,y+28,5,4+w*2,'#111');box(x-26,y,52,29,'#d4d0c8','#fff','#404040');r(x-24,y+2,48,8,'#000080');T('Ad',x-21,y+8.5,'#fff','11px VT323');box(x+16,y+3,7,6,'#d4d0c8','#fff','#404040');T('x',x+17.5,y+8,'#000','11px VT323');T(e.s,x,y+22,'#c00','13px VT323','center')}
+ foe();
  disk.forEach(([x,y],i)=>got.has(i)||cd(x,y,CC[i]));
  door.forEach((x,i)=>{const n=near===i,y=(n?P.y-60:GY-66)+(calm.matches?0:Math.round(Math.sin(t/14)*2));if(n){const s='Open';r(x-20,y-4,40,14,'#000');r(x-19,y-3,38,12,'#fff');T(s,x,y+6.5,'#000','14px VT323','center');r(x-3,y+10,6,2,'#000')}});
  // plain doors where the scene has no obvious one
@@ -431,18 +486,18 @@ const draw=()=>{g.setTransform(S,0,0,S,0,0);const c=Math.round(cam*S)/S;
  else if(!seen.size&&P.x<200&&P.x>80){const s='>>>';T(s,W-34,110,'#d43a1a','25px VT323')}};
 const fit=()=>{const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S=Math.max(1,Math.ceil(b.height*d/H));W=Math.max(150,b.width/b.height*H);cv.width=Math.round(W*S);cv.height=H*S;W=cv.width/S};
 const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
  // a cheat code, like the old days: type chief for every CD
- code=(code+e.key).slice(-5);if(code==='chief')cheat();
- if(gal>=0&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();hang(gal+(e.key==='ArrowLeft'?-1:1));return}const k=map[e.key],b=e.target.closest?.('button,a,input');if(k){K[k]=1;e.preventDefault()}else if(e.key==='Escape'){if(!$('win').hidden){shut();$('stage').focus({preventScroll:true})}}else if(e.key==='ArrowUp'||e.key==='w'){e.preventDefault();e.repeat||act()}else if((e.key===' '||e.key==='Enter')&&!b){e.preventDefault();if(!e.repeat)e.key===' '?jump():act()}});
-addEventListener('keyup',e=>{const k=map[e.key];if(k)K[k]=0});addEventListener('blur',()=>{K.l=K.r=0});
+ if(e.key.length===1)code=(code+e.key.toLowerCase()).slice(-5);if(code==='chief')cheat();
+ if(gal>=0&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();hang(gal+(e.key==='ArrowLeft'?-1:1));return}const k=map[lk(e)],b=e.target.closest?.('button,a,input');if(k){if(!e.repeat)K[k]=1;e.preventDefault()}else if(e.key==='Escape'){if(!$('win').hidden){shut();$('stage').focus({preventScroll:true})}}else if(e.key==='ArrowUp'||lk(e)==='w'){e.preventDefault();e.repeat||act()}else if((e.key===' '||e.key==='Enter')&&!b){e.preventDefault();if(!e.repeat)e.key===' '?jump():act()}});
+addEventListener('keyup',e=>{const k=map[lk(e)];if(k)K[k]=0});addEventListener('blur',()=>{K.l=K.r=G2.k=0});
 for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);k==='j'?jump():k==='o'?act():K[k]=1};b.onpointerup=b.onpointercancel=()=>{K[k]=0};b.onclick=e=>{if(e.detail===0)k==='j'?jump():k==='o'?act():(K[k]=1,setTimeout(()=>K[k]=0,350))}}
 $('wx').onclick=()=>{shut();$('stage').focus({preventScroll:true})};
-cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+cam,y=(e.clientY-b.top)/b.height*H,p=AP.findIndex(([a,c],i)=>x-QZ*ZW>=a-2&&x-QZ*ZW<a+AS[i][2]+2&&y>=c-2&&y<c+AS[i][3]+2);if(p>=0){hang(p);return}const n=itemAt(x,y);if(n>=0){name(n);return}if(y>66&&y<84&&x>12&&x<200){x<48?next('b'):x<116?next('g'):guest();return}const i=door.findIndex(d=>Math.abs(d-x)<40);if(i>=0){P.x=door[i];P.y=GY;near=i;open(i)}};
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+cam,y=(e.clientY-b.top)/b.height*H,p=AP.findIndex(([a,c],i)=>x-QZ*ZW>=a-2&&x-QZ*ZW<a+AS[i][2]+2&&y>=c-2&&y<c+AS[i][3]+2);if(p>=0){hang(p);return}if(x>95&&x<137&&y>98&&y<127){pong();return}const n=itemAt(x,y);if(n>=0){name(n);return}if(y>66&&y<84&&x>12&&x<200){x<48?next('b'):x<116?next('g'):guest();return}const i=door.findIndex(d=>Math.abs(d-x)<40);if(i>=0){P.x=door[i];P.y=GY;near=i;open(i)}};
 const ro=new ResizeObserver(fit);ro.observe($('stage'));fit();if(W<300)P.x=16; // a phone shows less at once, so start beside the shelves
 let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=16.6){step();acc-=16.6}bd.open?spin():draw();requestAnimationFrame(loop)};
-const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));cam=lim(P.x-W/2)}zone();file();requestAnimationFrame(n=>{last=n;loop(n)})};
+const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else hello();zone();file();requestAnimationFrame(n=>{last=n;loop(n)})};
 window.claude?.hot?.snapshot(save);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 document.fonts?.load('13px VT323');document.fonts?.load('12px VT323');document.fonts?.load('900 15px Archivo');
-window.__w={IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump};
+window.__w={IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2};
 }
