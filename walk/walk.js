@@ -11,9 +11,9 @@ const Z=[
 {k:'3',n:'The Daily Alpha',y:'',s:'Live On X, Rain Or Shine',d:'Four And A Half Years, Live',p:['Every week something new came out that nobody could explain. So I read it first, went live and explained it like a person.','The best thing the show made was never the show. It was the room full of regulars, and they are still around.'],a:['The Daily Alpha On X','https://x.com/The_Daily_Alpha'],f:[[300,142,60],[372,108,60]],cd:[402,90],o:235,t:'Daily Show',c:'#35d06b'},
 {k:'q',n:'Quadrillion',y:'2023',s:'21 Artists, One Bitcoin Collection',d:'November 2023',p:['I helped bring 21 artists together for one Bitcoin collection: 24 pieces, 2,100 editions.','Then it went up on real walls.'],a:['Read The nft now Story','https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/'],f:[[196,148,50],[262,114,50]],cd:[287,96],o:400,t:'Opening Night',c:'#ff5a36'},
 {k:'4',n:'The Card Chief',y:'2025',s:'One Character, One Very Yellow Table',d:'August 2025 To Now',p:['Some of these were only ever printed in one language. You do not have to read it. You will know who it is.','It is the only full Pikachu display on the show floor, out at a show most weeks, all over the country. Ask for anything else and I will point you to a very nice table down the aisle.'],a:['@the_card_chief','https://www.instagram.com/the_card_chief/'],f:[[64,146,70]],cd:[98,128],o:300,t:'Show Floor',c:'#ffd21f'},
-{k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['A trust score for people who trade. Reviews and connected accounts sit in one place, so even a stranger shows up with a track record.','I lead business development here, which is mostly the art of being worth trusting.'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
-{k:'6',n:'bytie',y:'2026',s:'Thirty Minutes A Day, No Tech Degree',d:'December 2026 To Now',p:['A game that teaches people who are new to AI to write prompts that work, with a small companion that levels up as they do.','ChiefnVentures makes it and publishes it. The lessons are free, and they even work offline.'],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
-{k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['Some things about the internet never change.','If a business runs on late nights and sticky notes, there is a good system in there waiting to get out. Finding it is the fun part.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
+{k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['The trust score gets you in the door. The rest runs your table: inventory, bulk orders and, soon, the books by text.','I lead business development.'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
+{k:'6',n:'bytie',y:'2026',s:'Thirty Minutes A Day, No Tech Degree',d:'December 2026 To Now',p:['Everybody got handed the smartest tool ever made and no manual. So I built the manual, and made it a game.'],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
+{k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['A library book, a packed dance floor, a funded dinosaur, 21 artists and one very yellow table. It looks random until you see the pattern: I show up early, learn how the thing works and build what it is missing.','You are standing in front of the next one.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
 const NZ=Z.length,AT=k=>Z.findIndex(o=>o.k===k),HQ=AT('h'); // the stages before HQ are the About Me, the rest are the ventures
 const $=i=>document.getElementById(i),cv=$('c'),main=cv.getContext('2d'),ZW=480,H=225,GY=188,WW=Z.length*ZW,calm=matchMedia('(prefers-reduced-motion: reduce)');
 let g=main,W=400,S=3,TP=0,cam=0,t=0,z=-1,near=-1,msg='',msgT=0;
@@ -90,7 +90,7 @@ const LO=[
 ['v','orders',64,116,48,32,'The First Automations','If a job is boring and has to be right every time, a machine should do it.'],
 ['v','lights',60,36,300,28,'Closing Time','The big chains have software for this part. Everyone else has a tired owner and a calculator.'],
 ['v','spk',322,126,24,50,'Get The Word Out','A party nobody hears about is a meeting.'],
-['2','chart',288,122,64,48,'The Charts','They were also there. Half of it was money. The other half was whoever had the attention of the room.',312],
+['2','chart',288,122,64,48,'The Charts','Anyone can read a chart. The money was in reading the room.',312],
 ['2','wagmi',286,98,112,16,"We're All Gonna Make It","Said on the good days. Meant more on the bad ones.",356],
 ['d','raise',150,8,190,36,'The Raise','Demand ran past 10 times the allocation. For dinosaurs.',180],
 ['d','dino',248,102,54,84,'Better As A Pair','One makes it work, one makes sense. One makes cents, one makes dollars.'],
@@ -103,11 +103,9 @@ const LO=[
 ['4','pika',184,62,246,86,'The Pika Man','Nobody has to ask what this table is about.',215],
 ['4','deal',336,154,100,34,'From A Collector, For Collectors','The best deal is the one both sides brag about on the drive home.'],
 ['5','bro',34,120,92,40,'Every Hobby Has One','Usually typed right before the package does not arrive.'],
-['5','gate',256,130,16,58,'Show Your References','A good name should travel with you. Now it has a link.',268],
 ['5','score',422,132,36,56,'The Score','Quick to look up. Slow to earn. That is why it means something.'],
 ['6','ask',26,108,118,44,'Vague In, Vague Out','The robot was never being difficult. It just took you at your word.'],
 ['6','book',398,150,36,38,'The Book Again','One of these got me started. This one is for the next kid.'],
-['7','crate',270,67,32,22,"What's In The Crate",'Could be a tool. Could be a table. Could be another dinosaur. The first one got funded.'],
 ['7','mail',442,156,20,32,'Got Something To Build?','hello@chiefnventures.com']
 ].map(([k,id,x,y,w,h,n,p,sx])=>({i:Z.findIndex(o=>o.k===k),id,x,y,w,h,n,p,sx:sx??x+w/2}));
 // n counts the clicks, a runs down from AN to 0 after each one. found holds what has been clicked, so its spark goes out
@@ -253,9 +251,8 @@ q:f=>{ // gallery, opening night. The art is chief's Perpetuals collection
 5:f=>{ // refs
  r(0,0,ZW,H,'#0b0d12');for(let k=0;k<5;k++){for(let i=0;i<ZW;i+=3)r(i,70+k*12+Math.sin((i+(calm.matches?0:t*.4)-f(.4))/46+k*.5)*22,3,1.5,['#12305f','#1a4796','#2560cf','#3b7bff','#8db4ff'][k])}
  T('Know Who You',30,34,'#fff','700 17px Archivo');T('Are Dealing With.',30,53,'#fff','700 17px Archivo');
- // gate
+ // the checkpoint around the door
  r(170,96,92,92,'#1a2130');r(172,98,88,14,'#3b7bff');T('Checkpoint',216,108.5,'#fff','bold 9px Archivo','center');r(196,122,40,66,'#eaf1ff');
- if(u('gate').n%2)r(262,150,54,2,'#8db4ff');else r(262,132,2,56,'#8db4ff');r(260,148,6,40,'#2f3a52');
  // trust me bro
  r(34,120,92,40,'#151a24');r(34,120,92,1,'#2f3a52');T('"Trust Me Bro"',42,136,'#dfe9ff','500 10px Archivo');T(['Not A Reference.','Still Not One.','Nope.'][u('bro').n%3],42,150,'#ff8a8a','700 9px Archivo');r(78,160,2,28,'#2f3a52');
  for(const[x,y,w]of[[280,140,50],[345,104,60]]){r(x,y,w,6,'#3b7bff');r(x,y+6,w,3,'#1a4796')}
@@ -275,7 +272,7 @@ q:f=>{ // gallery, opening night. The art is chief's Perpetuals collection
  r(0,0,ZW,H,'#a9dcdf');disc(90+f(.8),52,18,'#fff7d6');for(let i=0;i<5;i++)cloud(i*120-30+f(.6),28+(i%3)*22,'#fff','#d6eff0');
  g.fillStyle='#7cc0a4';g.beginPath();g.moveTo(-50,H);for(let i=-50;i<=ZW+50;i+=10)g.lineTo(i,158+Math.sin((i-f(.3))/50)*12);g.lineTo(ZW+50,H);g.fill();
  // scaffold + crane
- r(330,30,5,158,'#e08a1d');r(270,30,150,5,'#e08a1d');for(let i=0;i<9;i++)r(330,44+i*16,5,2,'#8a4d06');{const q=u('crate'),x=272+Math.round(Math.sin(q.a/6)*q.a/14);r(286,35,1,34,'#17363a');box(x,69,28,18,'#d9a86c','#f0cd9c','#8f6840');if(q.n)T(['?','Soon'][q.n%2],x+14,82,'#5a3a18','14px VT323','center')}
+ r(330,30,5,158,'#e08a1d');r(270,30,150,5,'#e08a1d');for(let i=0;i<9;i++)r(330,44+i*16,5,2,'#8a4d06');
  // the mailbox
  r(450,172,4,16,'#8f6840');box(442,160,20,12,'#17363a','#4c7277','#0c2023');{const up=u('mail').n%2;r(460,up?154:164,2,8,'#d43a1a');if(up)r(460,154,6,4,'#d43a1a')}
  for(const[x,y,w]of[[150,150,60],[232,118,60]]){r(x,y,w,5,'#d9a86c');r(x,y+5,w,1,'#8f6840');r(x+4,y+6,3,GY-y-6,'#8f6840');r(x+w-7,y+6,3,GY-y-6,'#8f6840')}
