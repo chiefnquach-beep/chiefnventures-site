@@ -6,9 +6,9 @@ const Z=[
 {k:'1',n:'The Portal',y:'00s',s:'Flash Cartoons, Forums And Too Many Popups',d:'Early Internet',p:['Raised by Flash cartoons, soundboards and one hacker movie too many. Wanted the job. Still kind of want the job.','Got very good at closing popups. Jump on them, it works here too.'],f:[[190,146,70],[290,112,80]],cd:[330,94],o:430,t:'Flash Loops',c:'#d43a1a'},
 {k:'v',n:'The Event Floor',y:'2016',s:'Good Parties, Better Order Systems',d:'2016 To 2020',p:['Four years of throwing events in Texas is a good way to learn how a small business really runs: a lot of moving parts and never enough hands.','The first small automations came out of here, built to keep our own orders moving. The goal has not changed much: good tools for small businesses, not just the big ones.'],f:[[120,150,70],[210,116,64]],cd:[242,98],o:385,t:'Patio Set',c:'#ffc46b'},
 {k:'2',n:'Onchain',y:'2020',s:'First Look At Global Markets',d:'Since 2020',p:['Our first look at global markets, and at automation built on onchain provenance: a public record of who made what.','Attention is an economy like any other. What you contribute sets your path, and your value.','The rest was the people. Real camaraderie, through wins and losses, from a crowd that put its time, money and belief into a world of 1s and 0s.'],a:['Chief On X','https://x.com/chiefnquach'],f:[[120,152,44],[176,124,44],[232,96,44]],cd:[254,78],o:390,t:'GM Mix',c:'#ffb14a'},
-{k:'d',n:'The Dino League',y:'2021',s:'First Pitch, First Raise',d:'2021 To 2023',p:['A dinosaur basketball league is where we first met venture capital. We helped with an ICO and the raise around it, and learned what it takes to pitch.','The big lesson: there is real funding out there for well made ideas and dreams.','It also laid the groundwork for how we work now, with operations and product design as a pair to be reckoned with.'],f:[[60,150,80],[150,118,70]],cd:[185,100],o:330,t:'Halftime',c:'#0f8f84'},
+{k:'d',n:'The Dino League',y:'2021',s:'First Pitch, First Raise',d:'2021 To 2023',p:['A dinosaur basketball league is where we first met venture capital. We helped with an ICO and the raise around it, and learned to pitch.','It also made operations and product design a pair to be reckoned with.'],f:[[60,150,80],[150,118,70]],cd:[185,100],o:330,t:'Halftime',c:'#0f8f84'},
 {k:'h',n:'ChiefnVentures',y:'2022',s:'The Company It All Sits Under',d:'Founded 2022',p:['ChiefnVentures LLC. One roof for everything that came before and everything after this door.','Small office, big parking lot of ideas.'],a:['hello@chiefnventures.com','mailto:hello@chiefnventures.com'],f:[[70,148,64],[150,114,60]],cd:[180,96],o:307,t:'Paperwork',c:'#8db4ff'},
-{k:'3',n:'The Daily Alpha',y:'2022',s:'Taught Crypto Live On X, Four Hours A Day',d:'March 2022 To December 2025',p:['Co-founded a daily live show on X. Four hours a day for the first two to three years.','Teaching people how to fish on the blockchain.'],l:['1,000+ Hours On The Mic','Founder Interviews, Research And Education','A Team Of Four'],a:['The Daily Alpha On X','https://x.com/The_Daily_Alpha'],f:[[300,142,60],[372,108,60]],cd:[402,90],o:235,t:'Daily Show',c:'#35d06b'},
+{k:'3',n:'The Daily Alpha',y:'2022',s:'Taught Crypto Live On X, Four Hours A Day',d:'2022 To 2025',p:['A daily live show on X, run by a team of four. Founders came on and we asked the questions.','The point was teaching people how to fish on the blockchain.'],a:['The Daily Alpha On X','https://x.com/The_Daily_Alpha'],f:[[300,142,60],[372,108,60]],cd:[402,90],o:235,t:'Daily Show',c:'#35d06b'},
 {k:'q',n:'Quadrillion',y:'2023',s:'21 Artists, One Bitcoin Collection',d:'November 2023',p:['Co-founded Quadrillion Art and put 21 artists into one Bitcoin collection.','Opening night was at Superchief Gallery in Los Angeles. Real walls, real people, digital art.'],l:['24 Pieces, 2,100 Editions'],a:['Read The nft now Story','https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/'],f:[[196,148,50],[262,114,50]],cd:[287,96],o:400,t:'Opening Night',c:'#ff5a36'},
 {k:'4',n:'The Card Chief',y:'2025',s:'The Full Pika Table, At Shows Most Weeks',d:'August 2025 To Now',p:['Most tables have one or two Pikachus in a corner of the case. This one is the whole display.','Why have what everyone has in every other case.'],l:['A Show Most Weeks, All Over The Country','From A Collector, For Collectors','A Client List Built One Good Deal At A Time'],a:['@the_card_chief','https://www.instagram.com/the_card_chief/'],f:[[64,146,70]],cd:[98,128],o:300,t:'Show Floor',c:'#ffd21f'},
 {k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['Every hobby has a "trust me bro". REFS is the other option.','Chief leads business development here.'],l:['Check A Trust Score Before You Trade','Reviews And Connected Accounts In One Place','Then Build Yours'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
@@ -92,16 +92,13 @@ const LO=[
 ['v','spk',322,126,24,50,'Get The Word Out','A party nobody hears about is a meeting.'],
 ['2','chart',288,122,64,48,'The Charts','They were also there. Our first look at global markets, where attention trades like everything else.',312],
 ['2','wagmi',286,98,112,16,"We're All Gonna Make It","Said on the good days. Meant more on the bad ones.",356],
-['d','raise',150,8,190,36,'The Raise','We helped with it. Demand came in at more than 10 times the allocation. For dinosaurs.',180],
-['d','dino',248,102,54,84,'Better As A Pair','Operations and product design, side by side. This is where ours started.'],
-['d','deck',84,132,20,18,'The First Pitch','Our first look at venture capital. It turns out there is funding for well made ideas and dreams.'],
-['d','hoop',422,80,38,108,'Real Players','The dinos were made up. The players in our licensing work were in the NBA at the time.'],
+['d','raise',150,8,190,36,'The Raise','We helped with it. Demand ran past 10 times the allocation. For dinosaurs.',180],
+['d','dino',248,102,54,84,'Better As A Pair','Operations and product design. This is where ours started.'],
+['d','deck',84,132,20,18,'The First Pitch','Turns out there is funding for well made ideas and dreams.'],
 ['h','park',28,164,62,24,'Parking: 1','Small office, big parking lot of ideas.'],
 ['h','hq',258,62,126,20,'World Headquarters','ChiefnVentures LLC. Founded 2022. One desk, one guy.',372],
-['h','late',254,104,44,34,'Lights On','One roof for everything that came before, and everything after this door.',268],
 ['3','tower',40,34,96,74,'Live On X','Teaching people how to fish on the blockchain. Live, for almost four years.'],
 ['3','air',170,44,96,26,'1,000+ Hours On The Mic','Four hours a day, live, for the first two to three years.',196],
-['3','mic',258,120,18,32,'Guest Mic','Founders came on and we asked the questions. Four of us ran the show.',274],
 ['q','crowd',54,142,36,46,'Opening Night','Superchief Gallery, Los Angeles. Real walls and real people, for art that lives on Bitcoin.'],
 ['q','fan',334,144,16,44,'21 Artists','24 pieces, 2,100 editions, one Bitcoin collection. Every frame on these walls opens.'],
 ['4','same',62,144,74,44,'Same As Everybody','Most tables have one or two Pikachus in a corner of the case. Why have what everyone has?'],
@@ -198,16 +195,15 @@ d:f=>{ // a dinosaur basketball league, own art
  r(0,0,ZW,H,'#0f6b63');for(let j=0;j<4;j++){r(0,34+j*22,ZW,22,['#0c5a54','#0d615a','#0e665f','#0f6b63'][j]);for(let i=0;i<34;i++){const x=i*16+(j%2)*8-10+f(.15),y=48+j*22+(calm.matches?0:Math.round(Math.max(0,Math.sin(t/10+i*1.7+j))*2)),c=['#f2b134','#e8574a','#7fd1c1','#c9e265','#d08bd6'][(i*3+j)%5];r(x,y-8,9,8,c);r(x+5,y-6,6,4,c);r(x+5,y-7,2,2,'#10131a');r(x-1,y,9,6,(i+j)%2?'#fff':'#241000')}}
  // scoreboard
  box(150,8,190,36,'#241000','#6b3a12','#000');const rx=1+Math.round(9*(1-u('raise').a/AN));T('Allocation',188,22,'#ffb14a',undefined,'center');T('1x',188,36,'#ffe27a','16px VT323','center');T('Demand',306,22,'#ffb14a',undefined,'center');T(rx>9?'10x+':rx+'x',306,36,'#ff5a4a','16px VT323','center');T('The Raise',250,30,'#fff','13px VT323','center');
- r(0,122,ZW,8,'#fff1de');r(0,130,ZW,60,'#241000');r(0,132,ZW,56,'#0a4a44');T('MVF: Most Valuable Fossil',395,144,'#7fd1c1',undefined,'center');
+ r(0,122,ZW,8,'#fff1de');r(0,130,ZW,60,'#241000');r(0,132,ZW,56,'#0a4a44');T('MVF: Most Valuable Fossil',405,162,'#7fd1c1',undefined,'center');
  // benches
  for(const[x,y,w]of[[60,150,80],[150,118,70]]){r(x,y,w,5,'#fff1de');r(x,y+5,w,2,'#c9a06a');r(x+6,y+7,4,GY-y-7,'#c9a06a');r(x+w-10,y+7,4,GY-y-7,'#c9a06a')}
  // the pitch deck on the low bench. Its chart goes up when it is clicked
  {const q=u('deck'),n=q.n?1-q.a/AN:.25;r(85,133,18,17,'#241000');r(86,134,16,12,'#fff');for(let i=0;i<4;i++){const h=2+Math.round(i*2.3*n);r(88+i*3,145-h,2,h,q.n?'#1f9d5c':'#e8574a')}r(86,147,16,1,'#c9a06a')}
  // the big dino, jersey zero
  const X=248,Y=GY-Math.round(Math.abs(Math.sin(u('dino').a/AN*Math.PI*2))*14),h=calm.matches?0:Math.floor(t/36)%2;r(X-30,Y-30,10,6,'#7bbf4a');r(X-22,Y-36,12,12,'#7bbf4a');r(X-12,Y-46,34,34,'#7bbf4a');r(X-12,Y-44,34,24,'#e8574a');T('0',X+5,Y-27,'#fff','900 17px Archivo','center');r(X-8,Y-12,10,12,'#69a83d');r(X+10,Y-12,10,12,'#69a83d');r(X+2,Y-82-h,40,30,'#7bbf4a');r(X+30,Y-72-h,22,18,'#7bbf4a');r(X+2,Y-56-h,18,12,'#7bbf4a');r(X+26,Y-76-h,7,8,'#fff');r(X+30,Y-74-h,3,5,'#10131a');r(X+34,Y-60-h,18,2,'#3f7a24');r(X+47,Y-69-h,2,2,'#3f7a24');for(let i=0;i<4;i++)r(X+2+i*9,Y-86-h,5,5,'#f2b134');r(X+22,Y-38,8,5,'#69a83d');
- // hoop
- r(462,60,5,128,'#c9d6ce');r(452,52,5,44,'#fff');r(430,84,24,3,'#ff5a2a');for(let i=0;i<4;i++)r(432+i*6,87,1,14-i%2*3,'#fff');
- const sh=u('hoop').a,bb=sh?Math.sin(sh/AN*Math.PI)*122:calm.matches?0:Math.abs(Math.sin(t/16))*34;if(sh&&sh<34)T('Swish',418,76,'#ffe27a','14px VT323','center');disc(440,Math.round(GY-8-bb),8,'#ef7f2d');r(432,Math.round(GY-8-bb),16,1,'#6b1d00');r(440,Math.round(GY-16-bb),1,16,'#6b1d00');
+ // the ball
+ const bb=calm.matches?0:Math.abs(Math.sin(t/16))*34;disc(440,Math.round(GY-8-bb),8,'#ef7f2d');r(432,Math.round(GY-8-bb),16,1,'#6b1d00');r(440,Math.round(GY-16-bb),1,16,'#6b1d00');
  r(0,GY,ZW,H,'#e2a35a');for(let i=0;i<ZW;i+=34)r(i,GY+1,1,H,'#c9863c');r(0,GY,ZW,2,'#fff1de');r(120,GY+16,240,3,'#fff1de')},
 h:f=>{ // headquarters, still a blueprint
  r(0,0,ZW,H,'#1b4aa0');for(let i=0;i<ZW;i+=12)r(i,0,i%60?.5:1,H,i%60?'#2857ae':'#3565bd');for(let j=0;j<H;j+=12)r(0,j,ZW,j%60?.5:1,j%60?'#2857ae':'#3565bd');
@@ -215,7 +211,7 @@ h:f=>{ // headquarters, still a blueprint
  T('ChiefnVentures LLC',22,34,'#fff','800 21px Archivo');T('Founded 2022. One Roof For All Of It.',22,50,'#bfd6ff','500 11px Archivo');
  // the office
  r(246,92,150,96,'#163d86');ln(246,92,150,96);r(238,84,166,9,'#163d86');ln(238,84,166,9);ln(258,62,126,20);r(258,62,126,20,'#fff');T(['World Headquarters','Also The Break Room','Moon Office Pending'][u('hq').n%3],321,75.5,'#123472','13px VT323','center');r(280,82,1.5,3,L);r(360,82,1.5,3,L);
- for(const x of[256,346]){if(u('late').n%2)r(x,106,40,30,'#ffe27a');ln(x,106,40,30);r(x+19,106,1.5,30,L);r(x,120,40,1.5,L)}
+ for(const x of[256,346]){ln(x,106,40,30);r(x+19,106,1.5,30,L);r(x,120,40,1.5,L)}
  r(290,140,34,48,'#fff');r(293,143,28,45,'#8db4ff');r(314,165,3,3,'#123472');
  // dimension lines
  r(246,56,150,1,S2);r(246,52,1,9,S2);r(395,52,1,9,S2);T('One Desk Wide',321,52,S2,undefined,'center');r(412,92,1,96,S2);r(408,92,9,1,S2);r(408,187,9,1,S2);T('One Guy',419,143,S2);
@@ -233,7 +229,7 @@ h:f=>{ // headquarters, still a blueprint
  // on air
  r(170,44,96,26,'#000');const oa=u('air').n%2;r(172,46,92,22,oa?'#2a1512':'#c8281e');T(oa?'Off Air':'On Air',218,62,oa?'#8d5b55':'#fff','24px VT323','center');T('4 Hours A Day. No Really.',218,82,'#8fd6a8',undefined,'center');
  // desk, two mics
- r(168,150,128,8,'#35d06b');r(172,158,120,30,'#0a100d');T('TDA',232,179,'#35d06b','bold 18px Archivo','center');for(const x of[186,266]){r(x,132,2,18,'#c9d6ce');r(x-4,122,10,12,'#c9d6ce');r(x-4,125,10,1,'#5b6a61');r(x-4,129,10,1,'#5b6a61')}{const q=u('mic').a;if(q)for(let i=0;i<3;i++)if((q>>3)%4>i){r(275+i*5,125-i*2,2,6+i*4,'#35d06b')}}
+ r(168,150,128,8,'#35d06b');r(172,158,120,30,'#0a100d');T('TDA',232,179,'#35d06b','bold 18px Archivo','center');for(const x of[186,266]){r(x,132,2,18,'#c9d6ce');r(x-4,122,10,12,'#c9d6ce');r(x-4,125,10,1,'#5b6a61');r(x-4,129,10,1,'#5b6a61')}
  // speaker stacks as platforms
  for(const[x,y,w]of[[300,142,60],[372,108,60]]){box(x,y,w,GY-y,'#26332b','#4b6455','#0a100d');for(let j=y+18;j<GY-8;j+=30)for(const q of[x+15,x+w-15]){disc(q,j,10,'#0a100d');disc(q,j,6+(calm.matches?0:Math.floor(t/12+j)%2),'#4b6455');disc(q,j,2,'#0a100d')}}
  r(0,GY,ZW,H,'#0a100d');r(0,GY,ZW,3,'#4b6455');for(let i=0;i<ZW;i+=40)r(i,GY+10,24,2,'#16261c')},
