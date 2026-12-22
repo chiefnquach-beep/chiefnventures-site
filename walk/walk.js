@@ -4,7 +4,7 @@
 const Z=[
 {k:'0',n:'The Library',y:'90s',s:'Taught Myself HTML From A Library Book',d:'The 90s',p:['No class, no teacher. One how-to-HTML book off the library shelf, right next to the comics.','So the site starts here too. Grey page, blue links, one book.'],f:[[150,150,110],[290,118,90]],cd:[335,100],o:420,t:'Home Page',c:'#2f5fa8'},
 {k:'1',n:'The Portal',y:'00s',s:'Flash Cartoons, Forums And Too Many Popups',d:'Early Internet',p:['Raised by Flash cartoons, soundboards and one hacker movie too many. Wanted the job. Still kind of want the job.','Got very good at closing popups. Jump on them, it works here too.'],f:[[190,146,70],[290,112,80]],cd:[330,94],o:430,t:'Flash Loops',c:'#d43a1a'},
-{k:'v',n:'The Event Floor',y:'2016',s:'Event Coordinator In Texas For Four Years',d:'August 2016 To October 2020',p:['Event Coordinator at H.I., a hospitality group in Texas. Planned the events, hosted them and managed the vendors.','Everything after this is the same job with different tables.'],l:['Planned And Hosted Events','Managed The Vendors','Event Marketing And Promotions'],f:[[120,150,70],[210,116,64]],cd:[242,98],o:385,t:'Patio Set',c:'#ffc46b'},
+{k:'v',n:'The Event Floor',y:'2016',s:'Good Parties, Better Order Systems',d:'2016 To 2020',p:['Four years of throwing events with a hospitality group in Texas, and years of working up through the ranks in restaurants.','The first small automations came out of here, built to keep our own orders moving. It is also why bytie is headed for small mom and pop spots: they should get good AI tools too.'],f:[[120,150,70],[210,116,64]],cd:[242,98],o:385,t:'Patio Set',c:'#ffc46b'},
 {k:'2',n:'Onchain',y:'2020',s:'Went Full Time Into Crypto',d:'Full Time Since 2020',p:['Went full time in 2020. Found the next weird corner of the internet and stayed.','Here for the pixels, the memes and the people. The charts were also there.'],a:['Chief On X','https://x.com/chiefnquach'],f:[[120,152,44],[176,124,44],[232,96,44]],cd:[254,78],o:390,t:'GM Mix',c:'#ffb14a'},
 {k:'d',n:'The Dino League',y:'2021',s:'CMO For 10,000 Dinos In Basketball Jerseys',d:'February 2021 To September 2023',p:['CMO at C.D. Marketing, community and partnerships for 10,000 dinos in basketball jerseys.','Yes, a dinosaur basketball league. It made sense at the time and it still does.'],l:['The 10,000 Sold Out In 18 Minutes','Helped With The Venture Round. Demand Was Over 10 Times The Allocation','Licensing Work With Players Who Were In The NBA At The Time'],f:[[60,150,80],[150,118,70]],cd:[185,100],o:330,t:'Halftime',c:'#0f8f84'},
 {k:'h',n:'ChiefnVentures',y:'2022',s:'The Company It All Sits Under',d:'Founded 2022',p:['ChiefnVentures LLC. One roof for everything that came before and everything after this door.','Small office, big parking lot of ideas.'],a:['hello@chiefnventures.com','mailto:hello@chiefnventures.com'],f:[[70,148,64],[150,114,60]],cd:[180,96],o:307,t:'Paperwork',c:'#8db4ff'},
@@ -87,27 +87,27 @@ const LO=[
 ['0','count',330,140,60,28,'Visitor Counter','Every home page had one. Yes, this one counts.'],
 ['1','term',34,134,40,32,'One Hacker Movie Too Many','Wanted the job. Still kind of want the job.'],
 ['1','load',60,38,170,30,'Pl34s3 W4it','Flash cartoons, l33t speak, photoshopping forum signatures, and hackthissite.org in the background.'],
-['v','vend',52,122,78,14,'Vendor Check-In','Managing the vendors was my job. So was planning the night, and so was hosting it.'],
-['v','lights',60,36,300,28,'Lights','August 2016 to October 2020. Event Coordinator for a hospitality group in Texas.'],
-['v','spk',322,126,24,50,'Get The Word Out','Event marketing and promotions were on me too. A party nobody hears about is a meeting.'],
+['v','orders',64,116,48,32,'The First Automations','Small systems, built to keep our own orders moving. It turned into a habit.'],
+['v','lights',60,36,300,28,'Closing Time','Years of working up through the ranks in restaurants. It is why we want small mom and pop spots to have good AI tools.'],
+['v','spk',322,126,24,50,'Get The Word Out','A party nobody hears about is a meeting.'],
 ['2','gas',28,140,70,14,'What Is Gas','The fee for doing anything onchain. Some days it cost more than the thing.'],
-['2','chart',288,122,64,48,'The Charts','They were also there. I stayed for the pixels, the memes and the people.',312],
+['2','chart',288,122,64,48,'The Charts','They were also there. The pixels, the memes and the people are why we stayed.',312],
 ['2','wagmi',286,98,112,16,"We're All Gonna Make It","A greeting, a promise and not financial advice.",356],
 ['d','left',150,8,190,36,'Sold Out','All 10,000 went in 18 minutes. This replay is a little faster.',180],
-['d','dino',248,102,54,84,'Dino Resources','I was the CMO. Marketing, community and partnerships for 10,000 of these.'],
-['d','round',84,132,20,18,'The Venture Round','I helped with the raise. Demand came in at more than 10 times the allocation.'],
-['d','hoop',422,80,38,108,'Real Players','Licensing work with players who were in the NBA at the time.'],
+['d','dino',248,102,54,84,'Dino Resources','Marketing, community and partnerships for 10,000 of these. Somebody had to.'],
+['d','round',84,132,20,18,'The Venture Round','Helped with the raise. Demand came in at more than 10 times the allocation. For dinosaurs.'],
+['d','hoop',422,80,38,108,'Real Players','The dinos were made up. The players in our licensing work were in the NBA at the time.'],
 ['h','park',28,164,62,24,'Parking: 1','Small office, big parking lot of ideas.'],
 ['h','hq',258,62,126,20,'World Headquarters','ChiefnVentures LLC. Founded 2022. One desk, one guy.',372],
 ['h','late',254,104,44,34,'Lights On','One roof for everything that came before, and everything after this door.',268],
-['3','tower',40,34,96,74,'Live On X','March 2022 to December 2025. Teaching people how to fish on the blockchain.'],
+['3','tower',40,34,96,74,'Live On X','Teaching people how to fish on the blockchain. Live, for almost four years.'],
 ['3','air',170,44,96,26,'1,000+ Hours On The Mic','Four hours a day, live, for the first two to three years.',196],
-['3','mic',258,120,18,32,'Guest Mic','Founder interviews, research and education, from a team of four.',274],
-['q','crowd',54,142,36,46,'Opening Night','November 2023 at Superchief Gallery in Los Angeles. Real walls, real people, digital art.'],
+['3','mic',258,120,18,32,'Guest Mic','Founders came on and we asked the questions. Four of us ran the show.',274],
+['q','crowd',54,142,36,46,'Opening Night','Superchief Gallery, Los Angeles. Real walls and real people, for art that lives on Bitcoin.'],
 ['q','fan',334,144,16,44,'21 Artists','24 pieces, 2,100 editions, one Bitcoin collection. Every frame on these walls opens.'],
 ['4','same',62,144,74,44,'Same As Everybody','Most tables have one or two Pikachus in a corner of the case. Why have what everyone has?'],
 ['4','pika',184,62,246,86,'The Pika Man','Not a corner of the case. The whole display.',215],
-['4','deal',336,154,100,34,'From A Collector, For Collectors','A show most weeks, all over the country. The client list was built one good deal at a time.'],
+['4','deal',336,154,100,34,'From A Collector, For Collectors','A show most weeks, all over the country. One good deal at a time.'],
 ['5','bro',34,120,92,40,'Every Hobby Has One','REFS is the other option.'],
 ['5','gate',256,130,16,58,'Show Your References','Reviews and connected accounts, all in one place.',268],
 ['5','score',422,132,36,56,'The Score','Check a trust score before you trade. Then build yours.'],
@@ -181,7 +181,8 @@ v:f=>{ // event floor: a patio at night
  r(132,141,4,9,'#8fd6c8');r(170,143,8,7,'#ffc46b');r(172,140,4,3,'#fff6e6');
  // agave pots
  for(const x of[34,456]){r(x-10,170,20,18,'#c9704a');for(let q=-3;q<=3;q++){g.fillStyle=q%2?'#3f9a74':'#2f7d5b';g.beginPath();g.moveTo(x+q*2-2,170);g.lineTo(x+q*7,146+Math.abs(q)*4);g.lineTo(x+q*2+2,170);g.fill()}}
- sign(52,122,u('vend').n%2?'All Checked In':'Vendor Check-In','#fff6e6','#3a1420');
+ // the order screen on its stand. A click clears the list line by line, the next one brings new orders in
+ {const q=u('orders'),k=Math.floor((1-q.a/AN)*4),done=q.n%2?k:q.n?4-k:0;r(86,148,4,GY-148,'#1b0a14');r(78,GY-3,20,3,'#1b0a14');box(64,116,48,32,'#1b0a14','#c9704a','#000');r(66,118,44,28,'#0e1a18');T(done>3?'All Out':'Orders',88,126.5,'#ffc46b','12px VT323','center');for(let i=0;i<3;i++){const y=130+i*5,on=done>i;r(69,y,3,3,on?'#35c9b0':'#ff5a7a');r(75,y+1,[28,22,26][i],1,on?'#2f5a52':'#fff6e6')}}
  // stage and the door
  box(318,176,130,12,'#7a4a2b','#a5683f','#3a1420');for(const x of[324,424]){box(x,128,20,48,'#1b0a14','#5e2839','#000');const b=u('spk').a>>2&1;disc(x+10,142,6+b,b?'#c9704a':'#5e2839');disc(x+10,161,8+b,b?'#c9704a':'#5e2839')}
  r(366,130,38,46,'#1b0a14');r(369,133,32,43,'#ffc46b');T('RSVP Is A Suggestion',385,110,'#ffe2b0',undefined,'center');
