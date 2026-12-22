@@ -88,7 +88,7 @@ const LO=[
 ['1','term',34,134,40,32,'One Hacker Movie Too Many','Wanted the job. Still kind of want the job.'],
 ['1','load',60,38,170,30,'Pl34s3 W4it','Flash cartoons, l33t speak, photoshopping forum signatures, and hackthissite.org in the background.'],
 ['v','orders',64,116,48,32,'The First Automations','Small systems, built to keep our own orders moving. It turned into a habit.'],
-['v','lights',60,36,300,28,'Closing Time','Years of working up through the ranks in restaurants. It is why we want small mom and pop spots to have good AI tools.'],
+['v','lights',60,36,300,28,'Closing Time','Small businesses run on long nights and not enough hands. The good tools should be for them too.'],
 ['v','spk',322,126,24,50,'Get The Word Out','A party nobody hears about is a meeting.'],
 ['2','gas',28,140,70,14,'What Is Gas','The fee for doing anything onchain. Some days it cost more than the thing.'],
 ['2','chart',288,122,64,48,'The Charts','They were also there. The pixels, the memes and the people are why we stayed.',312],
