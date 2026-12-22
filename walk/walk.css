@@ -101,7 +101,7 @@ button{font:700 var(--t3)/20px var(--f);min-height:44px;padding:8px 14px;border:
 #snd{margin-left:auto}
 #win ul{margin:0 0 10px;padding-left:20px}#win .dt{font-weight:700}
 #win.art{width:max-content;max-width:calc(100% - 32px)}#win.art h2{font-size:var(--t3);line-height:20px;padding-block:2px}#win.art div{padding:10px}#win.art p{text-align:center}
-@media(max-width:600px),(max-height:500px){#win.big{position:fixed;z-index:3;top:50%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
+@media(max-width:600px),(max-height:640px){#win.big{position:fixed;z-index:3;top:50%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
 #win .sm{font-size:calc(var(--t3)*.85)}
 #win .row{display:flex;flex-wrap:wrap;gap:8px}
 #pc{display:block;margin:0 auto 6px;width:auto;height:auto;max-width:100%;border:4px solid #111}
