@@ -70,8 +70,8 @@
 [data-z="7"]{--k:1;--bg:#a9dcdf;--ink:#17363a;--link:#7a2c00;--box:#fff;--edge:#17363a;--f:Archivo,sans-serif;--r:10px;--on:#17363a;--onink:#fff}
 /* on a change of stage the words go out, the text colour switches while they are out, and they return once the background has mostly turned. A jump from the menu fades only the background */
 @media(prefers-reduced-motion:no-preference){:root{transition:--bg .35s,--box .35s,--edge .35s,--on .35s}:root.jump{transition:--bg .35s}
-h1,#keys,#snd,#jt,#ns,footer{transition:opacity .28s .16s}#pad p{transition:opacity .28s .16s}
-.swap :is(h1,#keys,#snd,#jt,#ns,footer){opacity:0;transition:opacity .16s}.swap #pad p{opacity:0;transition:opacity .16s}}
+h1,#keys,#snd,#tb,#jt,#ns,footer{transition:opacity .28s .16s}#pad p{transition:opacity .28s .16s}
+.swap :is(h1,#keys,#snd,#tb,#jt,#ns,footer){opacity:0;transition:opacity .16s}.swap #pad p{opacity:0;transition:opacity .16s}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:var(--t3)/24px var(--f)}
 a{color:var(--link)}
@@ -102,7 +102,7 @@ button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulatio
 #win h2 button{min-width:44px;padding:0}
 #win div{padding:14px}
 #win p{margin:0 0 10px}#win p:last-child{margin:0}
-#snd{margin-left:auto}
+#tb{margin-left:auto;padding:8px 6px;border-color:transparent;background:none;font:700 18px/20px ui-monospace,Menlo,Consolas,monospace;opacity:.6}#tb:hover,#tb:focus-visible{opacity:1}
 #win ul{margin:0 0 10px;padding-left:20px}#win .dt{font-weight:700}
 #win.art{width:max-content;max-width:calc(100% - 32px)}#win.art h2{font-size:var(--t3);line-height:20px;padding-block:2px}#win.art div{padding:10px}#win.art p{text-align:center}
 @media(max-width:600px),(max-height:640px){#win.big{position:fixed;z-index:3;top:50%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
@@ -178,4 +178,14 @@ footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 24px}
 footer{padding:8px 16px 10px;gap:0 32px}footer p{gap:0 14px;align-items:center}footer a{padding-block:10px}}
 @media(hover:none) and (orientation:portrait) and (max-height:600px){#stage{min-height:calc(270px + var(--hh))}}
 @media(hover:none) and (max-height:500px){footer{padding-block:2px;flex-wrap:nowrap}footer p{flex-wrap:nowrap}#win:not(.art){width:min(680px,calc(100% - 32px))}#win:not(.art) div{padding:10px 14px}#win:not(.art) p{margin-bottom:6px}}
-@media(max-width:350px){#ds{display:none}}
+@media(max-width:350px){#ds{display:none}:root{--t1:calc(18px*var(--k))}#tb{padding-inline:2px}}
+/* the terminal keeps one look in every stage */
+#term{width:min(760px,calc(100vw - 16px));height:min(560px,calc(100vh - 16px));height:min(560px,calc(100dvh - 16px));max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;background:#07100b;color:#c9f5d6;border:1px solid #2f6b47;border-radius:10px;box-shadow:0 18px 50px #000a;font:20px/24px VT323,ui-monospace,monospace;overscroll-behavior:none}
+#term[open]{display:flex;flex-direction:column}#term::backdrop{background:#000a}
+#term h2{flex:none;margin:0;padding:2px 2px 2px 14px;display:flex;justify-content:space-between;align-items:center;font:inherit;background:#0f2417;color:#7dffae}
+#term button{font:inherit;color:#7dffae;background:none;border:0;border-radius:4px;min-height:0;padding:0;text-align:left}#term h2 button,#tc button{min-height:44px;min-width:44px;text-align:center}
+#to{flex:1;overflow:auto;padding:10px 14px;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}#to div{white-space:pre-wrap;overflow-wrap:anywhere;min-height:24px}#to .in{color:#fff;margin-top:8px}#to button{text-decoration:underline;text-underline-offset:3px}#to a{color:#ffb000}
+#tc{flex:none;display:flex;gap:6px;padding:0 10px;overflow-x:auto;border-top:1px solid #1c3d29}#term #tc button{padding:0 10px;flex:none}
+#tf{flex:none;display:flex;gap:8px;align-items:center;padding:0 14px;border-top:1px solid #1c3d29;color:#7dffae}#tp{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}#ti{flex:1;min-height:48px;font:inherit;color:#fff;background:none;border:0;outline:none;caret-color:#7dffae}
+#term :focus-visible{outline:2px solid #ffb000;outline-offset:-2px}#term #ti:focus-visible{outline:none}
+@media(hover:none){#to button,#to a{display:inline-block;padding-block:8px}#term{margin:6px auto auto}}

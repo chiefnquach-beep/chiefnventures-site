@@ -435,6 +435,49 @@ const pong=()=>{shut();found.add('tv');K.l=K.r=0;Object.assign(G2,{on:0,s:0,o:0,
 const lk=e=>e.key.length===1?e.key.toLowerCase():e.key,PK={ArrowUp:-1,w:-1,ArrowDown:1,s:1};pg.onkeydown=e=>{const k=PK[lk(e)];if(k){G2.k=k;e.preventDefault()}else if(e.key===' '&&e.target!==$('px')){e.preventDefault();if(!e.repeat)serve()}};pg.onkeyup=e=>{if(PK[lk(e)]===G2.k)G2.k=0};
 $('px').onclick=()=>pg.close();pg.onclose=()=>$('stage').focus({preventScroll:true});
 
+// the terminal behind the >_ button. It reads public repos straight from GitHub, with no key, and prints only names, descriptions and files, always as plain text.
+// GHX: the private preview has no network, so its build puts a saved copy of a few answers here. CVF: where /get resume finds the file. Empty means there is none yet
+const GH='chiefnquach-beep',GHX=null,CVF='';
+const tm=$('term'),tout=$('to'),tin=$('ti'),cache=new Map(),past=[];let cwd=[],pi=0,busy=false;
+// a line is made of plain text, [command, label] for one that can be tapped, or {href, text} for a link
+const line=(...a)=>{const d=document.createElement('div');for(const p of a){if(Array.isArray(p)){const b=document.createElement('button');b.type='button';b.textContent=p[1]??p[0];b.onclick=()=>exec(p[0]);d.append(b)}else if(p?.href){const l=document.createElement('a');l.href=p.href;l.target='_blank';l.rel='noopener noreferrer';l.textContent=p.text;d.append(l)}else d.append(p)}tout.append(d);while(tout.childElementCount>900)tout.firstChild.remove();tout.scrollTop=tout.scrollHeight;return d};
+const web=(p,file)=>({href:'https://github.com/'+GH+(p.length?'/'+p.map(encodeURIComponent).join('/').replace('/',p.length>1?(file?'/blob/HEAD/':'/tree/HEAD/'):'/'):''),text:'Open On GitHub'});
+const ask=async p=>{if(cache.has(p))return cache.get(p);let v;if(GHX){v=GHX[p];if(!v)throw Error('This preview only holds a saved copy of a few files. The live site reads them all.')}
+ else{const r=await fetch('https://api.github.com/'+p,{headers:{Accept:'application/vnd.github+json'},credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{throw Error('GitHub did not answer. Try again in a moment.')});
+  if(r.status===404)throw Error('No such file or project.');if(r.status===403||r.status===429)throw Error('GitHub only allows so many questions an hour. Try again later.');if(!r.ok)throw Error('GitHub said no ('+r.status+').');v=await r.json()}
+ cache.set(p,v);return v};
+const repos=async()=>(await ask('users/'+GH+'/repos?per_page=100&sort=pushed')).filter(r=>!r.private);
+const look2=p=>ask('repos/'+GH+'/'+encodeURIComponent(p[0])+'/contents/'+p.slice(1).map(encodeURIComponent).join('/'));
+const where=s=>{const o=/^[/~]/.test(s)?[]:[...cwd];for(const q of s.replace(/^~/,'').split('/')){if(q==='..')o.pop();else if(q&&q!=='.')o.push(q)}return o};
+const CMD={
+ help(){line(['projects'],'  my public projects on GitHub');line(['ventures'],'  every stage of the walk. go refs takes you there');line(['about'],'  the short version');line(['contact'],'  where to find me');line('ls, cd, cat, open  look around inside a project');line(['clear'],'  ',['exit'])},
+ async projects(){const r=await repos();if(!r.length)return line('Nothing public yet.');for(const o of r){line(['cd /'+o.name,o.name+'/'],o.language?'  '+o.language:'');if(o.description)line('  '+o.description)}line('Tap a name to go in. ',web([]))},
+ async ls(a){const p=where(a);if(!p.length)return CMD.projects();const v=await look2(p);if(!Array.isArray(v))return line(p.at(-1));
+  for(const f of[...v].sort((x,y)=>(y.type==='dir')-(x.type==='dir')||x.name.localeCompare(y.name)))line([(f.type==='dir'?'cd /':'cat /')+[...p,f.name].join('/'),f.name+(f.type==='dir'?'/':'')]);line(['cd ..','Back'],'  ',web(p))},
+ async cd(a){const p=where(a||'~');if(p.length&&!Array.isArray(await look2(p)))return line('That is a file. Try cat.');cwd=p;return CMD.ls('')},
+ async cat(a){if(!a)return line('cat what? Try ls first.');let p=where(a);if(!p.length)return CMD.projects();let v=await look2(p);if(Array.isArray(v)){const f=v.find(f=>/^readme/i.test(f.name));if(!f)return line('That is a folder. Try ls.');p=[...p,f.name];v=await look2(p)}
+  let s=null;try{if(v.content&&v.encoding==='base64')s=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(v.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}catch{}
+  if(s===null||s.includes('\0'))return line('That one is not text. ',web(p,1));const l=s.split('\n'),top=line('');for(const q of l.slice(0,200))line(q.slice(0,400)||' ');if(l.length>200)line('... '+(l.length-200)+' more lines');line(web(p,1));top.scrollIntoView({block:'start'})},
+ open(a){const p=where(a),w=web(p,/\.\w+$/.test(p.at(-1)??'')&&p.length>1);line(w);window.open(w.href,'_blank','noopener,noreferrer')},
+ ventures(){Z.forEach(o=>line(['go '+o.n.toLowerCase(),o.n],'  '+o.s))},
+ go(a){const q=a.toLowerCase(),i=Z.findIndex(o=>o.n.toLowerCase()===q),j=i<0&&q?Z.findIndex(o=>o.n.toLowerCase().includes(q)):i;if(j<0)return line('No stage by that name. Try ',['ventures'],'.');tm.close();go(j,1)},
+ about(){line('ChiefnVentures. One desk, one guy, a lot of doors.');line('Walk through it out there, or look at how it is built in here: ',['cat /chiefnventures-site','the code for this site'],'.')},
+ contact(){line({href:'mailto:hello@chiefnventures.com',text:'hello@chiefnventures.com'});line({href:'https://x.com/chiefnquach',text:'x.com/chiefnquach'});line({href:'https://github.com/'+GH,text:'github.com/'+GH})},
+ whoami(){line('A visitor with good taste in buttons.')},pwd(){line('/'+cwd.join('/'))},date(){line(String(new Date()))},echo(a){line(a)},
+ sudo(){line('Nice try.')},
+ get(a){if(!/^(resume|cv)$/i.test(a))return line('get what?');if(!CVF)return line('It is being updated. Ask me for it: ',{href:'mailto:hello@chiefnventures.com',text:'hello@chiefnventures.com'});const l=document.createElement('a');l.href=CVF;l.download='Chief-CV.pdf';document.body.append(l);l.click();l.remove();line('Here you go. Chief-CV.pdf is on its way down.')},
+ clear(){tout.replaceChildren()},exit(){tm.close()}};
+const same={repos:'projects',github:'projects',dir:'ls',less:'cat',more:'cat',man:'help','?':'help',quit:'exit',close:'exit',cls:'clear',email:'contact'};
+const exec=async s=>{s=s.trim();if(!s||busy)return;busy=true;past.push(s);pi=past.length;line($('tp').textContent+' '+s).className='in';
+ const[c,...a]=s.replace(/^\//,'').split(/\s+/),k=c.toLowerCase(),n=same[k]??k;let w=0,t;try{if(!Object.hasOwn(CMD,n))line(c+': not a thing here. Try ',['help'],'.');else{t=setTimeout(()=>{w=line('Asking GitHub...')},350);await CMD[n](a.join(' '))}}catch(e){line(e.message)}
+ clearTimeout(t);if(w)w.remove();$('tp').textContent='~'+(cwd.length?'/'+cwd.join('/'):'')+' $';busy=false};
+// on a phone the keyboard covers half the screen, so the window keeps to the part that is still in view
+const tall=()=>{const v=window.visualViewport;if(v&&tm.open&&TC){tm.style.height=Math.round(v.height-12)+'px';tm.style.top=Math.round(v.offsetTop+6)+'px';tout.scrollTop=tout.scrollHeight}};
+const terminal=()=>{shut();K.l=K.r=0;rest();if(!tout.childElementCount){line('ChiefnVentures terminal. The back door to the same place.');line('Type ',['help'],' to see what works.')}tm.showModal();tall();if(!TC)tin.focus()};
+for(const c of['projects','ventures','help','clear']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>exec(c);$('tc').append(b)}
+$('tb').onclick=terminal;$('tx').onclick=()=>tm.close();tm.addEventListener('close',()=>$('stage').focus({preventScroll:true}));$('tf').onsubmit=e=>{e.preventDefault();const s=tin.value;tin.value="";exec(s)};
+tin.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pi=Math.max(0,Math.min(past.length,pi+(e.key==='ArrowUp'?-1:1)));tin.value=past[pi]??''}else if(e.ctrlKey&&e.key==='l'){e.preventDefault();CMD.clear()}};
+for(const n of['resize','scroll'])window.visualViewport?.addEventListener(n,tall);
 // the DJ booth: a pad controller. 12 tracks on two decks, every control works by touch and by keyboard
 const bd=$('booth'),dsc=[$('d0'),$('d1')].map(b=>({b,g:b.firstChild.getContext('2d'),a:0,last:null}));
 let tapMode=false,mixed=false,an=0;const hint=()=>tapMode?'Play The Pads By Hand':'Tap A Pad To Start It',lamps=()=>pad.forEach(b=>b.setAttribute('aria-pressed',!mute.has(+b.dataset.p)));const lcd=s=>{$('l2').textContent=s};
@@ -494,7 +537,7 @@ const beat=()=>{fin=true;K.l=K.r=0;gal=-1;$('win').className='big';$('wt').textC
 const shove=(x,s)=>{const d=P.x<x?-1:1;P.vx=d*3;P.vy=-2.4;P.x+=d*6;say(s)};
 const fight=oy=>{const B=boss;for(let i=bits.length;i--;){const b=bits[i];b[0]+=b[2];b[1]+=b[3];b[3]+=.16;if(b[1]>H)bits.splice(i,1)}
  // nothing moves while a window is open
- if(!$('win').hidden||bd.open||gd.open)return;
+ if(!$('win').hidden||bd.open||gd.open||tm.open)return;
  if(!B.hp){if(B.end&&z===NZ-1&&!--B.end)beat();return}
  if(z!==NZ-1){fees.length=0;B.c=0;return}
  if(!B.up){if(P.x>BX+110&&P.x<BX+384){B.up=1;say('Final Boss: The Paywall. Jump On Its Head')}else return}
@@ -573,7 +616,7 @@ const draw=()=>{const c=sn(cam);
 const top=document.querySelector('header');
 const fit=()=>{const hh=top.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),v=Math.max(1,b.height-hh);S=Math.max(1,Math.ceil(v*d/H));W=Math.max(150,b.width/v*H);TP=Math.round(hh/v*H*S);cv.width=Math.round(W*S);cv.height=H*S+TP;W=cv.width/S};
 const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.open||tm.open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
  // a cheat code, like the old days: type chief for every CD
  if(e.key.length===1)code=(code+e.key.toLowerCase()).slice(-5);if(code==='chief')cheat();
  if(gal>=0&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();hang(gal+(e.key==='ArrowLeft'?-1:1));return}const k=map[lk(e)],b=e.target.closest?.('button,a,input');if(k){if(!e.repeat)K[k]=1;e.preventDefault()}else if(e.key==='Escape'){if(!$('win').hidden){shut();$('stage').focus({preventScroll:true})}}else if(e.key==='ArrowUp'||lk(e)==='w'){e.preventDefault();e.repeat||act()}else if((e.key===' '||e.key==='Enter')&&!b){e.preventDefault();if(!e.repeat)e.key===' '?jump():act()}});
@@ -614,5 +657,5 @@ let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=1
 const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));(d.f||[]).forEach(i=>found.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else hello();was=[cam,P.x,P.y];zone(1);file();requestAnimationFrame(n=>{last=n;loop(n)})};
 window.claude?.hot?.snapshot(save);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 document.fonts?.load('13px VT323');document.fonts?.load('12px VT323');document.fonts?.load('900 15px Archivo');
-window.__w={IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2,LO,US,found,touch,D,joy,lo:()=>lo,look:()=>look,door};
+window.__w={exec,terminal,IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2,LO,US,found,touch,D,joy,lo:()=>lo,look:()=>look,door};
 }

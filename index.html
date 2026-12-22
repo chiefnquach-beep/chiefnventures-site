@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: data:; connect-src https://urkvmbesasulngyugoas.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: data:; connect-src https://urkvmbesasulngyugoas.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>ChiefnVentures</title>
 <meta name="description" content="Walk through every venture under ChiefnVentures LLC: a small side scrolling game in twelve stages.">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/walk/walk.css">
 </head>
 <body>
-<header><h1>ChiefnVentures</h1><p id="keys">Arrows To Walk, Space To Jump, Up To Open</p><button type="button" id="snd" aria-pressed="false">Sound: Off</button></header>
+<header><h1>ChiefnVentures</h1><p id="keys">Arrows To Walk, Space To Jump, Up To Open</p><button type="button" id="tb" aria-label="Open the terminal" title="Terminal">&gt;_</button><button type="button" id="snd" aria-pressed="false">Sound: Off</button></header>
 <div id="stage" tabindex="0" role="application" aria-label="Side scrolling walk through the ventures. The same stages are in the menu at the bottom of the screen.">
 <canvas id="c"></canvas><p id="sr" aria-live="polite"></p>
 <section id="win" hidden aria-live="polite"><h2><span id="wt"></span><button id="wx" type="button" aria-label="Close">X</button></h2><div id="wb"></div></section>
@@ -28,6 +28,10 @@
 <label class="xf" id="fd"><i></i><input type="range" id="xf" min="0" max="100" value="50" aria-label="Fader, Beat To Tune"><b>Beat</b><b>Tune</b></label>
 </div></dialog>
 <dialog id="pong" tabindex="-1" aria-labelledby="ph"><h2><span id="ph">TV Tennis</span><button id="px" type="button" aria-label="Close">X</button></h2><canvas id="pc2" width="240" height="150" role="img" aria-label="Paddle game. You are on the left"></canvas><p id="pn" role="status"></p></dialog>
+<dialog id="term" aria-labelledby="tt"><h2><span id="tt">&gt;_ Terminal</span><button id="tx" type="button" aria-label="Close">X</button></h2>
+<div id="to" role="log" tabindex="0" aria-label="Terminal output"></div>
+<div id="tc" role="group" aria-label="Quick commands"></div>
+<form id="tf"><label for="ti" id="tp">~ $</label><input id="ti" aria-label="Command" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></form></dialog>
 <dialog id="guest" aria-labelledby="gt"><h2><span id="gt">Guestbook</span><button id="gx" type="button" aria-label="Close">X</button></h2>
 <div class="gb"><div class="ge">
 <canvas id="gc" width="208" height="104" role="img" aria-label="Your tag on the wall"></canvas>
