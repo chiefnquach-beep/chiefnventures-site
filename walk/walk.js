@@ -436,8 +436,8 @@ const lk=e=>e.key.length===1?e.key.toLowerCase():e.key,PK={ArrowUp:-1,w:-1,Arrow
 $('px').onclick=()=>pg.close();pg.onclose=()=>$('stage').focus({preventScroll:true});
 
 // the terminal behind the >_ button. It reads public repos straight from GitHub, with no key, and prints only names, descriptions and files, always as plain text.
-// GHX: the private preview has no network, so its build puts a saved copy of a few answers here. CVF: where /get resume finds the file. Empty means there is none yet
-const GH='chiefnquach-beep',GHX=null,CVF='';
+// GHX: the private preview has no network, so its build puts a saved copy of a few answers here. CVF: where /get resume finds the file. That command is told to people one by one, so nothing here lists it
+const GH='chiefnquach-beep',GHX=null,CVF='/walk/chief-cv.pdf';
 const tm=$('term'),tout=$('to'),tin=$('ti'),cache=new Map(),past=[];let cwd=[],pi=0,busy=false;
 // a line is made of plain text, [command, label] for one that can be tapped, or {href, text} for a link
 const line=(...a)=>{const d=document.createElement('div');for(const p of a){if(Array.isArray(p)){const b=document.createElement('button');b.type='button';b.textContent=p[1]??p[0];b.onclick=()=>exec(p[0]);d.append(b)}else if(p?.href){const l=document.createElement('a');l.href=p.href;l.target='_blank';l.rel='noopener noreferrer';l.textContent=p.text;d.append(l)}else d.append(p)}tout.append(d);while(tout.childElementCount>900)tout.firstChild.remove();tout.scrollTop=tout.scrollHeight;return d};
@@ -453,7 +453,7 @@ const CMD={
  help(){line(['projects'],'  my public projects on GitHub');line(['ventures'],'  every stage of the walk. go refs takes you there');line(['about'],'  the short version');line(['contact'],'  where to find me');line('ls, cd, cat, open  look around inside a project');line(['clear'],'  ',['exit'])},
  async projects(){const r=await repos();if(!r.length)return line('Nothing public yet.');for(const o of r){line(['cd /'+o.name,o.name+'/'],o.language?'  '+o.language:'');if(o.description)line('  '+o.description)}line('Tap a name to go in. ',web([]))},
  async ls(a){const p=where(a);if(!p.length)return CMD.projects();const v=await look2(p);if(!Array.isArray(v))return line(p.at(-1));
-  for(const f of[...v].sort((x,y)=>(y.type==='dir')-(x.type==='dir')||x.name.localeCompare(y.name)))line([(f.type==='dir'?'cd /':'cat /')+[...p,f.name].join('/'),f.name+(f.type==='dir'?'/':'')]);line(['cd ..','Back'],'  ',web(p))},
+  for(const f of v.filter(f=>!/\.pdf$/i.test(f.name)).sort((x,y)=>(y.type==='dir')-(x.type==='dir')||x.name.localeCompare(y.name)))line([(f.type==='dir'?'cd /':'cat /')+[...p,f.name].join('/'),f.name+(f.type==='dir'?'/':'')]);line(['cd ..','Back'],'  ',web(p))},
  async cd(a){const p=where(a||'~');if(p.length&&!Array.isArray(await look2(p)))return line('That is a file. Try cat.');cwd=p;return CMD.ls('')},
  async cat(a){if(!a)return line('cat what? Try ls first.');let p=where(a);if(!p.length)return CMD.projects();let v=await look2(p);if(Array.isArray(v)){const f=v.find(f=>/^readme/i.test(f.name));if(!f)return line('That is a folder. Try ls.');p=[...p,f.name];v=await look2(p)}
   let s=null;try{if(v.content&&v.encoding==='base64')s=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(v.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}catch{}
