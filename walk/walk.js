@@ -7,13 +7,13 @@ const Z=[
 {k:'v',n:'The Event Floor',y:'2016',s:'Good Parties, Better Order Systems',d:'2016 To 2020',p:['A party is a small business that opens and closes in one night. There is no tomorrow to fix the orders.','So I started handing the boring parts to machines. I never really stopped.'],f:[[120,150,70],[210,116,64]],cd:[242,98],o:385,t:'Patio Set',c:'#ffc46b'},
 {k:'2',n:'Onchain',y:'2020',s:'First Look At Global Markets',d:'Since 2020',p:['A market that never closes, open to anyone with a wallet. It is a fast way to learn how the world prices things.','Nobody asks for your title in there. The record keeps itself, and it shows what you did.','Some weeks everybody won and some weeks everybody lost. The same names kept showing up, all of them betting on a world of 1s and 0s.'],a:['Chief On X','https://x.com/chiefnquach'],f:[[120,152,44],[176,124,44],[232,96,44]],cd:[254,78],o:390,t:'GM Mix',c:'#ffb14a'},
 {k:'d',n:'The Dino League',y:'2021',s:'First Pitch, First Raise',d:'2021 To 2023',p:['Try explaining a dinosaur basketball league to people who fund companies for a living. I helped do that, through an ICO and a raise.','The hard part was never the dinosaurs. It was having an idea that holds up, someone to run it and someone to design it.'],f:[[60,150,80],[150,118,70]],cd:[185,100],o:330,t:'Halftime',c:'#0f8f84'},
-{k:'h',n:'ChiefnVentures',y:'2022',s:'The Company It All Sits Under',d:'Founded 2022',p:['ChiefnVentures LLC. One roof for everything that came before and everything after this door.','Small office, big parking lot of ideas.'],a:['hello@chiefnventures.com','mailto:hello@chiefnventures.com'],f:[[70,148,64],[150,114,60]],cd:[180,96],o:307,t:'Paperwork',c:'#8db4ff'},
+{k:'h',n:'ChiefnVentures',y:'2022',s:'The Company It All Sits Under',d:'What Happens Here',p:['A live show, a gallery opening, a card table on tour, a trust score for traders and a game that teaches AI. Different rooms, same job: find what is worth building, make it work and get people to show up.'],a:['hello@chiefnventures.com','mailto:hello@chiefnventures.com'],f:[[70,148,64],[150,114,60]],cd:[180,96],o:307,t:'Paperwork',c:'#8db4ff'},
 {k:'3',n:'The Daily Alpha',y:'',s:'Live On X, Rain Or Shine',d:'Four And A Half Years, Live',p:['Every week something new came out that nobody could explain. So I read it first, went live and explained it like a person.','The best thing the show made was never the show. It was the room full of regulars, and they are still around.'],a:['The Daily Alpha On X','https://x.com/The_Daily_Alpha'],f:[[300,142,60],[372,108,60]],cd:[402,90],o:235,t:'Daily Show',c:'#35d06b'},
 {k:'q',n:'Quadrillion',y:'2023',s:'21 Artists, One Bitcoin Collection',d:'November 2023',p:['I helped bring 21 artists together for one Bitcoin collection: 24 pieces, 2,100 editions.','Then it went up on real walls.'],a:['Read The nft now Story','https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/'],f:[[196,148,50],[262,114,50]],cd:[287,96],o:400,t:'Opening Night',c:'#ff5a36'},
-{k:'4',n:'The Card Chief',y:'2025',s:'The Full Pika Table, At Shows Most Weeks',d:'August 2025 To Now',p:['Some of these were only ever printed in one language. You do not have to read it. You will know who it is.','Ask me for anything else and I will point you to a very nice table down the aisle.'],a:['@the_card_chief','https://www.instagram.com/the_card_chief/'],f:[[64,146,70]],cd:[98,128],o:300,t:'Show Floor',c:'#ffd21f'},
-{k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['Every hobby has a "trust me bro". REFS is the other option.','I lead business development here.'],l:['Check A Trust Score Before You Trade','Reviews And Connected Accounts In One Place','Then Build Yours'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
-{k:'6',n:'bytie',y:'2026',s:'The Game That Teaches You To Prompt',d:'December 2026 To Now',p:['A game that teaches you to write prompts that work.','The library book, for the next kid.'],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
-{k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['Some things about the internet never change.','Whatever comes next gets built here.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
+{k:'4',n:'The Card Chief',y:'2025',s:'One Character, One Very Yellow Table',d:'August 2025 To Now',p:['Some of these were only ever printed in one language. You do not have to read it. You will know who it is.','It is the only full Pikachu display on the show floor, out at a show most weeks, all over the country. Ask for anything else and I will point you to a very nice table down the aisle.'],a:['@the_card_chief','https://www.instagram.com/the_card_chief/'],f:[[64,146,70]],cd:[98,128],o:300,t:'Show Floor',c:'#ffd21f'},
+{k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['A trust score for people who trade. Reviews and connected accounts sit in one place, so even a stranger shows up with a track record.','I lead business development here, which is mostly the art of being worth trusting.'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
+{k:'6',n:'bytie',y:'2026',s:'Thirty Minutes A Day, No Tech Degree',d:'December 2026 To Now',p:['A game that teaches people who are new to AI to write prompts that work, with a small companion that levels up as they do.','ChiefnVentures makes it and publishes it. The lessons are free, and they even work offline.'],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
+{k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['Some things about the internet never change.','If a business runs on late nights and sticky notes, there is a good system in there waiting to get out. Finding it is the fun part.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
 const NZ=Z.length,AT=k=>Z.findIndex(o=>o.k===k),HQ=AT('h'); // the stages before HQ are the About Me, the rest are the ventures
 const $=i=>document.getElementById(i),cv=$('c'),main=cv.getContext('2d'),ZW=480,H=225,GY=188,WW=Z.length*ZW,calm=matchMedia('(prefers-reduced-motion: reduce)');
 let g=main,W=400,S=3,TP=0,cam=0,t=0,z=-1,near=-1,msg='',msgT=0;
@@ -95,8 +95,8 @@ const LO=[
 ['d','raise',150,8,190,36,'The Raise','Demand ran past 10 times the allocation. For dinosaurs.',180],
 ['d','dino',248,102,54,84,'Better As A Pair','One makes it work. The other makes it make sense.'],
 ['d','deck',84,132,20,18,'The First Pitch','Slide one, dinosaurs. Slide two, basketball. Nobody left.'],
-['h','park',28,164,62,24,'Parking: 1','Small office, big parking lot of ideas.'],
-['h','hq',258,62,126,20,'World Headquarters','ChiefnVentures LLC. Founded 2022. One desk, one guy.',372],
+['h','park',28,164,62,24,'Parking: 1','Reserved for whoever pulls up with the next good idea.'],
+['h','hq',258,62,126,20,'World Headquarters','Operations, product, marketing and events. The departments get along.',372],
 ['3','tower',40,34,96,74,'Teaching People To Fish','Hand someone a tip and they are good for a day. Show them how you found it and they stop needing you. That was the plan.'],
 ['3','air',170,44,96,26,'Thousands Of Hours Live','The trick to a daily show is the word daily.',196],
 ['q','crowd',54,142,36,46,'Opening Night, Los Angeles','You could own any of it without leaving the couch. People still came to stand in front of it.'],
@@ -104,12 +104,12 @@ const LO=[
 ['4','same',62,144,74,44,'Three For Five','Dig around. If you find a Pikachu in there, bring it over.'],
 ['4','pika',184,62,246,86,'The Pika Man','Nobody has to ask what this table is about.',215],
 ['4','deal',336,154,100,34,'From A Collector, For Collectors','The best deal is the one both sides brag about on the drive home.'],
-['5','bro',34,120,92,40,'Every Hobby Has One','REFS is the other option.'],
-['5','gate',256,130,16,58,'Show Your References','Reviews and connected accounts, all in one place.',268],
-['5','score',422,132,36,56,'The Score','Check a trust score before you trade. Then build yours.'],
-['6','ask',26,108,118,44,'Vague In, Vague Out','bytie is a game that teaches you to write prompts that work.'],
+['5','bro',34,120,92,40,'Every Hobby Has One','Usually typed right before the package does not arrive.'],
+['5','gate',256,130,16,58,'Show Your References','A good name should travel with you. Now it has a link.',268],
+['5','score',422,132,36,56,'The Score','Quick to look up. Slow to earn. That is why it means something.'],
+['6','ask',26,108,118,44,'Vague In, Vague Out','The robot was never being difficult. It just took you at your word.'],
 ['6','book',398,150,36,38,'The Book Again','One of these got me started. This one is for the next kid.'],
-['7','crate',270,67,32,22,"What's In The Crate",'Whatever comes next. It gets built here.'],
+['7','crate',270,67,32,22,"What's In The Crate",'Could be a tool. Could be a table. Could be another dinosaur. The first one got funded.'],
 ['7','mail',442,156,20,32,'Got Something To Build?','hello@chiefnventures.com']
 ].map(([k,id,x,y,w,h,n,p,sx])=>({i:Z.findIndex(o=>o.k===k),id,x,y,w,h,n,p,sx:sx??x+w/2}));
 // n counts the clicks, a runs down from AN to 0 after each one. found holds what has been clicked, so its spark goes out
@@ -208,7 +208,7 @@ d:f=>{ // a dinosaur basketball league, own art
 h:f=>{ // headquarters, still a blueprint
  r(0,0,ZW,H,'#1b4aa0');for(let i=0;i<ZW;i+=12)r(i,0,i%60?.5:1,H,i%60?'#2857ae':'#3565bd');for(let j=0;j<H;j+=12)r(0,j,ZW,j%60?.5:1,j%60?'#2857ae':'#3565bd');
  const L='#e8f1ff',S2='#8db4ff',ln=(x,y,w,h)=>{r(x,y,w,1.5,L);r(x,y+h-1.5,w,1.5,L);r(x,y,1.5,h,L);r(x+w-1.5,y,1.5,h,L)};
- T('ChiefnVentures LLC',22,34,'#fff','800 21px Archivo');T('Founded 2022. One Roof For All Of It.',22,50,'#bfd6ff','500 11px Archivo');
+ T('ChiefnVentures LLC',22,34,'#fff','800 21px Archivo');T('Founded 2022',22,50,'#bfd6ff','500 11px Archivo');
  // the office
  r(246,92,150,96,'#163d86');ln(246,92,150,96);r(238,84,166,9,'#163d86');ln(238,84,166,9);ln(258,62,126,20);r(258,62,126,20,'#fff');T(['World Headquarters','Also The Break Room','Moon Office Pending'][u('hq').n%3],321,75.5,'#123472','13px VT323','center');r(280,82,1.5,3,L);r(360,82,1.5,3,L);
  for(const x of[256,346]){ln(x,106,40,30);r(x+19,106,1.5,30,L);r(x,120,40,1.5,L)}
