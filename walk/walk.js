@@ -427,7 +427,9 @@ const spin=()=>{const now=ac?ac.currentTime:0;while(hits.length&&hits[0][0]<=now
    c.fillStyle=q>20.4?'#0b0c0d':q>17.6?((Math.atan2(Y,X)-s.a+12.566)*12/6.2832*2&1?'#5b616a':'#3d4249'):q>16.6?'#0b0c0d':q<2?'#0b0c0d':q<6?'#aab0b8':q<7?'#0b0c0d':a>.985&&q>9?'#ff9a3c':(q|0)%3===0?'#1b1e21':sh>.8?'#33373d':'#26292d';c.fillRect(x,y,1,1)}})};
 // walking into a stage fades the words out, changes the theme, and fades them back in. The colours fade in walk.css. A jump from the menu changes at once
 let dt=0;const zone=now=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));if(n===z)return;z=n;clearTimeout(dt);
- const b=document.body.classList,set=()=>{document.documentElement.dataset.z=Z[z].k;file();b.remove('swap')};if(now||calm.matches)set();else{b.add('swap');dt=setTimeout(set,180)}};
+ const b=document.body.classList,e=document.documentElement,set=()=>{e.classList.toggle('jump',!!now);e.dataset.z=Z[z].k;file();b.remove('swap')};
+ if(now||calm.matches){set();if(!calm.matches)for(const w of document.querySelectorAll('h1,#keys,#snd,#jt,#ns,footer'))w.animate({opacity:[0,0,1]},500)}
+ else{b.add('swap');dt=setTimeout(set,180)}};
 const lim=v=>Math.max(0,Math.min(WW-W,v));
 // the first thing a visitor sees. Walking, jumping or the X closes it
 const TC=matchMedia('(hover:none)').matches,CVL='<a href="/cv.pdf" download="Chief-CV.pdf">';
