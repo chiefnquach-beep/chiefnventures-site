@@ -12,7 +12,7 @@ const Z=[
 {k:'q',n:'Quadrillion',y:'2023',s:'21 Artists, One Bitcoin Collection',d:'November 2023',p:['I helped bring 21 artists together for one Bitcoin collection: 24 pieces, 2,100 editions.','Then it went up on real walls.'],a:['Read The nft now Story','https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/'],f:[[196,148,50],[262,114,50]],cd:[287,96],o:400,t:'Opening Night',c:'#ff5a36'},
 {k:'4',n:'The Card Chief',y:'2025',s:'One Character, One Very Yellow Table',d:'August 2025 To Now',p:['Some of these were only ever printed in one language. You do not have to read it. You will know who it is.','It is the only full Pikachu display on the show floor, out at a show most weeks, all over the country. Ask for anything else and I will point you to a very nice table down the aisle.'],a:['@the_card_chief','https://www.instagram.com/the_card_chief/'],f:[[64,146,70]],cd:[98,128],o:300,t:'Show Floor',c:'#ffd21f'},
 {k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['The trust score gets you in the door. The rest runs your table: inventory, bulk orders and, soon, the books by text.','I lead business development.'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
-{k:'6',n:'bytie',y:'2026',s:'Thirty Minutes A Day, No Tech Degree',d:'December 2026 To Now',p:['Everybody got handed the smartest tool ever made and no manual. So I built the manual, and made it a game.'],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
+{k:'6',n:'bytie',y:'2026',s:'Thirty Minutes A Day, No Tech Degree',d:'December 2026 To Now',p:["Everybody got handed the smartest tool ever made and no manual. So I made a manual you'll actually read."],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
 {k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['A library book, a packed dance floor, a funded dinosaur, 21 artists and one very yellow table. It looks random until you see the pattern: I show up early, learn how the thing works and build what it is missing.','You are standing in front of the next one.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
 const NZ=Z.length,AT=k=>Z.findIndex(o=>o.k===k),HQ=AT('h'); // the stages before HQ are the About Me, the rest are the ventures
 const $=i=>document.getElementById(i),cv=$('c'),main=cv.getContext('2d'),ZW=480,H=225,GY=188,WW=Z.length*ZW,calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,7 +93,7 @@ const LO=[
 ['2','chart',288,122,64,48,'The Charts','Anyone can read a chart. The money was in reading the room.',312],
 ['2','wagmi',286,98,112,16,"We're All Gonna Make It","Said on the good days. Meant more on the bad ones.",356],
 ['d','raise',150,8,190,36,'The Raise','Demand ran past 10 times the allocation. For dinosaurs.',180],
-['d','dino',248,102,54,84,'Better As A Pair','One makes it work, one makes sense. One makes cents, one makes dollars.'],
+['d','dino',248,102,54,84,'Better As A Pair','One makes sense. One makes dollars.'],
 ['h','hq',258,62,126,20,'World Headquarters','Operations, product, marketing and events. The departments get along.',372],
 ['3','tower',40,34,96,74,'Teaching People To Fish','Hand someone a tip and they are good for a day. Show them how you found it and they stop needing you. That was the plan.'],
 ['3','air',170,44,96,26,'Thousands Of Hours Live','The trick to a daily show is the word daily.',196],
@@ -346,7 +346,9 @@ const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('n
  // a row of 9 px pixel CDs, softened toward silver. Missing ones are a faint ring
  const c=$('ds'),q=c.getContext('2d');c.width=NZ*11-2;c.height=9;
  for(let i=0;i<NZ;i++)for(let y=0;y<9;y++)for(let x=0;x<9;x++){const d=Math.hypot(x-4,y-4);if(d>4.4)continue;const on=got.has(i);let f=on?(d<.8?'#10161e':d<2.4?CC[i]:(x-y>2&&d<4||y-x>2&&d<4)?'#eef3f7':'#aab4bf'):d>3.5?'#ffffff8c':'#ffffff1c';q.fillStyle=f;q.fillRect(i*11+x,y,1,1);if(on&&d>=.8&&d<2.4){q.fillStyle='#aab4bf59';q.fillRect(i*11+x,y,1,1)}}};
-$('jt').innerHTML=[['About Me',0,HQ],['Ventures',HQ,NZ]].map(([n,a,b])=>`<optgroup label="${n}">${Z.slice(a,b).map((o,i)=>`<option value="${a+i}">${o.n}${o.y?', '+o.y:''}</option>`).join('')}</optgroup>`).join('');
+// a narrow phone has no room for the year next to the name
+const SM=matchMedia('(max-width:600px)').matches;
+$('jt').innerHTML=[['About Me',0,HQ],['Ventures',HQ,NZ]].map(([n,a,b])=>`<optgroup label="${n}">${Z.slice(a,b).map((o,i)=>`<option value="${a+i}">${o.n}${o.y&&!SM?', '+o.y:''}</option>`).join('')}</optgroup>`).join('');
 $('jt').onchange=e=>{go(+e.target.value,1);$('stage').focus({preventScroll:true})};
 const open=i=>{gal=-1;hush2();itT=0;$('win').className='';seen.add(i);const o=Z[i];$('wt').textContent=o.n;$('wb').innerHTML=(o.d===o.n?'':`<p class="dt">${i<HQ?'About Me: ':''}${o.d}</p>`)+o.p.map(s=>`<p>${s}</p>`).join('')+(o.l?`<ul>${o.l.map(s=>`<li>${s}</li>`).join('')}</ul>`:'')+(o.a?`<p><a href="${o.a[1]}" target="_blank" rel="noopener">${o.a[0]}</a></p>`:'')+(i===0?'<p><button type="button" id="gu">Sign The Guestbook</button> <button type="button" id="tv">Play TV Tennis</button></p>':'')+(o.k==='q'?`<p><button type="button" id="gs">See All ${ART.length} Pieces</button></p>`:'')+(i===NZ-1?(got.size===NZ?`<p>All ${NZ} CDs. The burner is warm.</p><p><button type="button" id="bk">Open The DJ Booth</button> <button type="button" id="hk">${hack?'Eject The Mix':'Burn The Mix'}</button></p>`:`<p>${got.size} of ${NZ} CDs. Bring them all and the DJ booth opens.</p>`):'');$('win').hidden=false;file();
  if($('tv'))$('tv').onclick=pong;
@@ -482,7 +484,7 @@ let dt=0;const zone=now=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));
  else{b.add('swap');dt=setTimeout(set,180)}};
 const lim=v=>Math.max(0,Math.min(WW-W,v));
 // the first thing a visitor sees. Walking, jumping or the X closes it
-const TC=matchMedia('(hover:none)').matches;
+const TC=matchMedia('(hover:none)').matches;if(TC)$('keys').textContent='Drag To Walk, Swipe Up To Jump, Tap To Open';
 const hello=()=>{gal=-1;$('win').className='big';$('wt').textContent='Welcome';$('wb').innerHTML=`<p>This is ChiefnVentures: the ventures, the builds and how they get run. Walk through it, from a library computer in the 90s to what I'm building now.</p><ul><li><b>Go In The Doors.</b> The first five are about me, the rest are the ventures.</li><li><b>${TC?'Tap':'Click'} Things.</b> If it sparkles, it has a story.</li><li><b>Grab The CDs.</b> Get all 12 and you can DJ the mix.</li><li><b>Beat The Boss.</b> It waits at the end.</li></ul><p>${TC?"Don't feel like collecting? Something in the bottom bar opens up if you hold on to it.":"Don't feel like collecting? There's a five letter passcode. Type it anywhere."}</p><p class="row"><button type="button" id="hi">Start Walking</button></p>`;$('win').hidden=false;$('hi').focus({preventScroll:true});$('hi').onclick=()=>{shut();$('stage').focus({preventScroll:true})}};
 
 // the last boss: a paywall. Five jumps on its head close it. From the second hit it charges, and a fee that lands gives it one hit back. It guards nothing you need, so it can be skipped
@@ -518,7 +520,8 @@ const foe=()=>{const B=boss;if(B.hp&&!(B.hit&&B.hit%8>4)){const w=BS[B.hp],hh=BT
 const jump=()=>{if(!fin&&(P.on||(hack&&P.j<2))){P.vy=-5.2;P.on=0;P.j++;shut()}};
 // at the desk in The Portal the first press is the screen, the next ones the tape
 const act=()=>{if(near>=0)open(near);else if(look>=0&&!(z===1&&LO[look].id==='term'&&found.has('term')))touch(look);else if(P.y>GY-4&&((z===0&&P.x<150)||(z===1&&P.x<ZW+92)))next();else jump()};
-const step=()=>{was=[cam,P.x,P.y];if(gh>0)gh-=.05;if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0);if(a){P.d=a;P.vx+=a*.28;if(!$('win').hidden&&!fin)shut()}else P.vx*=.78;P.vx=Math.max(-2.3,Math.min(2.3,P.vx));
+const joy={id:null,x:0,y:0,low:0,up:false,off:-1e3,touch:false};
+const step=()=>{was=[cam,P.x,P.y];if(gh>0)gh-=.05;if(!calm.matches)t++;const a=(K.r?1:0)-(K.l?1:0)||joy.x,m=a?2.3*(.3+.7*Math.abs(a)):2.3;if(joy.up)joy.low+=(joy.y-joy.low)*.07;if(a){P.d=Math.sign(a);P.vx+=a*.28;if(!$('win').hidden&&!fin)shut()}else P.vx*=.78;P.vx=Math.max(-m,Math.min(m,P.vx));
  P.x=Math.max(16,Math.min(WW-16,P.x+P.vx));const oy=P.y;P.vy=Math.min(5,P.vy+.24);P.y+=P.vy;P.on=0;
  if(P.vy>=0){if(P.y>=GY){P.y=GY;P.vy=0;P.on=1}else for(const[x,y,w]of plat)if(P.x>x-6&&P.x<x+w+6&&oy<=y+.01&&P.y>=y){P.y=y;P.vy=0;P.on=1;break}}
  if(P.on)P.j=0;
@@ -575,7 +578,19 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.op
  if(e.key.length===1)code=(code+e.key.toLowerCase()).slice(-5);if(code==='chief')cheat();
  if(gal>=0&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();hang(gal+(e.key==='ArrowLeft'?-1:1));return}const k=map[lk(e)],b=e.target.closest?.('button,a,input');if(k){if(!e.repeat)K[k]=1;e.preventDefault()}else if(e.key==='Escape'){if(!$('win').hidden){shut();$('stage').focus({preventScroll:true})}}else if(e.key==='ArrowUp'||lk(e)==='w'){e.preventDefault();e.repeat||act()}else if((e.key===' '||e.key==='Enter')&&!b){e.preventDefault();if(!e.repeat)e.key===' '?jump():act()}});
 addEventListener('keyup',e=>{const k=map[lk(e)];if(k)K[k]=0});addEventListener('blur',()=>{K.l=K.r=G2.k=0});
-for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);k==='j'?jump():k==='o'?act():K[k]=1};b.onpointerup=b.onpointercancel=()=>{K[k]=0};b.onclick=e=>{if(e.detail===0)k==='j'?jump():k==='o'?act():(K[k]=1,setTimeout(()=>K[k]=0,350))}}
+// touch: a joystick that turns up under the thumb and follows it. Drag to walk, swipe up to jump, tap to open. A second finger jumps too.
+// low is the thumb's recent lowest point, so only a quick swipe counts as a jump. off is when the last drag ended, so its click is not taken for a tap
+const stick=$('joy'),JR=42,rest=()=>{joy.id=null;joy.x=0;stick.hidden=true;$('pad').classList.remove('on')};
+const grab=e=>{joy.touch=e.pointerType!=='mouse';if(!joy.touch&&e.currentTarget===cv)return;
+ if(joy.id!==null){joy.off=e.timeStamp;jump();return}
+ e.currentTarget.setPointerCapture(e.pointerId);Object.assign(joy,{id:e.pointerId,x:0,drag:false,sx:e.clientX,sy:e.clientY,bx:e.clientX,by:e.clientY,y:e.clientY,low:e.clientY,up:true})};
+const pull=e=>{if(e.pointerId!==joy.id)return;const x=e.clientX,y=joy.y=e.clientY;if(!joy.drag){if(Math.hypot(x-joy.sx,y-joy.sy)<9)return;joy.drag=true;stick.hidden=false;$('pad').classList.add('on')}
+ let dx=x-joy.bx,dy=y-joy.by;const n=Math.hypot(dx,dy);if(n>JR){joy.bx+=dx*(1-JR/n);joy.by+=dy*(1-JR/n);dx*=JR/n;dy*=JR/n}
+ joy.x=Math.abs(dx)<8?0:dx/JR;stick.style.transform=`translate(${joy.bx}px,${joy.by}px)`;stick.firstChild.style.transform=`translate(${dx}px,${dy}px)`;
+ if(joy.up){joy.low=Math.max(joy.low,y);if(joy.low-y>26){jump();joy.up=false;joy.low=y}}else{joy.low=Math.min(joy.low,y);if(y-joy.low>10){joy.up=true;joy.low=y}}};
+const drop=e=>{if(e.pointerId!==joy.id)return;const tap=!joy.drag&&e.type==='pointerup';if(joy.drag)joy.off=e.timeStamp;rest();if(tap&&e.currentTarget!==cv)jump()};
+for(const q of[cv,$('pad')]){q.onpointerdown=grab;q.addEventListener('pointermove',pull);q.onpointerup=q.onpointercancel=drop;q.addEventListener('contextmenu',e=>{if(joy.touch)e.preventDefault()})}
+addEventListener('blur',rest);
 $('wx').onclick=()=>{shut();$('stage').focus({preventScroll:true})};
 // what a point on the picture does: a function, or nothing
 const hit=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+cam,y=((e.clientY-b.top)/b.height*cv.height-TP)/S,d=door.findIndex(v=>Math.abs(v-x)<17&&y>GY-48),l=loreAt(x,y,0);
@@ -587,8 +602,10 @@ const hit=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+
  const m=loreAt(x,y,7);if(m>=0)return()=>touch(m);
  const i=door.findIndex(v=>Math.abs(v-x)<40);if(i>=0)return()=>enter(i)};
 const enter=i=>{P.x=door[i];P.y=GY;near=i;open(i)};
-cv.onclick=e=>{const f=hit(e);f?f():hush2()};
-cv.onpointermove=e=>{if(e.pointerType==='mouse')cv.style.cursor=hit(e)?'pointer':''};
+cv.onclick=e=>{if(e.timeStamp-joy.off<350)return;const f=hit(e);f?f():joy.touch&&lo<0&&!itT?jump():hush2()};
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')cv.style.cursor=hit(e)?'pointer':''});
+// on a phone a tall pop up grows up over the title first, then down over the buttons, and never past the top
+const place=()=>{const n=$('win').offsetHeight,s=$('stage').clientHeight,h=top.offsetHeight;if(n)$('win').style.setProperty('--wy',Math.max(8,Math.min(h+(s-h-n)/2,s-8-n))+'px')},rw=new ResizeObserver(place);rw.observe($('win'));rw.observe($('stage'));
 const ro=new ResizeObserver(fit);ro.observe($('stage'));ro.observe(top);fit();if(W<300)P.x=16; // a phone shows less at once, so start beside the shelves
 let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=16.6){step();acc-=16.6}if(bd.open)spin();else{
   // draw between the last two steps, so the walk is even on any screen speed
@@ -597,5 +614,5 @@ let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=1
 const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));(d.f||[]).forEach(i=>found.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else hello();was=[cam,P.x,P.y];zone(1);file();requestAnimationFrame(n=>{last=n;loop(n)})};
 window.claude?.hot?.snapshot(save);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 document.fonts?.load('13px VT323');document.fonts?.load('12px VT323');document.fonts?.load('900 15px Archivo');
-window.__w={IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2,LO,US,found,touch,D,lo:()=>lo,look:()=>look,door};
+window.__w={IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2,LO,US,found,touch,D,joy,lo:()=>lo,look:()=>look,door};
 }

@@ -70,8 +70,8 @@
 [data-z="7"]{--k:1;--bg:#a9dcdf;--ink:#17363a;--link:#7a2c00;--box:#fff;--edge:#17363a;--f:Archivo,sans-serif;--r:10px;--on:#17363a;--onink:#fff}
 /* on a change of stage the words go out, the text colour switches while they are out, and they return once the background has mostly turned. A jump from the menu fades only the background */
 @media(prefers-reduced-motion:no-preference){:root{transition:--bg .35s,--box .35s,--edge .35s,--on .35s}:root.jump{transition:--bg .35s}
-h1,#keys,#snd,#jt,#ns,footer{transition:opacity .28s .16s}#pad button{transition:color .28s .16s}
-.swap :is(h1,#keys,#snd,#jt,#ns,footer){opacity:0;transition:opacity .16s}.swap #pad button{color:transparent;transition:color .16s}}
+h1,#keys,#snd,#jt,#ns,footer{transition:opacity .28s .16s}#pad p{transition:opacity .28s .16s}
+.swap :is(h1,#keys,#snd,#jt,#ns,footer){opacity:0;transition:opacity .16s}.swap #pad p{opacity:0;transition:opacity .16s}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:var(--t3)/24px var(--f)}
 a{color:var(--link)}
@@ -86,12 +86,16 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#c{positio
 #stage:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 #stage:focus-visible{outline-offset:-3px}
 button{font:700 var(--t3)/20px var(--f);min-height:44px;padding:8px 14px;border:2px solid var(--edge);border-radius:var(--r);background:var(--box);color:var(--ink);cursor:pointer}
-#pad{display:none;gap:8px;padding:10px 16px 0;user-select:none;-webkit-user-select:none}
-#pad button{flex:1;min-height:56px;touch-action:none}
+/* touch: the space under the scene is a place for the thumb. The joystick itself turns up wherever the thumb lands */
+#pad{display:none;flex:1 1 96px;min-height:96px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pad p{margin:0;line-height:20px}#pad i{width:44px;height:44px;border-radius:50%;border:2px solid;opacity:.55;box-shadow:inset 0 0 0 9px var(--bg),inset 0 0 0 40px;transition:opacity .2s}#pad.on i{opacity:.15}
+#joy{position:fixed;z-index:4;left:-56px;top:-56px;width:112px;height:112px;border-radius:50%;pointer-events:none;background:#10161e59;border:2px solid #ffffffa6;box-shadow:0 0 0 1px #0006}#joy[hidden]{display:none}
+#joy i{position:absolute;inset:28px;border-radius:50%;background:#ffffffd9;border:1px solid #0008}
+button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media(max-width:600px){:root{--t1:calc(22px*var(--k))}header{gap:2px 8px;padding:10px 12px}#snd{padding-inline:8px}}
-@media(hover:none),(max-width:600px){#pad{display:flex}#keys{display:none}#stage{flex:none;height:calc(52vh + var(--hh))}}
-/* a phone held sideways: the game and its buttons fit one screen */
-@media(hover:none) and (max-height:500px){header{padding:4px 12px;flex-wrap:nowrap}#stage{min-height:0;height:calc(100vh - 122px + var(--hh));height:calc(100dvh - 122px + var(--hh))}#stage>#c{height:calc(100% - 38px)}#stage #dock{inset:auto 6px 4px}#pad{padding-top:6px}#pad button{min-height:50px}}
+@media(hover:none),(max-width:600px){#pad{display:flex}#keys{display:none}#stage{flex:none;height:calc(52vh + var(--hh))}#c{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}}
+/* a phone held sideways: the scene takes the screen, with the links in one row under it */
+@media(hover:none) and (max-height:500px){#pad{display:none}#keys{display:block;font-size:calc(14px*var(--k));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#snd{white-space:nowrap;flex:none}header{padding:4px 12px;flex-wrap:nowrap}#stage{min-height:0;height:calc(100vh - 48px);height:calc(100dvh - 48px)}#stage>#c{height:calc(100% - 38px)}#stage #dock{inset:auto 6px 4px}}
 #win{position:absolute;z-index:2;left:50%;top:calc(50% + var(--hh)/2);transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));max-height:calc(100% - 20px - var(--hh));overflow:auto;background:var(--box);color:var(--ink);border:2px solid var(--edge);border-radius:var(--r);box-shadow:6px 6px 0 #0006}
 #win[hidden]{display:none}
 #win h2{margin:0;padding:6px 6px 6px 14px;background:var(--on);color:var(--onink);font-size:var(--t2);line-height:26px;display:flex;justify-content:space-between;align-items:center}
@@ -166,3 +170,12 @@ body:has(dialog[open]){overflow:hidden}#pong:focus{outline:none}#pong::backdrop{
 @media(max-height:560px){#gc{position:static;max-width:calc((100vh - 130px)*2);margin:auto}}
 footer{margin-top:auto;padding:28px 24px 32px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+/* phones: a door's story may grow over the title and the buttons instead of scrolling, the links are thumb sized, and tall phones get taller buttons */
+@media(hover:none),(max-width:600px){
+#stage{overflow:visible}
+#win:not(.big,.art){top:var(--wy,8px);transform:translateX(-50%);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+#win.big .row:last-child{position:sticky;bottom:0;margin:0 -14px -14px;padding:8px 14px 14px;background:var(--box)}
+footer{padding:8px 16px 10px;gap:0 32px}footer p{gap:0 14px;align-items:center}footer a{padding-block:10px}}
+@media(hover:none) and (orientation:portrait) and (max-height:600px){#stage{min-height:calc(270px + var(--hh))}}
+@media(hover:none) and (max-height:500px){footer{padding-block:2px;flex-wrap:nowrap}footer p{flex-wrap:nowrap}#win:not(.art){width:min(680px,calc(100% - 32px))}#win:not(.art) div{padding:10px 14px}#win:not(.art) p{margin-bottom:6px}}
+@media(max-width:350px){#ds{display:none}}
