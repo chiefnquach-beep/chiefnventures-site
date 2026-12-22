@@ -93,9 +93,7 @@ const LO=[
 ['2','chart',288,122,64,48,'The Charts','They were also there. Half of it was money. The other half was whoever had the attention of the room.',312],
 ['2','wagmi',286,98,112,16,"We're All Gonna Make It","Said on the good days. Meant more on the bad ones.",356],
 ['d','raise',150,8,190,36,'The Raise','Demand ran past 10 times the allocation. For dinosaurs.',180],
-['d','dino',248,102,54,84,'Better As A Pair','One makes it work. The other makes it make sense.'],
-['d','deck',84,132,20,18,'The First Pitch','Slide one, dinosaurs. Slide two, basketball. Nobody left.'],
-['h','park',28,164,62,24,'Parking: 1','Reserved for whoever pulls up with the next good idea.'],
+['d','dino',248,102,54,84,'Better As A Pair','One makes it work, one makes sense. One makes cents, one makes dollars.'],
 ['h','hq',258,62,126,20,'World Headquarters','Operations, product, marketing and events. The departments get along.',372],
 ['3','tower',40,34,96,74,'Teaching People To Fish','Hand someone a tip and they are good for a day. Show them how you found it and they stop needing you. That was the plan.'],
 ['3','air',170,44,96,26,'Thousands Of Hours Live','The trick to a daily show is the word daily.',196],
@@ -198,8 +196,6 @@ d:f=>{ // a dinosaur basketball league, own art
  r(0,122,ZW,8,'#fff1de');r(0,130,ZW,60,'#241000');r(0,132,ZW,56,'#0a4a44');T('MVF: Most Valuable Fossil',405,162,'#7fd1c1',undefined,'center');
  // benches
  for(const[x,y,w]of[[60,150,80],[150,118,70]]){r(x,y,w,5,'#fff1de');r(x,y+5,w,2,'#c9a06a');r(x+6,y+7,4,GY-y-7,'#c9a06a');r(x+w-10,y+7,4,GY-y-7,'#c9a06a')}
- // the pitch deck on the low bench. Its chart goes up when it is clicked
- {const q=u('deck'),n=q.n?1-q.a/AN:.25;r(85,133,18,17,'#241000');r(86,134,16,12,'#fff');for(let i=0;i<4;i++){const h=2+Math.round(i*2.3*n);r(88+i*3,145-h,2,h,q.n?'#1f9d5c':'#e8574a')}r(86,147,16,1,'#c9a06a')}
  // the big dino, jersey zero
  const X=248,Y=GY-Math.round(Math.abs(Math.sin(u('dino').a/AN*Math.PI*2))*14),h=calm.matches?0:Math.floor(t/36)%2;r(X-30,Y-30,10,6,'#7bbf4a');r(X-22,Y-36,12,12,'#7bbf4a');r(X-12,Y-46,34,34,'#7bbf4a');r(X-12,Y-44,34,24,'#e8574a');T('0',X+5,Y-27,'#fff','900 17px Archivo','center');r(X-8,Y-12,10,12,'#69a83d');r(X+10,Y-12,10,12,'#69a83d');r(X+2,Y-82-h,40,30,'#7bbf4a');r(X+30,Y-72-h,22,18,'#7bbf4a');r(X+2,Y-56-h,18,12,'#7bbf4a');r(X+26,Y-76-h,7,8,'#fff');r(X+30,Y-74-h,3,5,'#10131a');r(X+34,Y-60-h,18,2,'#3f7a24');r(X+47,Y-69-h,2,2,'#3f7a24');for(let i=0;i<4;i++)r(X+2+i*9,Y-86-h,5,5,'#f2b134');r(X+22,Y-38,8,5,'#69a83d');
  // the ball
@@ -216,9 +212,6 @@ h:f=>{ // headquarters, still a blueprint
  // dimension lines
  r(246,56,150,1,S2);r(246,52,1,9,S2);r(395,52,1,9,S2);T('One Desk Wide',321,52,S2,undefined,'center');r(412,92,1,96,S2);r(408,92,9,1,S2);r(408,187,9,1,S2);T('One Guy',419,143,S2);
  for(const[x,y,w]of[[70,148,64],[150,114,60]]){r(x,y,w,7,'#163d86');ln(x,y,w,7);for(let q=x+6;q<x+w-4;q+=10)r(q,y+7,1,5,S2);r(x+w/2,y+12,1,GY-y-12,S2)}
- sign(28,164,u('park').n%2?'Parking: 0':'Parking: 1','#fff','#123472');
- // the one car, once it has been called
- if(u('park').n%2){const x=94-u('park').a*1.6;g.save();g.beginPath();g.rect(0,0,ZW,H);g.clip();r(x+8,170,22,8,'#163d86');ln(x+8,170,22,8);r(x,176,40,8,'#163d86');ln(x,176,40,8);disc(x+9,185,3,L);disc(x+31,185,3,L);g.restore()}
  r(0,GY,ZW,H,'#123472');r(0,GY,ZW,1.5,L);for(let i=-20;i<ZW;i+=10){g.strokeStyle='#3565bd';g.lineWidth=1;g.beginPath();g.moveTo(i,GY+14);g.lineTo(i+12,GY+2);g.stroke()}},
 3:f=>{ // studio
  r(0,0,ZW,H,'#0f1a14');for(let i=0;i<ZW;i+=16)for(let j=0;j<120;j+=16)r(i+1,j+1,14,14,(i/16+j/16)%2?'#16261c':'#132018');
