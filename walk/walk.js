@@ -56,7 +56,6 @@ const IT=[
 [0,'c','Jak And Daxter','#15171c','#5fb7e8',[21,14,31,14,21]],
 [0,'p','Counter-Strike 1.6','#3c4a36','#ffb000',[4,4,27,4,4]],
 [0,'p','Half-Life','#d8782a','#1b1b1b',[14,4,4,14,31]],
-[0,'p','Ventrilo','#4a5a78','#e9eef2',[14,17,17,27,27]],
 [0,'p','MapleStory','#f2e2b8','#d8541a',[4,21,31,14,4]],
 [0,'c','Halo','#4f8f3a','#e9ece4',[14,17,17,17,14]],
 [0,'c','Fable','#4f8f3a','#f0dfa0',[17,21,31,31,0]],
@@ -76,7 +75,7 @@ const items=s=>IT.forEach((o,i)=>{if(o[0]!==s)return;const[,k,,c,p,m]=o,{x,y,w,h
 const itemAt=(x,y)=>{let best=-1,d=7;IT.forEach((o,i)=>{const X=x-o[0]*ZW,q=Math.hypot(Math.max(o.x-X,0,X-o.x-o.w),Math.max(o.y-y,0,y-o.y-o.h));if(q<d){d=q;best=i}});return best};
 const name=i=>{shut();hush2();found.add('shelf');it=i;itT=260;$('sr').textContent=IT[i][2]};
 // walk the shelf from the keyboard or the Open button: one title after another
-const next=k=>{const q=IT.map((o,i)=>i).filter(i=>k===undefined?IT[i][0]===z:k==='b'?i<8:i>7&&i<20);name(q[(q.indexOf(it)+1)%q.length])};
+const next=k=>{const q=IT.map((o,i)=>i).filter(i=>k===undefined?IT[i][0]===z:k==='b'?i<8:i>7&&!IT[i][0]);name(q[(q.indexOf(it)+1)%q.length])};
 const tag=()=>{if(!itT)return;itT--;const o=IT[it],s=o[2];g.font='15px VT323';let l=[s];if(g.measureText(s).width>150){const w=s.split(' ');let n=1;while(w.slice(0,n).join(' ').length<s.length/2)n++;l=[w.slice(0,n).join(' '),w.slice(n).join(' ')]}
  const w=Math.ceil(Math.max(...l.map(e=>g.measureText(e).width)))+12,v=l.length*13+5,x=Math.round(Math.max(cam+4,Math.min(cam+W-w-4,o[0]*ZW+o.x+o.w/2-w/2))),y=o.y-v-4;
  r(x,y,w,v,'#000');r(x+1,y+1,w-2,v-2,'#fff');l.forEach((e,i)=>T(e,x+w/2,y+12+i*13,'#000','15px VT323','center'))};
@@ -116,12 +115,14 @@ const touch=j=>{shut();itT=0;msgT=0;const o=LO[j],q=US[o.id];q.n++;q.a=calm.matc
 // the closest one within m of a point
 const loreAt=(x,y,m)=>{let best=-1,d=m;LO.forEach((o,j)=>{const X=x-o.i*ZW,q=Math.hypot(Math.max(o.x-X,0,X-o.x-o.w),Math.max(o.y-y,0,y-o.y-o.h));if(q<=d&&(best<0||q<d)){d=q;best=j}});return best};
 const spark=(x,y,p)=>{const v=calm.matches?2:[0,1,2,3,2,1,0,0][Math.floor(t/9+p*3)%8];if(!v)return;r(x-v-1,y-1,v*2+3,3,'#000');r(x-1,y-v-1,3,v*2+3,'#000');r(x-v,y,v*2+1,1,'#ffe27a');r(x,y-v,1,v*2+1,'#ffe27a');r(x,y,1,1,'#fff')};
+// where the Look sign hangs: over the thing itself, never higher than the picture
+const lookAt=()=>{const o=LO[look];return[o.i*ZW+o.sx,Math.max(8,Math.min(P.y-60,o.y-14))]};
 const pill=(s,x,y)=>{r(x-20,y-4,40,14,'#000');r(x-19,y-3,38,12,'#fff');T(s,x,y+6.5,'#000','14px VT323','center');r(x-3,y+10,6,2,'#000')};
 const wrap=(s,w)=>{const l=[''];for(const e of s.split(' ')){const n=(l.at(-1)+' '+e).trim();if(g.measureText(n).width>w&&l.at(-1))l.push(e);else l[l.length-1]=n}return l};
 const lore=()=>{LO.forEach((o,j)=>{const x=o.i*ZW+o.x;if(x<cam+W&&x+o.w>cam&&!found.has(o.id))spark(Math.round(x+o.w-1),o.y+1,j)});
  // the shelves and the TV spark too, until one of them has been used
  if(cam<ZW&&!found.has('shelf')){spark(86,126,1);spark(141,128,2)}if(cam<ZW&&!found.has('tv'))spark(134,105,4);
- if(look>=0&&lo<0){const o=LO[look];pill('Look',o.i*ZW+o.sx,Math.max(8,Math.min(P.y-60,o.y-14)))}
+ if(look>=0&&lo<0)pill('Look',...lookAt());
  if(lo<0)return;const o=LO[lo];g.font='14px VT323';const m=Math.min(186,W-24),a=wrap(o.n,m),b=wrap(o.p,m),w=Math.ceil(Math.max(...[...a,...b].map(e=>g.measureText(e).width)))+12,h=a.length*13+b.length*12+10,x=Math.round(Math.max(cam+4,Math.min(cam+W-w-4,o.i*ZW+o.sx-w/2)));
  let y=o.y-h-5;if(y<3)y=o.y+o.h+5;if(y+h>GY)y=3;if(msgT&&y<30)y=30;
  r(x,y,w,h,'#000');r(x+1,y+a.length*13+3,w-2,h-a.length*13-4,'#fff');a.forEach((e,i)=>T(e,x+6,y+12+i*13,'#ffe27a','14px VT323'));b.forEach((e,i)=>T(e,x+6,y+a.length*13+14+i*12,'#000','14px VT323'))};
@@ -443,8 +444,8 @@ const tm=$('term'),tout=$('to'),tin=$('ti'),cache=new Map(),past=[];let cwd=[],p
 const line=(...a)=>{const d=document.createElement('div');for(const p of a){if(Array.isArray(p)){const b=document.createElement('button');b.type='button';b.textContent=p[1]??p[0];b.onclick=()=>exec(p[0]);d.append(b)}else if(p?.href){const l=document.createElement('a');l.href=p.href;l.target='_blank';l.rel='noopener noreferrer';l.textContent=p.text;d.append(l)}else d.append(p)}tout.append(d);while(tout.childElementCount>900)tout.firstChild.remove();tout.scrollTop=tout.scrollHeight;return d};
 const web=(p,file)=>({href:'https://github.com/'+GH+(p.length?'/'+p.map(encodeURIComponent).join('/').replace('/',p.length>1?(file?'/blob/HEAD/':'/tree/HEAD/'):'/'):''),text:'Open On GitHub'});
 const ask=async p=>{if(cache.has(p))return cache.get(p);let v;if(GHX){v=GHX[p];if(!v)throw Error('This preview only holds a saved copy of a few files. The live site reads them all.')}
- else{const r=await fetch('https://api.github.com/'+p,{headers:{Accept:'application/vnd.github+json'},credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{throw Error('GitHub did not answer. Try again in a moment.')});
-  if(r.status===404)throw Error('No such file or project.');if(r.status===403||r.status===429)throw Error('GitHub only allows so many questions an hour. Try again later.');if(!r.ok)throw Error('GitHub said no ('+r.status+').');v=await r.json()}
+ else{const r=await fetch('https://api.github.com/'+p,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout?.(10000),credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{throw Error('GitHub did not answer. Try again in a moment.')});
+  if(r.status===404)throw Error('No such file or project.');if(r.status===403||r.status===429)throw Error('GitHub only allows so many questions an hour. Try again later.');if(!r.ok)throw Error('GitHub said no ('+r.status+').');v=await r.json().catch(()=>{throw Error('GitHub did not answer. Try again in a moment.')})}
  cache.set(p,v);return v};
 const repos=async()=>(await ask('users/'+GH+'/repos?per_page=100&sort=pushed')).filter(r=>!r.private);
 const look2=p=>ask('repos/'+GH+'/'+encodeURIComponent(p[0])+'/contents/'+p.slice(1).map(encodeURIComponent).join('/'));
@@ -465,17 +466,17 @@ const CMD={
  contact(){line({href:'mailto:hello@chiefnventures.com',text:'hello@chiefnventures.com'});line({href:'https://x.com/chiefnquach',text:'x.com/chiefnquach'});line({href:'https://github.com/'+GH,text:'github.com/'+GH})},
  whoami(){line('A visitor with good taste in buttons.')},pwd(){line('/'+cwd.join('/'))},date(){line(String(new Date()))},echo(a){line(a)},
  sudo(){line('Nice try.')},
- get(a){if(!/^(resume|cv)$/i.test(a))return line('get what?');if(!CVF)return line('It is being updated. Ask me for it: ',{href:'mailto:hello@chiefnventures.com',text:'hello@chiefnventures.com'});const l=document.createElement('a');l.href=CVF;l.download='Chief-CV.pdf';document.body.append(l);l.click();l.remove();line('Here you go. Chief-CV.pdf is on its way down.')},
+ get(a){a=a.replace(/\/+$/,'');if(!/^(resume|cv)$/i.test(a))return line('get what?');if(!CVF)return line('It is being updated. Ask me for it: ',{href:'mailto:hello@chiefnventures.com',text:'hello@chiefnventures.com'});const l=document.createElement('a');l.href=CVF;l.download='Chief-CV.pdf';document.body.append(l);l.click();l.remove();line('Here you go. Chief-CV.pdf is on its way down.')},
  clear(){tout.replaceChildren()},exit(){tm.close()}};
 const same={repos:'projects',github:'projects',dir:'ls',less:'cat',more:'cat',man:'help','?':'help',quit:'exit',close:'exit',cls:'clear',email:'contact'};
 const exec=async s=>{s=s.trim();if(!s||busy)return;busy=true;past.push(s);pi=past.length;line($('tp').textContent+' '+s).className='in';
  const[c,...a]=s.replace(/^\//,'').split(/\s+/),k=c.toLowerCase(),n=same[k]??k;let w=0,t;try{if(!Object.hasOwn(CMD,n))line(c+': not a thing here. Try ',['help'],'.');else{t=setTimeout(()=>{w=line('Asking GitHub...')},350);await CMD[n](a.join(' '))}}catch(e){line(e.message)}
  clearTimeout(t);if(w)w.remove();$('tp').textContent='~'+(cwd.length?'/'+cwd.join('/'):'')+' $';busy=false};
 // on a phone the keyboard covers half the screen, so the window keeps to the part that is still in view
-const tall=()=>{const v=window.visualViewport;if(v&&tm.open&&TC){tm.style.height=Math.round(v.height-12)+'px';tm.style.top=Math.round(v.offsetTop+6)+'px';tout.scrollTop=tout.scrollHeight}};
+const tall=()=>{const v=window.visualViewport;if(v&&tm.open&&TC){const end=tout.scrollHeight-tout.scrollTop-tout.clientHeight<9;tm.style.height=Math.round(v.height-12)+'px';tm.style.top=Math.round(v.offsetTop+6)+'px';if(end)tout.scrollTop=tout.scrollHeight}};
 const terminal=()=>{shut();K.l=K.r=0;rest();if(!tout.childElementCount){line('ChiefnVentures terminal. The back door to the same place.');line('Type ',['help'],' to see what works.')}tm.showModal();tall();if(!TC)tin.focus()};
 for(const c of['projects','ventures','help','clear']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>exec(c);$('tc').append(b)}
-$('tb').onclick=terminal;$('tx').onclick=()=>tm.close();tm.addEventListener('close',()=>$('stage').focus({preventScroll:true}));$('tf').onsubmit=e=>{e.preventDefault();const s=tin.value;tin.value="";exec(s)};
+$('tb').onclick=terminal;$('tx').onclick=()=>tm.close();tm.addEventListener('close',()=>$('stage').focus({preventScroll:true}));$('tf').onsubmit=e=>{e.preventDefault();if(busy)return;const s=tin.value;tin.value="";exec(s)};
 tin.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pi=Math.max(0,Math.min(past.length,pi+(e.key==='ArrowUp'?-1:1)));tin.value=past[pi]??''}else if(e.ctrlKey&&e.key==='l'){e.preventDefault();CMD.clear()}};
 for(const n of['resize','scroll'])window.visualViewport?.addEventListener(n,tall);
 // the DJ booth: a pad controller. 12 tracks on two decks, every control works by touch and by keyboard
@@ -575,8 +576,10 @@ const step=()=>{was=[cam,P.x,P.y];if(gh>0)gh-=.05;if(!calm.matches)t++;const a=(
  near=door.findIndex(x=>Math.abs(P.x-x)<24&&P.y>GY-4);if(msgT)msgT--;zone();
  for(const k in US)if(US[k].a)US[k].a--;
  if(lo>=0&&(!--loT||Math.abs(P.x-LO[lo].i*ZW-LO[lo].sx)>W*.75))hush2();
+ const had=look;
  // what the Open key would touch from here. Not during the boss, where Up is a jump
  look=near>=0||P.y<GY-4||(z===NZ-1&&boss.up&&boss.hp)?-1:LO.reduce((b,o,j)=>{const d=Math.abs(P.x-o.i*ZW-o.sx);return d<20&&(b<0||d<Math.abs(P.x-LO[b].i*ZW-LO[b].sx))?j:b},-1);
+ if(look>=0&&look!==had&&lo<0&&!itT)$('sr').textContent='Look: '+LO[look].n+'. Press Up';
  // the ventures are behind the doors, so walking past the first two gets a word
  if(z<NZ-1&&!seen.has(z)&&!nudge.has(z)&&nudge.size<2&&!msgT&&P.x>door[z]+34&&P.x<door[z]+80){nudge.add(z);say('Missed A Door. The Story Is Inside')}
  const c=lim(P.x-W/2+P.d*24);cam+=(c-cam)*.09};
@@ -631,12 +634,13 @@ const pull=e=>{if(e.pointerId!==joy.id)return;const x=e.clientX,y=joy.y=e.client
  let dx=x-joy.bx,dy=y-joy.by;const n=Math.hypot(dx,dy);if(n>JR){joy.bx+=dx*(1-JR/n);joy.by+=dy*(1-JR/n);dx*=JR/n;dy*=JR/n}
  joy.x=Math.abs(dx)<8?0:dx/JR;stick.style.transform=`translate(${joy.bx}px,${joy.by}px)`;stick.firstChild.style.transform=`translate(${dx}px,${dy}px)`;
  if(joy.up){joy.low=Math.max(joy.low,y);if(joy.low-y>26){jump();joy.up=false;joy.low=y}}else{joy.low=Math.min(joy.low,y);if(y-joy.low>10){joy.up=true;joy.low=y}}};
-const drop=e=>{if(e.pointerId!==joy.id)return;const tap=!joy.drag&&e.type==='pointerup';if(joy.drag)joy.off=e.timeStamp;rest();if(tap&&e.currentTarget!==cv)jump()};
+const drop=e=>{if(e.pointerId!==joy.id)return;const tap=!joy.drag&&e.type==='pointerup';if(joy.drag)joy.off=e.timeStamp;rest();if(tap&&e.currentTarget!==cv)(z===NZ-1&&boss.up&&boss.hp?jump:act)()};
 for(const q of[cv,$('pad')]){q.onpointerdown=grab;q.addEventListener('pointermove',pull);q.onpointerup=q.onpointercancel=drop;q.addEventListener('contextmenu',e=>{if(joy.touch)e.preventDefault()})}
 addEventListener('blur',rest);
 $('wx').onclick=()=>{shut();$('stage').focus({preventScroll:true})};
 // what a point on the picture does: a function, or nothing
 const hit=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W+cam,y=((e.clientY-b.top)/b.height*cv.height-TP)/S,d=door.findIndex(v=>Math.abs(v-x)<17&&y>GY-48),l=loreAt(x,y,0);
+ if(look>=0&&lo<0){const[a,c]=lookAt();if(Math.abs(x-a)<24&&y>c-8&&y<c+14)return()=>touch(look)}
  if(d>=0)return()=>enter(d);if(l>=0)return()=>touch(l);
  const p=AP.findIndex(([a,c],i)=>x-QZ*ZW>=a-2&&x-QZ*ZW<a+AS[i][2]+2&&y>=c-2&&y<c+AS[i][3]+2);if(p>=0)return()=>hang(p);
  if(x>95&&x<137&&y>98&&y<127)return pong;
