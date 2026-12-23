@@ -1,6 +1,6 @@
 # ChiefnVentures
 
-> AI agents that take orders, chase quotes and fill the calendar for small businesses, plus every venture I run, on one page.
+> AI agents that take on orders, quotes or the calendar for small businesses, plus every venture I run, on one page.
 
 The home page is a side scrolling game in twelve stages. The company page has the same ventures as plain text.
 
