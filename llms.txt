@@ -14,6 +14,7 @@ The home page is a side scrolling game in twelve stages. The company page has th
 
 - AI agents for small businesses, usually in pairs: one does the job, the other checks it, and the owner has the last word
 - Start with one job, such as orders, follow-ups or scheduling. After that it is checked and tuned every month
+- Quotes by email, with a reply within 24 hours. Maintenance is monthly and can be cancelled any time. Accounts stay in the client's name
 - [Details and sample jobs](https://chiefnventures.com/company/#work)
 
 ## Ventures

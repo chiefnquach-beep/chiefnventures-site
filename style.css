@@ -45,6 +45,7 @@ dd>a:only-child{display:inline-block;padding:9px 0}.foot a{display:inline-block;
 .ticket h3{font-size:20px;margin:0 0 12px}
 .ticket ul{margin:0;padding:0;list-style:none}.ticket li{padding:12px 0;border-top:1px dashed var(--line)}.ticket li:last-child{padding-bottom:0}
 .ticket b{display:block}.ticket a{display:inline-block;padding:9px 0;margin:-9px 0}
+.said{margin:44px 0 0}.said blockquote{margin:0;max-width:26em;font:400 clamp(21px,2.8vw,27px)/1.35 Georgia,"Iowan Old Style","Times New Roman",serif}.said figcaption{margin-top:8px;font-size:15px}
 .sub{font-size:20px;margin:44px 0 0}.sub+.note{margin-top:4px}
 .demo{margin-top:16px}.story+.story{margin-top:32px}.demo.on .story+.story{margin-top:0}
 .demo.on{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 24px 24px}
@@ -84,7 +85,7 @@ figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
   .shots{grid-column:1}
   .venture{grid-template-columns:1fr;gap:16px;margin-top:40px}
   .offer{grid-template-columns:1fr;gap:32px}
-  .demo i{display:block}.on .end{min-height:10em}.demo.on{padding:16px 18px 20px}.demo button{padding:8px 12px}
+  .demo i{display:block}.on .end{min-height:11.8em}.demo.on{padding:16px 18px 20px}.demo button{padding:8px 12px}
   .how>div{grid-template-columns:1fr;gap:4px}
 }
 @media (max-width:480px){
