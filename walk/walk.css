@@ -107,7 +107,7 @@ button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulatio
 #win.art{width:max-content;max-width:calc(100% - 32px)}#win.art h2{font-size:var(--t3);line-height:20px;padding-block:2px}#win.art div{padding:10px}#win.art p{text-align:center}
 @media(max-width:600px),(max-height:640px){#win.big{position:fixed;z-index:3;top:50%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
 #win .sm{font-size:calc(var(--t3)*.85)}
-#win .row{display:flex;flex-wrap:wrap;gap:8px}#win a:not(.btn){display:inline-block;padding-block:4px}
+#win .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.age{flex:1 0 100%}@media(max-width:350px){#win .row>.btn,#hi{padding-inline:6px}}#win a:not(.btn){display:inline-block;padding-block:4px}
 .btn{display:inline-block;font:700 var(--t3)/20px var(--f);min-height:44px;padding:10px 14px;border:2px solid var(--edge);border-radius:var(--r);background:var(--box);color:var(--ink);text-decoration:none}
 #pc{display:block;margin:0 auto 6px;width:auto;height:auto;max-width:100%;border:4px solid #111}
 /* the glass bar sits over the ground, out of the way */
