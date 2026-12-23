@@ -1,0 +1,23 @@
+# ChiefnVentures
+
+> A live show, a gallery opening, a card table on tour, a trust score for traders and a game that teaches AI. Everything ChiefnVentures LLC does, on one page.
+
+The home page is a side scrolling game in twelve stages. The company page has the same ventures as plain text.
+
+## Pages
+
+- [The short version](https://chiefnventures.com/company/): every venture on one page
+- [The walk](https://chiefnventures.com/): the game, needs JavaScript
+- [Privacy](https://chiefnventures.com/privacy/)
+
+## Ventures
+
+- [bytie](https://bytie.ai): Thirty Minutes A Day, No Tech Degree. Everybody got handed the smartest tool ever made and no manual. So I made a manual you'll actually read.
+- [REFS](https://refs.me): Check Who You Are Dealing With First. The trust score gets you in the door. The rest runs your table: inventory, bulk orders and, soon, the books by text. I lead business development.
+- [The Card Chief](https://www.instagram.com/the_card_chief/): One Character, One Very Yellow Table. It is the only full Pikachu display on the show floor, out at a show most weeks, all over the country.
+- [Quadrillion](https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/): 21 Artists, One Bitcoin Collection. I helped bring 21 artists together for one Bitcoin collection: 24 pieces, 2,100 editions. Then it went up on real walls.
+- [The Daily Alpha](https://x.com/The_Daily_Alpha): Live On X, Rain Or Shine. Every week something new came out that nobody could explain. So I read it first, went live and explained it like a person. Four and a half years of that.
+
+## Contact
+
+- hello@chiefnventures.com

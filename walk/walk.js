@@ -13,7 +13,7 @@ const Z=[
 {k:'4',n:'The Card Chief',y:'2025',s:'One Character, One Very Yellow Table',d:'August 2025 To Now',p:['Some of these were only ever printed in one language. You do not have to read it. You will know who it is.','It is the only full Pikachu display on the show floor, out at a show most weeks, all over the country. Ask for anything else and I will point you to a very nice table down the aisle.'],a:['@the_card_chief','https://www.instagram.com/the_card_chief/'],f:[[64,146,70]],cd:[98,128],o:300,t:'Show Floor',c:'#ffd21f'},
 {k:'5',n:'REFS',y:'2026',s:'Check Who You Are Dealing With First',d:'2026 To Now',p:['The trust score gets you in the door. The rest runs your table: inventory, bulk orders and, soon, the books by text.','I lead business development.'],a:['refs.me','https://refs.me'],f:[[280,140,50],[345,104,60]],cd:[375,86],o:215,t:'References',c:'#3b7bff'},
 {k:'6',n:'bytie',y:'2026',s:'Thirty Minutes A Day, No Tech Degree',d:'December 2026 To Now',p:["Everybody got handed the smartest tool ever made and no manual. So I made a manual you'll actually read."],a:['bytie.ai','https://bytie.ai'],f:[[260,146,60],[340,112,70]],cd:[375,94],o:185,t:'Prompt Tape',c:'#33ff88'},
-{k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['A library book, a packed dance floor, a funded dinosaur, 21 artists and one very yellow table. It looks random until you see the pattern: I show up early, learn how the thing works and build what it is missing.','You are standing in front of the next one.'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
+{k:'7',n:'Next',y:'',s:'Still Being Built',d:'Soon',p:['A library book, a packed dance floor, a funded dinosaur, 21 artists and one very yellow table. It looks random until you see the pattern: I show up early, learn how the thing works and build what it is missing.','You are standing in front of the next one.'],a:['hello@chiefnventures.com','mailto:hello@chiefnventures.com'],f:[[150,150,60],[232,118,60]],cd:[262,100],o:400,t:'Side B',c:'#d9679a'}];
 const NZ=Z.length,AT=k=>Z.findIndex(o=>o.k===k),HQ=AT('h'); // the stages before HQ are the About Me, the rest are the ventures
 const $=i=>document.getElementById(i),cv=$('c'),main=cv.getContext('2d'),ZW=480,H=225,GY=188,WW=Z.length*ZW,calm=matchMedia('(prefers-reduced-motion: reduce)');
 let g=main,W=400,S=3,TP=0,cam=0,t=0,z=-1,near=-1,msg='',msgT=0;
@@ -83,7 +83,7 @@ const tag=()=>{if(!itT)return;itT--;const o=IT[it],s=o[2];g.font='15px VT323';le
 // [stage, id, x, y, w, h, title, text, where to stand for the Open key if not the middle]. What each one does is in D, through u(id)
 const LO=[
 ['0','html',180,150,36,38,'The Book','No class, no teacher. One how-to-HTML book off the library shelf. That was the whole course.'],
-['0','count',330,140,60,28,'Visitor Counter','Every home page had one. Yes, this one counts.'],
+['0','count',330,140,60,28,'Visitor Counter','Every home page had one, and everybody clicked their own. Go ahead.'],
 ['1','term',34,134,40,32,'One Hacker Movie Too Many','Wanted the job. Still kind of want the job.'],
 ['1','load',60,38,170,30,'Pl34s3 W4it','Design school was a forum signature. Security class was a website that asked to be hacked.'],
 ['v','orders',64,116,48,32,'The First Automations','If a job is boring and has to be right every time, a machine should do it.'],
@@ -343,7 +343,7 @@ const say=s=>{msg=s;msgT=150};
 let gal=-1,code='',lit=0;const QZ=Z.findIndex(o=>o.k==='q');
 const save=()=>({v:3,x:P.x,got:[...got],seen:[...seen],f:[...found],b:boss.hp});
 const go=(i,show)=>{shut();P.x=door[i];P.y=GY;P.vx=P.vy=0;msgT=0;ghost();cam=lim(P.x-W/2);was=[cam,P.x,P.y];zone(1);if(show)open(i);$('stage').scrollIntoView({block:'nearest'})};
-const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('ns').textContent=o.s;$('mt').textContent=all?'DJ Booth':got.size+'/'+NZ;$('bo').classList.toggle('all',all);$('bo').setAttribute('aria-label',all?'Open the DJ booth':`${got.size} of ${NZ} CDs found. Find them all to open the DJ booth`);
+const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('ns').textContent=o.s;$('mt').textContent=all?'DJ Booth':got.size+'/'+NZ;$('bo').classList.toggle('all',all);$('bo').setAttribute('aria-label',all?'DJ Booth, open it':`${got.size}/${NZ} CDs found. Find them all to open the DJ booth`);
  // a row of 9 px pixel CDs, softened toward silver. Missing ones are a faint ring
  const c=$('ds'),q=c.getContext('2d');c.width=NZ*11-2;c.height=9;
  for(let i=0;i<NZ;i++)for(let y=0;y<9;y++)for(let x=0;x<9;x++){const d=Math.hypot(x-4,y-4);if(d>4.4)continue;const on=got.has(i);let f=on?(d<.8?'#10161e':d<2.4?CC[i]:(x-y>2&&d<4||y-x>2&&d<4)?'#eef3f7':'#aab4bf'):d>3.5?'#ffffff8c':'#ffffff1c';q.fillStyle=f;q.fillRect(i*11+x,y,1,1);if(on&&d>=.8&&d<2.4){q.fillStyle='#aab4bf59';q.fillRect(i*11+x,y,1,1)}}};
@@ -375,7 +375,7 @@ const GURL='https://urkvmbesasulngyugoas.supabase.co/rest/v1/guestbook',GKEY='sb
 const good=o=>o&&o.tag&&GF[o.tag.s]&&GW[o.tag.w]&&Array.isArray(o.tag.l)&&o.tag.l.length&&o.tag.l.every(l=>Array.isArray(l)&&typeof l[0]==='string'&&l.slice(1,5).every(Number.isFinite)&&GC[l[5]]);
 const wallget=()=>LIVE&&fetch(GURL+'?select=tag,message&approved=is.true&order=id.desc&limit=48',{headers:{apikey:GKEY}}).then(r=>r.ok?r.json():Promise.reject()).then(a=>{shared=a.filter(good).map(o=>({l:o.tag.l,s:o.tag.s,w:o.tag.w,m:o.message}));wall2()}).catch(()=>{});
 const gsay=s=>$('gn2').textContent=s;
-const gd=$('guest'),gc=$('gc').getContext('2d',{willReadFrequently:true}),G={l:[],s:0,w:0,m:''};let pick=-1,gcol=0;
+const gd=$('guest'),gc=$('gc').getContext('2d',{willReadFrequently:true}),G={l:[],s:0,w:0,m:''};let pick=-1,gcol=0,all=null;
 const rgb=c=>{const n=parseInt(c.slice(1),16);return[n>>16,n>>8&255,n&255]};
 const wallpaint=(c,w)=>{const f=(x,y,a,b,k)=>{c.fillStyle=k;c.fillRect(x,y,a,b)};
  if(w===0){f(0,0,208,104,'#6b2c26');for(let y=0;y<13;y++)for(let x=-1;x<14;x++){const v=rnd(y*17+x);f(x*16+(y%2)*8,y*8,15,7,v>.7?'#9c4438':v>.35?'#8f3c32':'#84362d')}}
@@ -394,28 +394,37 @@ const paint=(c,T,sel)=>{wallpaint(c,T.w);const o=document.createElement('canvas'
  for(let i=0;i<p.length;i+=4){if(p[i+3]<130){p[i+3]=0;continue}let b=0,m=1e9;pal.forEach((e,j)=>{let n=(e[0]-p[i])**2+(e[1]-p[i+1])**2+(e[2]-p[i+2])**2;if(j>2)n*=1.8;if(n<m){m=n;b=j}});[p[i],p[i+1],p[i+2]]=pal[b];p[i+3]=255}
  q.putImageData(d,0,0);c.drawImage(o,0,0);
  if(sel>=0&&T.l[sel]){const l=T.l[sel],n=20*l[4]|0;c.fillStyle='#fff';for(const[x,y]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const X=l[1]+x*n|0,Y=l[2]+y*n|0;c.fillRect(X-(x>0?4:0),Y,5,1);c.fillRect(X,Y-(y>0?4:0),1,5)}}};
-const gdraw=()=>{paint(gc,G,pick);const l=G.l[pick];$('gz').value=l?l[4]*100:100;$('gr').value=l?l[3]:0;[...$('gy').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===G.s));[...$('gp').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(l?l[5]:gcol)));$('gw').textContent='On '+GW[G.w];$('gk').disabled=sending||!G.l.length;$('gh').textContent=l?`Letter ${l[0].toUpperCase()} Picked. Drag, Size Or Tilt It`:'Tap A Letter To Pick It, Drag To Move It'};
+const gdraw=()=>{paint(gc,G,pick);const l=G.l[pick];$('gz').value=l?l[4]*100:all?all.z:100;$('gr').value=l?l[3]:all?all.r:0;[...$('gy').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===G.s));[...$('gp').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(l?l[5]:gcol)));$('gw').textContent='On '+GW[G.w];$('gk').disabled=sending||!G.l.length;$('gh').textContent=l?`Letter ${l[0].toUpperCase()} Picked. Drag, Size Or Tilt It`:(TC?'Tap':'Click')+' A Letter To Change Just That One'};
 // line the letters up: overlapping a little, each one leaning its own way
-const lay=()=>{const s=[...$('gn').value.replace(/[\u2018\u2019]/g,"'").replace(/[^\p{L}\p{Nd} !?&.'*$#+-]/gu,'')];gc.font=gfont(G.s);const w=s.map(c=>c===' '?gsize*.3:gc.measureText(c).width*GF[G.s][2]),W2=w.reduce((a,b)=>a+b,0),k=Math.min(1.35,172/Math.max(1,W2));let x=104-W2*k/2;pick=-1;
+const lay=()=>{const s=[...$('gn').value.replace(/[\u2018\u2019]/g,"'").replace(/[^\p{L}\p{Nd} !?&.'*$#+-]/gu,'')];gc.font=gfont(G.s);const w=s.map(c=>c===' '?gsize*.3:gc.measureText(c).width*GF[G.s][2]),W2=w.reduce((a,b)=>a+b,0),k=Math.min(1.35,172/Math.max(1,W2));let x=104-W2*k/2;pick=-1;all=null;
  G.l=s.map((c,i)=>{const e=[c,x+w[i]*k/2,54+(i%2?3:-3),(rnd(i*3+G.s)-.5)*18|0,k,gcol];x+=w[i]*k;return e}).filter(e=>e[0]!==' ');gdraw()};
 const wall2=()=>{const a=LIVE?shared:tags;$('gl').textContent=a.length?`The Wall, ${a.length} ${a.length===1?'Tag':'Tags'}`:'';$('ga').replaceChildren(...a.map(T=>{const f=document.createElement('figure'),c=document.createElement('canvas');c.width=208;c.height=104;paint(c.getContext('2d'),T,-1);f.append(c);if(T.m){const p=document.createElement('figcaption');p.textContent=T.m;f.append(p)}return f}))};
 const guest=()=>{shut();if(LIVE)gsay('New Tags Show Up Once Chief Approves Them');wallget();K.l=K.r=0;if(!G.l.length)lay();wall2();gd.showModal();$('gx').focus();Promise.all(GF.map(f=>document.fonts.load(`40px "${f[1]}"`))).then(()=>{if(pick<0&&!moved)lay();wall2()}).catch(()=>{})};
 let moved=false;
 $('gy').innerHTML=GF.map(f=>`<button type="button">${f[0]}</button>`).join('');$('gp').innerHTML=GC.map((c,i)=>`<button type="button" style="--a:${c[0]};--b:${c[1]}" aria-label="Color ${i+1}"></button>`).join('');
 [...$('gy').children].forEach((b,i)=>b.onclick=()=>{G.s=i;moved=false;lay()});
-[...$('gp').children].forEach((b,i)=>b.onclick=()=>{if(G.l[pick])G.l[pick][5]=i;else{gcol=i;G.l.forEach(l=>l[5]=i)}moved=true;gdraw()});
+[...$('gp').children].forEach((b,i)=>b.onclick=()=>{if(G.l[pick])G.l[pick][5]=i;else{gcol=i;for(const l of[...G.l,...(all?all.l:[])])l[5]=i}moved=true;gdraw()});
 $('gn').oninput=()=>{moved=false;lay()};$('gn').onfocus=()=>$('gn').value==='Your Name'&&$('gn').select();
-$('gz').oninput=()=>{const v=$('gz').value/100;G.l[pick]?G.l[pick][4]=v:0;moved=true;gdraw()};$('gr').oninput=()=>{G.l[pick]?G.l[pick][3]=+$('gr').value:0;moved=true;gdraw()};
+// Size and Tilt change the picked letter, or the whole tag around its middle when none is picked. all keeps the letters as they were, so sliding back undoes it.
+// The limits are the ones guestbook.sql checks
+const inn=(v,a,b)=>Math.max(a,Math.min(b,v));
+const slide=()=>{const z=+$('gz').value,r=+$('gr').value,l=G.l[pick];moved=true;if(l){l[4]=z/100;l[3]=r}
+ else{all??={l:G.l.map(e=>[...e])};all.z=z;all.r=r;const a=r*Math.PI/180,k=z/100,c=Math.cos(a)*k,n=Math.sin(a)*k;
+  G.l=all.l.map(([ch,x,y,t,q,col])=>[ch,inn(104+(x-104)*c-(y-52)*n,6,202),inn(52+(x-104)*n+(y-52)*c,6,98),inn(t+r,-45,45),inn(q*k,.2,1.6),col])}gdraw()};
+$('gz').oninput=$('gr').oninput=slide;
 $('gw').onclick=()=>{G.w=(G.w+1)%3;gdraw()};
-$('gq').onclick=()=>{const R=n=>Math.random()*n|0;G.s=R(4);G.w=R(3);lay();const a=R(8),b=R(8);G.l.forEach((l,i)=>{l[5]=i%2?a:b;l[3]=R(31)-15;l[2]+=R(11)-5});moved=true;gdraw()};
+$('gq').onclick=()=>{const R=n=>Math.random()*n|0;G.s=R(4);G.w=R(3);lay();const a=R(8),b=R(8);G.l.forEach((l,i)=>{l[5]=i%2?a:b;l[3]=R(31)-15;l[2]+=R(11)-5});all=null;moved=true;gdraw()};
 {let d=null;const at=e=>{const b=$('gc').getBoundingClientRect();return[(e.clientX-b.left)/b.width*208,(e.clientY-b.top)/b.height*104]};
- $('gc').onpointerdown=e=>{const[x,y]=at(e);let m=26;pick=-1;G.l.forEach((l,i)=>{const n=Math.hypot(l[1]-x,(l[2]-y)*.8);if(n<m){m=n;pick=i}});if(pick>=0){$('gc').setPointerCapture(e.pointerId);d=[G.l[pick][1]-x,G.l[pick][2]-y]}gdraw()};
+ $('gc').onpointerdown=e=>{const[x,y]=at(e);let m=26;pick=-1;G.l.forEach((l,i)=>{const n=Math.hypot(l[1]-x,(l[2]-y)*.8);if(n<m){m=n;pick=i}});if(pick>=0){all=null;$('gc').setPointerCapture(e.pointerId);d=[G.l[pick][1]-x,G.l[pick][2]-y]}gdraw()};
  $('gc').onpointermove=e=>{if(!d)return;const[x,y]=at(e),l=G.l[pick];l[1]=Math.max(6,Math.min(202,x+d[0]));l[2]=Math.max(6,Math.min(98,y+d[1]));moved=true;gdraw()};$('gc').onpointerup=$('gc').onpointercancel=()=>{d=null}}
+// says it worked, with the tag itself. Done closes the guestbook too, unless it was closed while the tag was on its way
+const sprayed=T=>{const d=$('sent');paint($('sc').getContext('2d'),T,-1);$('st').textContent=LIVE?'It goes on the wall once Chief approves it.':'It is on the wall.';d.showModal();$('sd').focus()};
+$('sd').onclick=()=>{$('sent').close();gd.close()};$('sm').onclick=()=>{$('sent').close();if(!gd.open)guest()};
 $('gk').onclick=async()=>{const T={l:G.l.map(l=>l.map(v=>typeof v==='number'?Math.round(v*100)/100:v)),s:G.s,w:G.w},m=[...$('gm').value.replace(/[\p{Cc}\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu,'').trim()].slice(0,60).join('');pick=-1;gdraw();
- if(LIVE){const body=JSON.stringify({tag:T,message:m});if(sending||!T.l.length)return;if(body===sentTag){gsay('Already Sent. Change It To Send Another');return}sending=true;$('gk').disabled=true;gsay('Spraying');let ok=false;try{ok=(await fetch(GURL,{method:'POST',headers:{apikey:GKEY,'Content-Type':'application/json',Prefer:'return=minimal'},body})).ok}catch{}
-  sending=false;
-  $('gk').disabled=!G.l.length;gsay(ok?'Sent. It Goes On The Wall Once Chief Approves It':'That Did Not Go Through. Try Again Later');if(ok){sentTag=JSON.stringify({tag:T,message:''});$('gm').value=''}return}
- tags.unshift({...T,m});tags.length=Math.min(tags.length,24);try{localStorage.setItem('cv.guestbook',JSON.stringify(tags))}catch{}$('gm').value='';wall2();$('ga').firstChild.scrollIntoView({block:'nearest'})};wallget();
+ if(LIVE){const body=JSON.stringify({tag:T,message:m});if(sending||!T.l.length)return;if(body===sentTag){gsay('Already Sent. Change It To Send Another');$('gn2').scrollIntoView({block:'nearest'});return}sending=true;$('gk').disabled=true;$('gk').textContent='Spraying';gsay('');let ok=false;try{ok=(await fetch(GURL,{method:'POST',headers:{apikey:GKEY,'Content-Type':'application/json',Prefer:'return=minimal'},body})).ok}catch{}
+  sending=false;$('gk').textContent='Spray It';
+  $('gk').disabled=!G.l.length;if(ok){sentTag=JSON.stringify({tag:T,message:''});$('gm').value='';sprayed(T)}else{gsay('That Did Not Go Through. Try Again Later');$('gn2').scrollIntoView({block:'nearest'})}return}
+ tags.unshift({...T,m});tags.length=Math.min(tags.length,24);try{localStorage.setItem('cv.guestbook',JSON.stringify(tags))}catch{}$('gm').value='';wall2();sprayed(T)};wallget();
 $('gx').onclick=()=>gd.close();gd.onclose=()=>$('stage').focus({preventScroll:true});
 
 // the TV on the game shelf: one paddle each, first to five
@@ -529,7 +538,7 @@ let dt=0;const zone=now=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));
 const lim=v=>Math.max(0,Math.min(WW-W,v));
 // the first thing a visitor sees. Walking, jumping or the X closes it
 const TC=matchMedia('(hover:none)').matches;if(TC)$('keys').textContent='Drag To Walk, Swipe Up To Jump, Tap To Open';
-const hello=()=>{gal=-1;$('win').className='big';$('wt').textContent='Welcome';$('wb').innerHTML=`<p>This is ChiefnVentures: the ventures, the builds and how they get run. Walk through it, from a library computer in the 90s to what I'm building now.</p><ul><li><b>Go In The Doors.</b> The first five are about me, the rest are the ventures.</li><li><b>${TC?'Tap':'Click'} Things.</b> If it sparkles, it has a story.</li><li><b>Grab The CDs.</b> Get all 12 and you can DJ the mix.</li><li><b>Beat The Boss.</b> It waits at the end.</li></ul><p>${TC?"Don't feel like collecting? Something in the bottom bar opens up if you hold on to it.":"Don't feel like collecting? There's a five letter passcode. Type it anywhere."}</p><p class="row"><button type="button" id="hi">Start Walking</button></p>`;$('win').hidden=false;$('hi').focus({preventScroll:true});$('hi').onclick=()=>{shut();$('stage').focus({preventScroll:true})}};
+const hello=()=>{gal=-1;$('win').className='big';$('wt').textContent='Welcome';$('wb').innerHTML=`<p>This is ChiefnVentures: the ventures, the builds and how they get run. Walk through it, from a library computer in the 90s to what I'm building now.</p><ul><li><b>Go In The Doors.</b> The first five are about me, the rest are the ventures.</li><li><b>${TC?'Tap':'Click'} Things.</b> If it sparkles, it has a story.</li><li><b>Grab The CDs.</b> Get all 12 and you can DJ the mix.</li><li><b>Beat The Boss.</b> It waits at the end.</li></ul><p>${TC?"Don't feel like collecting? Something in the bottom bar opens up if you hold on to it.":"Don't feel like collecting? There's a five letter passcode. Type it anywhere."}</p><p class="row"><button type="button" id="hi">Start Walking</button><a class="btn" href="/company/">Short Version</a></p>`;$('win').hidden=false;$('hi').focus({preventScroll:true});$('hi').onclick=()=>{shut();$('stage').focus({preventScroll:true})}};
 
 // the last boss: a paywall. Five jumps on its head close it. From the second hit it charges, and a fee that lands gives it one hit back. It guards nothing you need, so it can be skipped
 const BX=(NZ-1)*ZW,boss={x:BX+300,y:0,vy:0,v:-.6,hp:5,up:0,hit:0,n:0,end:0,c:0},fees=[],bits=[],BS=[0,46,50,54,60,66],BT=[0,38,40,42,44,46];
@@ -619,7 +628,7 @@ const draw=()=>{const c=sn(cam);
 const top=document.querySelector('header');
 const fit=()=>{const hh=top.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),v=Math.max(1,b.height-hh);S=Math.max(1,Math.ceil(v*d/H));W=Math.max(150,b.width/v*H);TP=Math.round(hh/v*H*S);cv.width=Math.round(W*S);cv.height=H*S+TP;W=cv.width/S};
 const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.open||tm.open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||gd.open||pg.open||tm.open||$('sent').open)return;if(bd.open){const n='1234567890-='.indexOf(e.key);if(n>=0&&!e.repeat)hitPad(pad[n]);return}if(e.target.closest?.('select,input'))return;
  // a cheat code, like the old days: type chief for every CD
  if(e.key.length===1)code=(code+e.key.toLowerCase()).slice(-5);if(code==='chief')cheat();
  if(gal>=0&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();hang(gal+(e.key==='ArrowLeft'?-1:1));return}const k=map[lk(e)],b=e.target.closest?.('button,a,input');if(k){if(!e.repeat)K[k]=1;e.preventDefault()}else if(e.key==='Escape'){if(!$('win').hidden){shut();$('stage').focus({preventScroll:true})}}else if(e.key==='ArrowUp'||lk(e)==='w'){e.preventDefault();e.repeat||act()}else if((e.key===' '||e.key==='Enter')&&!b){e.preventDefault();if(!e.repeat)e.key===' '?jump():act()}});
@@ -658,7 +667,9 @@ let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=1
   // draw between the last two steps, so the walk is even on any screen speed
   const n=[cam,P.x,P.y],a=Math.min(1,acc/16.6);[cam,P.x,P.y]=n.map((v,i)=>was[i]+(v-was[i])*a);draw();[cam,P.x,P.y]=n}
  requestAnimationFrame(loop)};
-const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));(d.f||[]).forEach(i=>found.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else hello();was=[cam,P.x,P.y];zone(1);file();requestAnimationFrame(n=>{last=n;loop(n)})};
+// a link such as /#refs opens that stage
+const slug=o=>o.n.toLowerCase().replace(/ /g,'-'),linked=()=>{const i=Z.findIndex(o=>'#'+slug(o)===location.hash.toLowerCase());if(i>=0)go(i,1);return i>=0};addEventListener('hashchange',linked);
+const start=d=>{if(d&&d.x&&d.v===3){P.x=d.x;(d.got||[]).forEach(i=>got.add(i));(d.seen||[]).forEach(i=>seen.add(i));(d.f||[]).forEach(i=>found.add(i));cam=lim(P.x-W/2);if(d.b===0)boss.hp=0}else if(!linked())hello();was=[cam,P.x,P.y];zone(1);file();requestAnimationFrame(n=>{last=n;loop(n)})};
 window.claude?.hot?.snapshot(save);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 document.fonts?.load('13px VT323');document.fonts?.load('12px VT323');document.fonts?.load('900 15px Archivo');
 window.__w={exec,terminal,IT,shown:()=>itT?IT[it][2]:'',AP,AS,cam:()=>cam,go:i=>go(i,1),bus,mute,Z,P,K,got,seen,ads,step,jump,boss,fees,hello,G2,LO,US,found,touch,D,joy,lo:()=>lo,look:()=>look,door};
