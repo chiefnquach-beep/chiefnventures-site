@@ -84,7 +84,7 @@ figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
   .shots{grid-column:1}
   .venture{grid-template-columns:1fr;gap:16px;margin-top:40px}
   .offer{grid-template-columns:1fr;gap:32px}
-  .demo i{display:block}.demo.on{padding:16px 18px 20px}.demo button{padding:8px 12px}
+  .demo i{display:block}.on .end{min-height:10em}.demo.on{padding:16px 18px 20px}.demo button{padding:8px 12px}
   .how>div{grid-template-columns:1fr;gap:4px}
 }
 @media (max-width:480px){

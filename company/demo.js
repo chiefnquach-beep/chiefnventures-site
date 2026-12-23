@@ -18,7 +18,7 @@
       return button(p.dataset.pick, () => { press(answers, answers[ends.indexOf(p)]); ends.forEach(e => { e.hidden = e !== p; }); });
     });
     const wait = document.createElement('p');
-    wait.className = 'wait'; wait.textContent = 'Your call. Nothing moves until you pick.';
+    wait.className = 'wait'; wait.textContent = 'Your call. This part waits for you.';
     end.append(wait); ends.push(wait);
     picks.append(...answers); end.before(picks);
     s.hidden = i > 0;
