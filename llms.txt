@@ -1,12 +1,13 @@
 # ChiefnVentures
 
-> AI agents that take on orders, quotes or the calendar for small businesses, plus every venture I run, on one page.
+> A live show, a gallery opening, a card table on tour, a trust score for traders, a game that teaches AI, and AI agents for small businesses.
 
 The home page is a side scrolling game in twelve stages. The company page has the same ventures as plain text.
 
 ## Pages
 
 - [The short version](https://chiefnventures.com/company/): every venture on one page
+- [Small business services](https://chiefnventures.com/small-business/): AI agents for orders, quotes and the calendar
 - [The walk](https://chiefnventures.com/): the game, needs JavaScript
 - [Privacy](https://chiefnventures.com/privacy/)
 
@@ -15,7 +16,7 @@ The home page is a side scrolling game in twelve stages. The company page has th
 - AI agents for small businesses, usually in pairs: one does the job, the other checks it, and the owner has the last word
 - Start with one job, such as orders, follow-ups or scheduling. After that it is checked and tuned every month
 - Starts with a call, set up by email with a reply within 24 hours. Pricing comes after it. Maintenance is monthly and can be cancelled any time. Accounts stay in the client's name
-- [Details and sample jobs](https://chiefnventures.com/company/#work)
+- [Details and sample jobs](https://chiefnventures.com/small-business/)
 
 ## Ventures
 
