@@ -42,12 +42,16 @@ dd>a:only-child{display:inline-block;padding:9px 0}.foot a{display:inline-block;
 .big{font-size:clamp(18px,2.2vw,21px)}.note{font-size:15px;color:var(--soft);margin:12px 0 0}
 .offer .more{margin:24px 0 0}
 .ticket{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
-.ticket h3{font-size:20px}.ticket p{margin:4px 0 8px;color:var(--soft)}
-.ticket ol{margin:0;padding:0;list-style:none}.ticket li{display:grid;grid-template-columns:5.2em 1fr;gap:0 12px;padding:12px 0;border-top:1px dashed var(--line)}.ticket li:last-child{padding-bottom:0}
-.ticket b{font-size:15px;line-height:28px;font-variant-numeric:tabular-nums}.ticket i{display:block;font-style:normal;font-weight:600;color:var(--link)}
-.how{margin-top:40px}.how>div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px}.how>div:first-child{padding-top:16px;border-top:1px solid var(--line)}
+.ticket h3{font-size:20px;margin:0 0 12px}
+.ticket ul,.jobs ol{margin:0;padding:0;list-style:none}.ticket li{padding:12px 0;border-top:1px dashed var(--line)}.ticket li:last-child{padding-bottom:0}
+.ticket b{display:block}.ticket a{display:inline-block;padding:9px 0;margin:-9px 0}
+.sub{font-size:20px;margin:44px 0 0}.sub+.note{margin-top:4px}
+.jobs{margin-top:16px;border-bottom:1px solid var(--line)}.jobs details{border-top:1px solid var(--line)}
+.jobs summary{padding:13px 0;font-weight:600;cursor:pointer}
+.jobs li{display:grid;grid-template-columns:5.4em 1fr;gap:0 12px;padding:6px 0}.jobs li b{font-size:15px;line-height:28px;font-variant-numeric:tabular-nums}
+.jobs i{font-style:normal;font-weight:600;color:var(--link);margin-right:6px}.jobs p{margin:10px 0 22px}.jobs p b{margin-right:6px}
+.how{margin-top:16px}.how>div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px}.how>div:first-child{padding-top:16px;border-top:1px solid var(--line)}
 .how dt{font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}.how dd{max-width:36em}
-.live{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line)}.live a{display:inline-block;padding:9px 0;margin:-9px 0}
 .venture{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:32px}
 .pic{display:block}.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 h3{font-size:24px;line-height:1.3;margin:0}h3 span{font-weight:400;font-size:17px;color:var(--soft);margin-left:6px}

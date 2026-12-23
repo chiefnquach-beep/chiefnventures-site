@@ -1,6 +1,6 @@
 # ChiefnVentures
 
-> AI agents for small businesses, set up once and looked after every month. Plus every venture under ChiefnVentures LLC, on one page.
+> AI agents that take orders, chase quotes and fill the calendar for small businesses, plus every venture I run, on one page.
 
 The home page is a side scrolling game in twelve stages. The company page has the same ventures as plain text.
 
@@ -12,10 +12,9 @@ The home page is a side scrolling game in twelve stages. The company page has th
 
 ## Work with me
 
-- What: AI agents for small businesses. A coordinator moves the work along, a supervisor checks that it got done
-- For: small businesses and new ventures that need an operator and are not ready to hire one full time
-- How: one job to start, such as orders, follow-ups or scheduling, set up and handed over. Then monthly upkeep through remote access
-- [Details](https://chiefnventures.com/company/#work)
+- AI agents for small businesses, usually in pairs: one does the job, the other checks it, and the owner has the last word
+- Start with one job, such as orders, follow-ups or scheduling. After that it is checked and tuned every month
+- [Details and sample jobs](https://chiefnventures.com/company/#work)
 
 ## Ventures
 
