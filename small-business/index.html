@@ -37,7 +37,7 @@
         <li><a href="#try">Demo</a></li>
         <li><a href="#how">Steps</a></li>
         <li><a href="/company/#ventures">Ventures</a></li>
-        <li><a href="/company/#contact">Contact</a></li>
+        <li><a href="#call">Call</a></li>
         <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </nav>
@@ -48,7 +48,7 @@
     <h1>Some people tell you what to do. I handle it for you.</h1>
     <p class="lead">I build AI agents for small businesses. They keep orders, quotes and the calendar moving while you're with a customer, or asleep.</p>
     <p class="proof">I planned live events before I built agents, so I know how much of the job happens after everyone goes home.</p>
-    <p class="more"><a class="main" href="mailto:hello@chiefnventures.com?subject=Can%20we%20talk&amp;body=My%20business%3A%0A%0AThe%20job%20I%20want%20off%20my%20plate%3A%0A%0AGood%20times%20to%20call%20and%20my%20time%20zone%3A%0A">Set Up A Call</a><a href="#try">Try The Demo</a></p>
+    <p class="more"><a class="main" href="#call">Set Up A Call</a><a href="#try">Try The Demo</a></p>
   </section>
   <section class="wrap block" id="work" aria-labelledby="h-work">
     <h2 id="h-work">Work With Me</h2>
@@ -57,15 +57,13 @@
         <p class="big">Closed on the door. Forty unread in the inbox.</p>
         <p>I'm Chief. An agent is software that can read a message, write one back and finish a task. I usually set them up in pairs: one does the job, the other checks it. Whatever needs a person comes to you.</p>
         <p>It starts with a call, you and me. Tell me about the job that follows you home. If a spreadsheet would fix it, I'll say so.</p>
-        <p class="more"><a class="main" href="mailto:hello@chiefnventures.com?subject=Can%20we%20talk&amp;body=My%20business%3A%0A%0AThe%20job%20I%20want%20off%20my%20plate%3A%0A%0AGood%20times%20to%20call%20and%20my%20time%20zone%3A%0A">Set Up A Call</a></p>
-        <p class="note">Or write to <a href="mailto:hello@chiefnventures.com?subject=Can%20we%20talk&amp;body=My%20business%3A%0A%0AThe%20job%20I%20want%20off%20my%20plate%3A%0A%0AGood%20times%20to%20call%20and%20my%20time%20zone%3A%0A">hello@chiefnventures.com</a>. Tell me what you run and when you're free. You'll hear back within 24 hours.</p>
+        <p class="more"><a class="main" href="#call">Set Up A Call</a></p>
       </div>
       <div class="ticket">
         <h3>Already Handled For Me</h3>
         <ul>
           <li><b>No Watching The Guestbook</b><span>I don't sit refreshing the guestbook. When someone signs, an agent brings it to me, I say yes or no, and I go back to dinner. <a href="/#the-library">Sign It And See</a></span></li>
           <li><b>Someone Else Finds The Mistakes</b><span>One agent builds this website and a different one tries to break it. I get the short list, and nothing goes live without me.</span></li>
-          <li><b>Nobody Waits On Me For A Score</b><span>In bytie, my own game (in testing), players write long answers and AI scores them right away. <a href="/company/#bytie">How bytie Works</a></span></li>
         </ul>
       </div>
     </div>
@@ -124,7 +122,29 @@
       <div><dt>You Hold The Keys</dt><dd>You choose what an agent may do alone and what waits for you. Every account stays in your name. I get in with a login you gave me, and you can turn it off.</dd></div>
     </dl>
     <figure class="said"><blockquote>“Showed me that I didn't need more tools or systems, just a flow of accountable decisions.”</blockquote><figcaption>Marco, Restaurant &amp; Bar Owner</figcaption></figure>
-    <p class="more"><a class="main" href="mailto:hello@chiefnventures.com?subject=Can%20we%20talk&amp;body=My%20business%3A%0A%0AThe%20job%20I%20want%20off%20my%20plate%3A%0A%0AGood%20times%20to%20call%20and%20my%20time%20zone%3A%0A">Set Up A Call</a></p>
+  </section>
+  <section class="wrap block" id="call" aria-labelledby="h-call">
+    <h2 id="h-call">Set Up A Call</h2>
+    <p class="who">Tell me a little and I'll write back within 24 hours with a time.</p>
+    <div class="call" id="caller" hidden>
+      <div class="ask-me">
+        <p class="field"><label for="c-biz">What's Your Business?</label><input id="c-biz" type="text" maxlength="120" autocomplete="organization" placeholder="Main Street Prints"></p>
+        <fieldset><legend>What Should Get Handled?</legend><div class="chips" id="c-job">
+          <button type="button">Orders</button><button type="button">Quotes</button><button type="button">Follow-Ups</button><button type="button">Scheduling</button><button type="button">Not Sure Yet</button>
+        </div></fieldset>
+        <fieldset><legend>When Are You Free?</legend><div class="chips" id="c-when">
+          <button type="button">Mornings</button><button type="button">Afternoons</button><button type="button">Evenings</button><button type="button">Weekends</button>
+        </div></fieldset>
+        <p class="field"><label for="c-tel">Number To Call</label><input id="c-tel" type="tel" maxlength="40" autocomplete="tel"></p>
+      </div>
+      <div class="letter">
+        <p class="to">To hello@chiefnventures.com</p>
+        <div id="c-note"></div>
+        <p class="send"><a class="main" id="c-mail" href="mailto:hello@chiefnventures.com?subject=Can%20we%20talk">Open In Email</a><a id="c-gmail" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Gmail</a><button type="button" id="c-copy">Copy</button></p>
+        <p class="note" id="c-said" role="status">Nothing is sent until you hit send in your email.</p>
+      </div>
+    </div>
+    <noscript><p>Email <a href="mailto:hello@chiefnventures.com?subject=Can%20we%20talk">hello@chiefnventures.com</a> with what you run and when you're free.</p></noscript>
   </section>
   <section class="wrap block" aria-labelledby="h-who">
     <h2 id="h-who">Who You'd Be Talking To</h2>
@@ -135,9 +155,9 @@
 <footer class="foot">
   <div class="wrap">
     <p>&copy; 2026 ChiefnVentures LLC. <a href="/privacy/">Privacy</a></p>
-    <p>bytie is not made, issued or endorsed by Anthropic, and it does not issue certificates. Claude is a trademark of Anthropic, PBC.</p>
   </div>
 </footer>
 <script src="demo.js"></script>
+<script src="call.js"></script>
 </body>
 </html>
