@@ -47,7 +47,7 @@ dd>a:only-child{display:inline-block;padding:9px 0}.foot a{display:inline-block;
 .ticket b{display:block}.ticket a{display:inline-block;padding:9px 0;margin:-9px 0}
 .who{margin:12px 0 4px}
 .said{margin:44px 0 0}.said blockquote{margin:0;max-width:26em;font:400 clamp(21px,2.8vw,27px)/1.35 Georgia,"Iowan Old Style","Times New Roman",serif}.said figcaption{margin-top:8px;font-size:15px}
-.sub{font-size:20px;margin:44px 0 0}.sub+.note{margin-top:4px}
+.sub{scroll-margin-top:20px;font-size:20px;margin:44px 0 0}.sub+.note{margin-top:4px}
 .demo{margin-top:16px}.story+.story{margin-top:32px}.demo.on .story+.story{margin-top:0}
 .demo.on{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 24px 24px}
 .demo [hidden]{display:none}

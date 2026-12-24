@@ -476,7 +476,7 @@ const CMD={
  ventures(){Z.forEach(o=>line(['go '+o.n.toLowerCase(),o.n],'  '+o.s))},
  go(a){const q=a.toLowerCase(),i=Z.findIndex(o=>o.n.toLowerCase()===q),j=i<0&&q?Z.findIndex(o=>o.n.toLowerCase().includes(q)):i;if(j<0)return line('No stage by that name. Try ',['ventures'],'.');tm.close();go(j,1)},
  about(){line('ChiefnVentures. One desk, one guy, a lot of doors.');line('Walk through it out there, or look at how it is built in here: ',['cat /chiefnventures-site','the code for this site'],'.')},
- hire(){line('AI agents for small businesses. One does the job, another checks it, and you get the last word.');line({href:'/small-business/',text:'How it works'});line({href:'mailto:hello@chiefnventures.com?subject=Can%20we%20talk',text:'Set up a call'})},
+ hire(){line('AI agents for small businesses. One does the job, another checks it, and you get the last word.');line({href:'/small-business/',text:'How it works'});line({href:'mailto:hello@chiefnventures.com?subject=Can%20we%20talk&body=My%20business%3A%0A%0AThe%20job%20I%20want%20off%20my%20plate%3A%0A%0AGood%20times%20to%20call%20and%20my%20time%20zone%3A%0A',text:'Set up a call'})},
  contact(){line({href:'mailto:hello@chiefnventures.com',text:'hello@chiefnventures.com'});line({href:'https://x.com/chiefnquach',text:'x.com/chiefnquach'});line({href:'https://github.com/'+GH,text:'github.com/'+GH})},
  whoami(){line('A visitor with good taste in buttons.')},pwd(){line('/'+cwd.join('/'))},date(){line(String(new Date()))},echo(a){line(a)},
  sudo(){line('Nice try.')},
