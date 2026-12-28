@@ -28,4 +28,4 @@ The home page is a side scrolling game in twelve stages. The company page has th
 
 ## Contact
 
-- hello@chiefnventures.com
+- chief@chiefnventures.com

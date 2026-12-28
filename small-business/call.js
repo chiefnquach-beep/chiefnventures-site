@@ -1,6 +1,6 @@
 // Writes the email for someone who wants a call. Nothing leaves the page until they send it themselves.
 (() => {
-  const $ = id => document.getElementById(id), to = 'hello@chiefnventures.com', subject = 'Can we talk?';
+  const $ = id => document.getElementById(id), to = 'chief@chiefnventures.com', subject = 'Can we talk?';
   const picked = id => [...$(id).children].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent.toLowerCase());
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const zone = () => {
