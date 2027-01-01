@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>ChiefnVentures LLC: The Short Version</title>
 <meta name="description" content="A live show, a gallery opening, a card table on tour, a trust score for traders and a game that teaches AI. Everything ChiefnVentures LLC does, on one page.">
-<meta name="theme-color" content="#f6f4ee">
+<meta name="theme-color" content="#fffdf8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://chiefnventures.com/company/">
 <meta property="og:type" content="website">
@@ -22,121 +22,122 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@chiefnquach">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../small-business/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="name" href="/">ChiefnVentures LLC</a>
+    <a class="name" href="/"><img src="../img/brand.svg" width="257" height="34" alt="ChiefnVentures"></a>
     <nav aria-label="Main">
-      <ul>
-        <li><a href="/small-business/">Services</a></li>
-        <li><a href="#ventures">Ventures</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-      </ul>
+      <a href="#company">Company</a>
+      <a href="#ventures">Ventures</a>
+      <a href="#contact">Contact</a>
+      <a href="/privacy/">Privacy</a>
     </nav>
+    <a class="btn" href="/small-business/">Services</a>
   </div>
 </header>
 <main id="main">
-  <section class="wrap intro">
-    <h1>Find what is worth building. Make it work. Get people to show up.</h1>
-    <p class="lead">A live show, a gallery opening, a card table on tour, a trust score for traders and a game that teaches AI. Different rooms, same job.</p>
-    <p class="more"><a class="main" href="mailto:chief@chiefnventures.com">Email Me</a><a href="/">Walk Through It</a></p>
-    <p class="proof">Run a small business? <a href="/small-business/">See What I Can Handle For You</a></p>
+  <section class="hero">
+    <div class="wrap">
+      <h1>We build things people show&nbsp;up&nbsp;for.</h1>
+      <p class="lead">“We've always done it this way.” There's usually a good reason. We&nbsp;work with&nbsp;it.</p>
+      <p class="acts"><a class="btn" href="/">Play The Tour</a><a class="btn line" href="/small-business/">Small Business Services</a></p>
+    </div>
   </section>
-  <section class="wrap block" id="ventures" aria-labelledby="h-ventures">
-    <h2 id="h-ventures">The Ventures</h2>
-    <article class="venture" id="bytie">
-      <a class="pic" href="/#bytie"><img src="../img/stage-bytie.webp" width="1200" height="675" decoding="async" alt="A green terminal room with a bytie booth and the lines: make it good, too vague, now we are talking."></a>
-      <div>
-        <h3>bytie <span>2026</span></h3>
-        <p class="line">Thirty Minutes A Day, No Tech Degree</p>
-        <p>Everybody got handed the smartest tool ever made and no manual. So I made a manual you'll actually read.</p>
-        <p class="go"><a href="https://bytie.ai" rel="noopener noreferrer">bytie.ai</a> <a href="/#bytie">Walk In<span class="hide">: bytie</span></a></p>
-      </div>
-    </article>
-    <article class="venture">
-      <a class="pic" href="/#refs"><img src="../img/stage-refs.webp" width="1200" height="675" decoding="async" alt="A dark blue checkpoint with the sign: Trust me bro, not a reference."></a>
-      <div>
-        <h3>REFS <span>2026</span></h3>
-        <p class="line">Check Who You Are Dealing With First</p>
-        <p>The trust score gets you in the door. The rest runs your table: inventory, bulk orders and, soon, the books by text.</p>
-        <p>I lead business development.</p>
-        <p class="go"><a href="https://refs.me" rel="noopener noreferrer">refs.me</a> <a href="/#refs">Walk In<span class="hide">: REFS</span></a></p>
-      </div>
-    </article>
-    <article class="venture">
-      <a class="pic" href="/#the-card-chief"><img src="../img/stage-card-chief.webp" width="1200" height="675" loading="lazy" decoding="async" alt="A card show booth under a red Card Chief sign, every row filled with yellow cards."></a>
-      <div>
-        <h3>The Card Chief <span>2025</span></h3>
-        <p class="line">One Character, One Very Yellow Table</p>
-        <p>It is the only full Pikachu display on the show floor, out at a show most weeks, all over the country.</p>
-        <p class="go"><a href="https://www.instagram.com/the_card_chief/" rel="noopener noreferrer">@the_card_chief</a> <a href="/#the-card-chief">Walk In<span class="hide">: The Card Chief</span></a></p>
-      </div>
-    </article>
-    <article class="venture">
-      <a class="pic" href="/#quadrillion"><img src="../img/stage-quadrillion.webp" width="1200" height="675" loading="lazy" decoding="async" alt="A white gallery wall hung with rows of small pixel paintings."></a>
-      <div>
-        <h3>Quadrillion <span>2023</span></h3>
-        <p class="line">21 Artists, One Bitcoin Collection</p>
-        <p>I helped bring 21 artists together for one Bitcoin collection: 24 pieces, 2,100 editions.</p>
-        <p>Then it went up on real walls.</p>
-        <p class="go"><a href="https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/" rel="noopener noreferrer">Read The nft now Story</a> <a href="/#quadrillion">Walk In<span class="hide">: Quadrillion</span></a></p>
-      </div>
-    </article>
-    <article class="venture">
-      <a class="pic" href="/#the-daily-alpha"><img src="../img/stage-daily-alpha.webp" width="1200" height="675" loading="lazy" decoding="async" alt="A dark green studio with a red On Air sign and a broadcast desk."></a>
-      <div>
-        <h3>The Daily Alpha</h3>
-        <p class="line">Live On X, Rain Or Shine</p>
-        <p>Every week something new came out that nobody could explain. So I read it first, went live and explained it like a person.</p>
-        <p>Four and a half years of that.</p>
-        <p class="go"><a href="https://x.com/The_Daily_Alpha" rel="noopener noreferrer">The Daily Alpha On X</a> <a href="/#the-daily-alpha">Walk In<span class="hide">: The Daily Alpha</span></a></p>
-      </div>
-    </article>
+  <section class="wrap sec about" id="company" aria-labelledby="h-company">
+    <h2 id="h-company">The Company</h2>
+    <p class="say-it">At ChiefnVentures, we start with the people behind the business. They know what works. We connect the dots, then help it go further.</p>
+    <p class="brief">ChiefnVentures LLC is an independent company, formed in 2022. We've worked the busy days ourselves. That's why we see the job differently, and design systems around the people doing it.</p>
   </section>
-  <section class="wrap row" id="before" aria-labelledby="h-before">
+  <section class="wrap sec" id="ventures" aria-labelledby="h-ventures">
+    <div class="ventures">
+      <h2 id="h-ventures">The Ventures</h2>
+      <article class="venture first" id="bytie">
+        <div class="say">
+          <h3>bytie <span>2026</span></h3>
+          <p class="line">Thirty Minutes A Day, No Tech Degree</p>
+          <p>Everybody got handed the smartest tool ever made and no manual. So we made a manual you'll actually read.</p>
+          <p>Now in testing, with an iPhone app on the way.</p>
+          <p class="go"><a href="https://bytie.ai" rel="noopener noreferrer">bytie.ai</a> <a href="/#bytie">Walk In<span class="hide">: bytie</span></a></p>
+        </div>
+        <a class="pic" href="/#bytie"><img src="../img/stage-bytie.webp" width="1200" height="675" decoding="async" alt="A green terminal room with a bytie booth and the lines: make it good, too vague, now we are talking."></a>
+      </article>
+      <article class="venture">
+        <div class="say">
+          <h3>REFS <span>2026</span></h3>
+          <p class="line">Check Who You Are Dealing With First</p>
+          <p>A trust score tells you before you deal. Then it helps run the business: inventory, bulk orders and, soon, the books by text.</p>
+          <p>We lead business development.</p>
+          <p class="go"><a href="https://refs.me" rel="noopener noreferrer">refs.me</a> <a href="/#refs">Walk In<span class="hide">: REFS</span></a></p>
+        </div>
+        <a class="pic" href="/#refs"><img src="../img/stage-refs.webp" width="1200" height="675" decoding="async" alt="A dark blue checkpoint with the sign: Trust me bro, not a reference."></a>
+      </article>
+      <article class="venture">
+        <div class="say">
+          <h3>The Card Chief <span>2025</span></h3>
+          <p class="line">One Character, One Very Yellow Table</p>
+          <p>It's the only full Pikachu display on the show floor. We're out at a show most weeks, all over the country.</p>
+          <p class="go"><a href="https://www.instagram.com/the_card_chief/" rel="noopener noreferrer">@the_card_chief</a> <a href="/#the-card-chief">Walk In<span class="hide">: The Card Chief</span></a></p>
+        </div>
+        <a class="pic" href="/#the-card-chief"><img src="../img/stage-card-chief.webp" width="1200" height="675" decoding="async" alt="A card show booth under a red Card Chief sign, every row filled with yellow cards."></a>
+      </article>
+      <article class="venture">
+        <div class="say">
+          <h3>Quadrillion <span>2023</span></h3>
+          <p class="line">21 Artists, One Bitcoin Collection</p>
+          <p>We helped bring them together: 24 pieces, 2,100 editions.</p>
+          <p>Then it went up on real walls.</p>
+          <p class="go"><a href="https://nftnow.com/news/exclusive-quadrillion-art-unveils-largest-bitcoin-ordinals-collaboration-with-21-artists/" rel="noopener noreferrer">Read The nft now Story</a> <a href="/#quadrillion">Walk In<span class="hide">: Quadrillion</span></a></p>
+        </div>
+        <a class="pic" href="/#quadrillion"><img src="../img/stage-quadrillion.webp" width="1200" height="675" decoding="async" alt="A white gallery wall hung with rows of small pixel paintings."></a>
+      </article>
+      <article class="venture">
+        <div class="say">
+          <h3>The Daily Alpha</h3>
+          <p class="line">Live On X, Rain Or Shine</p>
+          <p>Every week something new came out that nobody could explain. So we read it first, went live and explained it like a person.</p>
+          <p>Four and a half years of that.</p>
+          <p class="go"><a href="https://x.com/The_Daily_Alpha" rel="noopener noreferrer">The Daily Alpha On X</a> <a href="/#the-daily-alpha">Walk In<span class="hide">: The Daily Alpha</span></a></p>
+        </div>
+        <a class="pic" href="/#the-daily-alpha"><img src="../img/stage-daily-alpha.webp" width="1200" height="675" decoding="async" alt="A dark green studio with a red On Air sign and a broadcast desk."></a>
+      </article>
+    </div>
+  </section>
+  <section class="wrap sec" id="before" aria-labelledby="h-before">
     <h2 id="h-before">Before The Company</h2>
-    <div class="body">
-      <ul class="steps">
-        <li><a href="/#the-library">The Library</a><span>Taught Myself HTML From A Library Book</span></li>
-        <li><a href="/#the-portal">The Portal</a><span>Flash Cartoons, Forums And Too Many Popups</span></li>
-        <li><a href="/#the-event-floor">The Event Floor</a><span>Good Parties, Better Order Systems</span></li>
-        <li><a href="/#onchain">Onchain</a><span>First Look At Global Markets</span></li>
-        <li><a href="/#the-dino-league">The Dino League</a><span>First Pitch, First Raise</span></li>
-      </ul>
+    <p class="ln">How we see a job started long before 2022. Walk through it and see where it came from.</p>
+    <p class="see"><a href="/">Play The Tour</a></p>
+  </section>
+  <section class="band" id="services" aria-labelledby="h-services">
+    <div class="wrap proof">
+      <div>
+        <h2 id="h-services">Small Business Services</h2>
+        <p>Your business shouldn't stop when you do. Automations take on the jobs that wait on you, so closed means closed and what you worked for keeps growing.</p>
+        <p class="see"><a class="btn" href="/small-business/">See What We Can Handle For You</a></p>
+      </div>
+      <div class="quotes" role="group" aria-label="What customers say">
+        <figure><blockquote>“Showed me that I didn't need more tools or systems, just a flow of accountable decisions.”</blockquote><figcaption><b>Marco</b>, Restaurant &amp; Bar Owner</figcaption></figure>
+        <figure><blockquote>“The system was built around how our shop operates, helping us spend less time planning, reduce waste, and know exactly what to bake and order each day.”</blockquote><figcaption><b>Jenny Kim</b>, Donut Palace</figcaption></figure>
+      </div>
     </div>
   </section>
-  <section class="wrap row" id="company" aria-labelledby="h-company">
-    <h2 id="h-company">Company</h2>
-    <div class="body">
-      <p>ChiefnVentures LLC was formed in 2022. It makes and publishes bytie, now in testing, with an iPhone app on the way. One desk, one guy, a lot of doors: operations, product, marketing and events.</p>
-      <p>For questions about this website or your data, the addresses are under <a href="#contact">Contact</a>.</p>
-    </div>
-  </section>
-  <section class="wrap row" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Contact</h2>
-    <div class="body">
-      <p>Got something to build? Send me what it is and where it is stuck.</p>
-      <dl>
-        <div>
-          <dt>General questions</dt>
-          <dd><a href="mailto:chief@chiefnventures.com">chief@chiefnventures.com</a></dd>
-        </div>
-        <div>
-          <dt>Privacy requests</dt>
-          <dd><a href="mailto:privacy@chiefnventures.com">privacy@chiefnventures.com</a></dd>
-        </div>
-      </dl>
+  <section class="deep" id="contact" aria-labelledby="h-build">
+    <div class="wrap">
+      <h2 id="h-build">Let's Take It Further.</h2>
+      <p class="last">Send us what works and what's stuck.</p>
+      <p class="go"><a class="btn" href="mailto:hello@chiefnventures.com">Email Us</a></p>
     </div>
   </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p>&copy; 2026 ChiefnVentures LLC. <a href="/privacy/">Privacy</a></p>
-    <p>bytie is not made, issued or endorsed by Anthropic, and it does not issue certificates. Claude is a trademark of Anthropic, PBC.</p>
+    <p>&copy; 2026 ChiefnVentures LLC</p>
+    <p><a href="/">Home</a><a href="/small-business/">Services</a><a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 </body>

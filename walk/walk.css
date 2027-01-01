@@ -70,9 +70,9 @@
 [data-z="7"]{--k:1;--bg:#a9dcdf;--ink:#17363a;--link:#7a2c00;--box:#fff;--edge:#17363a;--f:Archivo,sans-serif;--r:10px;--on:#17363a;--onink:#fff}
 /* on a change of stage the words go out, the text colour switches while they are out, and they return once the background has mostly turned. A jump from the menu fades only the background */
 @media(prefers-reduced-motion:no-preference){:root{transition:--bg .35s,--box .35s,--edge .35s,--on .35s}:root.jump{transition:--bg .35s}
-h1,#keys,#snd,#tb,#jt,#ns,footer{transition:opacity .28s .16s}#pad p{transition:opacity .28s .16s}
-.swap :is(h1,#keys,#snd,#tb,#jt,#ns,footer){opacity:0;transition:opacity .16s}.swap #pad p{opacity:0;transition:opacity .16s}}
-*{box-sizing:border-box;min-width:0}
+h1,#keys,#snd,#hb,#tb,#jt,#ns,footer{transition:opacity .28s .16s}#pad p{transition:opacity .28s .16s}
+.swap :is(h1,#keys,#snd,#hb,#tb,#jt,#ns,footer){opacity:0;transition:opacity .16s}.swap #pad p{opacity:0;transition:opacity .16s}}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:var(--t3)/24px var(--f)}
 a{color:var(--link)}
 /* the title strip is a tint of the stage's colour that thins out downward, with the stage showing through. --hh is its height, set in walk.js */
@@ -92,10 +92,13 @@ button{font:700 var(--t3)/20px var(--f);min-height:44px;padding:8px 14px;border:
 #joy{position:fixed;z-index:4;left:-56px;top:-56px;width:112px;height:112px;border-radius:50%;pointer-events:none;background:#10161e59;border:2px solid #ffffffa6;box-shadow:0 0 0 1px #0006}#joy[hidden]{display:none}
 #joy i{position:absolute;inset:28px;border-radius:50%;background:#ffffffd9;border:1px solid #0008}
 button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-@media(max-width:600px){:root{--hh:64px;--t1:calc(22px*var(--k))}header{gap:2px 8px;padding:10px 12px}#snd{padding-inline:8px}}
+@media(max-width:600px){:root{--hh:64px;--t1:calc(22px*var(--k))}header{gap:2px 8px;padding:10px 12px}#snd,#hb{padding-inline:8px}}
+/* room for the title, the terminal, the sound and Hire Me on one line, down to a 360 px phone */
+@media(max-width:950px){header{column-gap:8px}#snd,#hb{padding-inline:8px}#snd span{display:none}#snd::before{content:"\266A\FE0E  "}}
+@media(max-width:412px){:root{--t1:calc(20px*var(--k))}header{column-gap:4px}#snd,#hb{padding-inline:6px}}@media(max-width:374px){:root{--t1:calc(18px*var(--k))}}
 @media(hover:none),(max-width:600px){#pad{display:flex}#keys{display:none}#stage{flex:none;height:calc(52vh + var(--hh))}#c{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}}
 /* a phone held sideways: the scene takes the screen, with the links in one row under it */
-@media(hover:none) and (max-height:500px){:root{--hh:52px}#pad{display:none}#keys{display:block;font-size:calc(14px*var(--k));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#snd{white-space:nowrap;flex:none}header{padding:4px 12px;flex-wrap:nowrap}#stage{min-height:0;height:calc(100vh - 48px);height:calc(100dvh - 48px)}#stage>#c{height:calc(100% - 38px)}#stage #dock{inset:auto 6px 4px}}
+@media(hover:none) and (max-height:500px){:root{--hh:52px}#pad{display:none}h1{flex:none;font-size:calc(22px*var(--k))}#hb{flex:none}#keys{display:block;font-size:calc(14px*var(--k));line-height:18px;text-wrap:balance}#snd{white-space:nowrap;flex:none}header{padding:4px 12px;flex-wrap:nowrap}#stage{min-height:0;height:calc(100vh - 48px);height:calc(100dvh - 48px)}#stage>#c{height:calc(100% - 38px)}#stage #dock{inset:auto 6px 4px}}
 #win{position:absolute;z-index:2;left:50%;top:calc(50% + var(--hh)/2);transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));max-height:calc(100% - 20px - var(--hh));overflow:auto;background:var(--box);color:var(--ink);border:2px solid var(--edge);border-radius:var(--r);box-shadow:6px 6px 0 #0006}
 #win[hidden]{display:none}
 #win h2{margin:0;padding:6px 6px 6px 14px;background:var(--on);color:var(--onink);font-size:var(--t2);line-height:26px;display:flex;justify-content:space-between;align-items:center}
@@ -109,6 +112,8 @@ button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulatio
 #win .sm{font-size:calc(var(--t3)*.85)}
 #win .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.age{flex:1 0 100%}@media(max-width:350px){#win .row>.btn,#hi{padding-inline:6px}}#win a:not(.btn){display:inline-block;padding-block:4px}
 .btn{display:inline-block;font:700 var(--t3)/20px var(--f);min-height:44px;padding:10px 14px;border:2px solid var(--edge);border-radius:var(--r);background:var(--box);color:var(--ink);text-decoration:none}
+/* the one filled button in the title strip, in the stage's own colours */
+#hb{background:var(--ink);border-color:var(--ink);color:var(--bg);white-space:nowrap}@media(hover:hover){#hb:hover{text-decoration:underline}}
 #pc{display:block;margin:0 auto 6px;width:auto;height:auto;max-width:100%;border:4px solid #111}
 /* the glass bar sits over the ground, out of the way */
 #dock{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;inset:auto 12px 12px;display:flex;align-items:center;gap:16px;padding:0 6px;color:#fff;border-radius:16px;background:linear-gradient(#ffffff2e,#ffffff0a 45%),#10161e80;border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff1a,0 4px 18px #0004;-webkit-backdrop-filter:blur(9px) saturate(1.4);backdrop-filter:blur(9px) saturate(1.4)}
@@ -183,7 +188,7 @@ footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 24px}
 footer{padding:8px 16px 10px;gap:0 32px}footer p{gap:0 14px;align-items:center}footer a{padding-block:10px}}
 @media(hover:none) and (orientation:portrait) and (max-height:600px){#stage{min-height:calc(270px + var(--hh))}}
 @media(hover:none) and (max-height:500px){footer{padding-block:2px;flex-wrap:nowrap}footer p{flex-wrap:nowrap}#win:not(.art){width:min(680px,calc(100% - 32px))}#win:not(.art) div{padding:10px 14px}#win:not(.art) p{margin-bottom:6px}}
-@media(max-width:350px){#ds{display:none}:root{--t1:calc(18px*var(--k))}#tb{padding-inline:2px}}
+@media(max-width:356px){:root{--t1:calc(16px*var(--k))}#tb{padding-inline:2px}}@media(max-width:350px){#ds{display:none}}
 /* the terminal keeps one look in every stage */
 #term{width:min(760px,calc(100vw - 16px));height:min(560px,calc(100vh - 16px));height:min(560px,calc(100dvh - 16px));max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;background:#07100b;color:#c9f5d6;border:1px solid #2f6b47;border-radius:10px;box-shadow:0 18px 50px #000a;font:20px/24px VT323,ui-monospace,monospace;overscroll-behavior:none}
 #term[open]{display:flex;flex-direction:column}#term::backdrop{background:#000a}
@@ -194,3 +199,14 @@ footer{padding:8px 16px 10px;gap:0 32px}footer p{gap:0 14px;align-items:center}f
 #tf{flex:none;display:flex;gap:8px;align-items:center;padding:0 14px;border-top:1px solid #1c3d29;color:#7dffae}#tp{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}#ti{flex:1;min-height:48px;font:inherit;color:#fff;background:none;border:0;outline:none;caret-color:#7dffae}
 #term :focus-visible{outline:2px solid #ffb000;outline-offset:-2px}#term #ti:focus-visible{outline:none}
 @media(hover:none){#to button,#to a{display:inline-block;padding-block:10px;min-width:44px}#term{margin:6px auto auto}}
+/* no room for more than a scrap of the stage's one-liner, so it goes */
+@media(hover:none) and (max-width:760px){#ns{display:none}}@media(hover:none) and (max-height:500px) and (max-width:600px){#keys{display:none}}
+/* two buttons in a story keep a gap when they wrap */
+#win p:has(>button+button){display:flex;flex-wrap:wrap;gap:8px}
+#win.art #wb{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* short screens: a painting and Pong may use the full height, and the welcome text fades out where it scrolls under its buttons */
+@media(max-width:356px),(max-height:500px){#win.art{position:fixed;z-index:3;top:50%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
+@media(max-height:500px){#pong{max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px)}}
+@media(hover:none){#win.big .row:last-child::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:14px;pointer-events:none;background:linear-gradient(#0000,var(--box))}}
+/* 320 px: the title and all three buttons on one line. Sound is only its note, struck through while it is off */
+@media(max-width:356px){#stage{height:calc(48vh + var(--hh))}header{padding-inline:8px}:root{--t1:calc(15px*var(--k))}#tb{min-width:40px}#snd{min-width:44px;height:44px;font-size:0;line-height:0;padding:0}#snd::before{content:"\266A\FE0E";font-size:20px;line-height:20px}#snd[aria-pressed=false]{background:linear-gradient(to top right,#0000 calc(50% - 1px),var(--ink) calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px)) center/22px 22px no-repeat var(--box)}#hb{padding-inline:5px}}

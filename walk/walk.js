@@ -334,11 +334,13 @@ const sound=on=>{if(on&&!ac){const A=window.AudioContext||window.webkitAudioCont
   const dl=ac.createDelay(1),fb=ac.createGain();echo=ac.createGain();echo.gain.value=0;fb.gain.value=.5;bus.forEach(b=>b.connect(echo));echo.connect(dl);dl.connect(fb).connect(dl);dl.connect(out);dl.delayTime.value=spd*3;
   nz=ac.createBuffer(1,Math.ceil(ac.sampleRate*.3),ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const o=ac.createBufferSource();o.buffer=ac.createBuffer(1,1,ac.sampleRate);o.connect(out);o.start();setInterval(tick,60)}
- snd=on;if(ac){if(on)wake();else{ac.suspend();quiet?.pause()}}$('snd').textContent='Sound: '+(on?'On':'Off');$('snd').setAttribute('aria-pressed',on)};
+ snd=on;if(ac){if(on)wake();else{ac.suspend();quiet?.pause()}}const w=on?'On':'Off';$('snd').lastChild.data=w;$('snd').setAttribute('aria-label','Sound: '+w);$('snd').setAttribute('aria-pressed',on)};
 for(const n of['touchend','click','keydown'])document.addEventListener(n,wake,true);
 const blip=()=>{if(snd&&ac)[72,76,79,84].forEach((n,i)=>tone(n,ac.currentTime+i*.06,.12,.06,'square'))};
 document.addEventListener('visibilitychange',()=>{if(!ac||!snd)return;if(document.hidden){ac.suspend();quiet?.pause()}else wake()});
 $('snd').onclick=()=>sound(!snd);
+// opens in its own tab, so the walk and its CDs are still here after. The keys go back to the walk
+$('hb').onclick=()=>$('stage').focus({preventScroll:true});
 const say=s=>{msg=s;msgT=150};
 let gal=-1,code='',lit=0;const QZ=Z.findIndex(o=>o.k==='q');
 const save=()=>({v:3,x:P.x,got:[...got],seen:[...seen],f:[...found],b:boss.hp});
@@ -351,7 +353,7 @@ const file=()=>{const o=Z[z],all=got.size===NZ;if(!o)return;$('jt').value=z;$('n
 const SM=matchMedia('(max-width:600px)').matches;
 $('jt').innerHTML=[['About Me',0,HQ],['Ventures',HQ,NZ]].map(([n,a,b])=>`<optgroup label="${n}">${Z.slice(a,b).map((o,i)=>`<option value="${a+i}">${o.n}${o.y&&!SM?', '+o.y:''}</option>`).join('')}</optgroup>`).join('');
 $('jt').onchange=e=>{go(+e.target.value,1);$('stage').focus({preventScroll:true})};
-const open=i=>{gal=-1;hush2();itT=0;$('win').className='';seen.add(i);const o=Z[i];$('wt').textContent=o.n;$('wb').innerHTML=(o.d===o.n?'':`<p class="dt">${i<HQ?'About Me: ':''}${o.d}</p>`)+o.p.map(s=>`<p>${s}</p>`).join('')+(o.l?`<ul>${o.l.map(s=>`<li>${s}</li>`).join('')}</ul>`:'')+(o.a?`<p><a href="${o.a[1]}" target="_blank" rel="noopener">${o.a[0]}</a></p>`:'')+(i===HQ?'<p>I also build AI agents that take the busywork off small businesses.</p><p><a class="btn" href="/small-business/">Work With Me</a></p>':'')+(i===0?'<p><button type="button" id="gu">Sign The Guestbook</button> <button type="button" id="tv">Play Pong</button></p>':'')+(o.k==='q'?`<p><button type="button" id="gs">See All ${ART.length} Pieces</button></p>`:'')+(i===NZ-1?(got.size===NZ?`<p>All ${NZ} CDs. The burner is warm.</p><p><button type="button" id="bk">Open The DJ Booth</button> <button type="button" id="hk">${hack?'Eject The Mix':'Burn The Mix'}</button></p>`:`<p>${got.size} of ${NZ} CDs. Bring them all and the DJ booth opens.</p>`):'');$('win').hidden=false;file();
+const open=i=>{gal=-1;hush2();itT=0;$('win').className='';seen.add(i);const o=Z[i];$('wt').textContent=o.n;$('wb').innerHTML=(o.d===o.n?'':`<p class="dt">${i<HQ?'About Me: ':''}${o.d}</p>`)+o.p.map(s=>`<p>${s}</p>`).join('')+(o.l?`<ul>${o.l.map(s=>`<li>${s}</li>`).join('')}</ul>`:'')+(o.a?`<p><a href="${o.a[1]}" target="_blank" rel="noopener">${o.a[0]}</a></p>`:'')+(i===HQ?'<p>I also build automations that take the busywork off small businesses.</p><p><a class="btn" href="/small-business/">Work With Me</a></p>':'')+(i===0?'<p><button type="button" id="gu">Sign The Guestbook</button> <button type="button" id="tv">Play Pong</button></p>':'')+(o.k==='q'?`<p><button type="button" id="gs">See All ${ART.length} Pieces</button></p>`:'')+(i===NZ-1?(got.size===NZ?`<p>All ${NZ} CDs. The burner is warm.</p><p><button type="button" id="bk">Open The DJ Booth</button> <button type="button" id="hk">${hack?'Eject The Mix':'Burn The Mix'}</button></p>`:`<p>${got.size} of ${NZ} CDs. Bring them all and the DJ booth opens.</p>`):'');$('win').hidden=false;file();
  if($('tv'))$('tv').onclick=pong;
  if($('gu'))$('gu').onclick=()=>{shut();guest()};
  if($('gs'))$('gs').onclick=()=>hang(0);
@@ -365,6 +367,9 @@ const hang=n=>{const N=ART.length;gal=(n+N)%N;const[t,by,part]=ART[gal],[x,y,w,h
  $('pc').setAttribute('aria-label',`${t} by ${by}, as pixel art`);$('pc').style.width=w*($('stage').offsetHeight>=500?3:2)+'px';$('pt').textContent=by+(part?' (detail)':'');
  const c=$('pc').getContext('2d'),d=()=>c.drawImage(show,x,y,w,h,0,0,w,h);show.complete&&show.naturalWidth?d():show.addEventListener('load',d,{once:true});
  $('win').hidden=false;$('wx').focus({preventScroll:true})};
+// touch has no arrow keys: swipe the picture, or tap it for the next one and its left side for the one before
+{let a=null;const w=$('wb');w.addEventListener('pointerdown',e=>{a=gal>=0&&!e.button?[e.clientX,e.clientY]:null});w.addEventListener('pointercancel',()=>{a=null});
+ w.addEventListener('pointerup',e=>{if(!a||gal<0)return;const x=e.clientX-a[0],y=e.clientY-a[1],b=w.getBoundingClientRect();a=null;if(Math.abs(x)>24&&Math.abs(x)>Math.abs(y))hang(gal+(x<0?1:-1));else if(Math.hypot(x,y)<10)hang(gal+(e.clientX<b.left+b.width/3?-1:1))})}
 // the guestbook: a small graffiti maker. A tag is plain data, so it can be stored and redrawn: letters [char, x, y, tilt, size, colour], style, wall, message
 const GF=[['Bubble','Chango',.8],['Block','Bungee',.88],['Marker','Sedgwick Ave Display',.86],['Drip','Lilita One',.94]],GW=['Brick','Concrete','Train'],
  GC=[['#ff4fa3','#ffd21f'],['#35c4ff','#e9fbff'],['#7be04a','#f5ff8a'],['#ff7a1f','#ffe08a'],['#a65cff','#ffb3f0'],['#e8332a','#ff9a7a'],['#ffffff','#b9c2cc'],['#1fc7a6','#c8fff0']];
@@ -476,7 +481,7 @@ const CMD={
  ventures(){Z.forEach(o=>line(['go '+o.n.toLowerCase(),o.n],'  '+o.s))},
  go(a){const q=a.toLowerCase(),i=Z.findIndex(o=>o.n.toLowerCase()===q),j=i<0&&q?Z.findIndex(o=>o.n.toLowerCase().includes(q)):i;if(j<0)return line('No stage by that name. Try ',['ventures'],'.');tm.close();go(j,1)},
  about(){line('ChiefnVentures. One desk, one guy, a lot of doors.');line('Walk through it out there, or look at how it is built in here: ',['cat /chiefnventures-site','the code for this site'],'.')},
- hire(){line('AI agents for small businesses. One does the job, another checks it, and you get the last word.');line({href:'/small-business/',text:'How it works'});line({href:'/small-business/#call',text:'Set up a call'})},
+ hire(){line('Automations for small businesses. One does the job, another checks it, and you get the last word.');line({href:'/small-business/',text:'How it works'});line({href:'/small-business/#call',text:'Set up a call'})},
  contact(){line({href:'mailto:chief@chiefnventures.com',text:'chief@chiefnventures.com'});line({href:'https://x.com/chiefnquach',text:'x.com/chiefnquach'});line({href:'https://github.com/'+GH,text:'github.com/'+GH})},
  whoami(){line('A visitor with good taste in buttons.')},pwd(){line('/'+cwd.join('/'))},date(){line(String(new Date()))},echo(a){line(a)},
  sudo(){line('Nice try.')},
@@ -538,7 +543,7 @@ const spin=()=>{const now=ac?ac.currentTime:0;while(hits.length&&hits[0][0]<=now
 // walking into a stage fades the words out, changes the theme, and fades them back in. The colours fade in walk.css. A jump from the menu changes at once
 let dt=0;const zone=now=>{const n=Math.max(0,Math.min(NZ-1,Math.floor(P.x/ZW)));if(n===z)return;z=n;clearTimeout(dt);
  const b=document.body.classList,e=document.documentElement,set=()=>{e.classList.toggle('jump',!!now);e.dataset.z=Z[z].k;file();b.remove('swap')};
- if(now||calm.matches){set();if(!calm.matches)for(const w of document.querySelectorAll('h1,#keys,#snd,#jt,#ns,footer'))w.animate({opacity:[0,0,1]},500)}
+ if(now||calm.matches){set();if(!calm.matches)for(const w of document.querySelectorAll('h1,#keys,#snd,#hb,#tb,#jt,#ns,footer'))w.animate({opacity:[0,0,1]},500)}
  else{b.add('swap');dt=setTimeout(set,180)}};
 const lim=v=>Math.max(0,Math.min(WW-W,v));
 // the first thing a visitor sees. Walking, jumping or the X closes it
@@ -667,8 +672,9 @@ cv.onclick=e=>{if(e.timeStamp-joy.off<350)return;const f=hit(e);f?f():joy.touch&
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')cv.style.cursor=hit(e)?'pointer':''});
 // on a phone a tall pop up grows up over the title first, then down over the buttons, and never past the top
 const place=()=>{const n=$('win').offsetHeight,s=$('stage').clientHeight,h=top.offsetHeight;if(n)$('win').style.setProperty('--wy',Math.max(8,Math.min(h+(s-h-n)/2,s-8-n))+'px')},rw=new ResizeObserver(place);rw.observe($('win'));rw.observe($('stage'));
-const ro=new ResizeObserver(fit);ro.observe($('stage'));ro.observe(top);fit();if(W<300)P.x=16; // a phone shows less at once, so start beside the shelves
-let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=16.6){step();acc-=16.6}if(bd.open)spin();else{
+// a new size empties the canvas, so it is drawn again before the screen shows it
+const ro=new ResizeObserver(()=>{fit();draw()});ro.observe($('stage'));ro.observe(top);fit();if(W<300)P.x=16; // a phone shows less at once, so start beside the shelves
+let last=0,acc=0;const loop=n=>{acc=Math.min(100,acc+n-last);last=n;while(acc>=16.6){step();acc-=16.6}if(bd.open)spin();else if(!pg.open&&!gd.open&&!tm.open){ // behind a window that dims it the scene can rest
   // draw between the last two steps, so the walk is even on any screen speed
   const n=[cam,P.x,P.y],a=Math.min(1,acc/16.6);[cam,P.x,P.y]=n.map((v,i)=>was[i]+(v-was[i])*a);draw();[cam,P.x,P.y]=n}
  requestAnimationFrame(loop)};

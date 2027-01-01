@@ -1,0 +1,50 @@
+/* The company page: what it adds to ../small-business/style.css */
+.hero .line{background:none;color:#fff}
+.ventures{display:grid;gap:40px 48px;max-width:960px;margin:0 auto}
+/* text sizes, desktop: page title 60, section titles 44, venture names and statement 24, small titles 20, text 17, notes 15 */
+.ventures h2,.proof,#before{text-align:center}
+.ventures h2{margin-bottom:clamp(0px,2vw,24px)}
+#ventures{padding-top:clamp(64px,7.5vw,108px)}
+.venture{display:flex;flex-direction:column;gap:20px;scroll-margin-top:90px}
+.venture+.venture{padding-top:40px;border-top:1px solid var(--line)}
+.venture .pic{order:-1}
+.say h3{font:500 clamp(21px,1.9vw,24px)/1.2 var(--serif);letter-spacing:-.01em}
+.say h3 span{margin-left:10px;font:400 15px/1.2 "Instrument Sans",Arial,sans-serif;letter-spacing:0;color:var(--soft)}
+.say p{color:var(--soft)}
+.say .line{margin:6px 0 10px;font-weight:600;color:var(--ink)}
+.say p:not([class])+p{margin-top:12px}
+.say .go{display:flex;flex-wrap:wrap;gap:0 24px;margin:12px 0 0}
+.say .go a{padding:10px 0}
+.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.proof>div>.see{margin-top:24px}
+#before{padding-top:clamp(64px,7.5vw,108px)}
+#before .ln{max-width:28em;margin:clamp(16px,1.6vw,20px) auto 0;color:var(--soft);text-wrap:balance}
+#before .see{margin-top:clamp(10px,1vw,14px)}
+#before .see a{display:inline-block;padding:10px 0}
+.proof{grid-template-columns:1fr;gap:44px}
+.proof>div>p{max-width:40em;margin:16px auto 0;color:var(--soft);text-wrap:balance}
+.proof .quotes{min-height:0;padding-top:36px;border-top:1px solid #cfd3c5}
+.proof .quotes figure+figure{padding-top:0;border-top:0}
+.proof blockquote{font-size:20px;line-height:1.4;text-wrap:balance}
+.deep .last{font-size:clamp(17px,1.6vw,18px)}
+.hero{padding-bottom:clamp(44px,5vw,68px)}
+.about{text-align:center}
+.say-it{max-width:34em;margin:16px auto 0;font:400 clamp(20px,1.8vw,24px)/1.4 var(--serif);text-wrap:balance}
+.brief{max-width:44em;margin:14px auto 0;font-size:15px;color:var(--soft);text-wrap:balance}
+@media (hover:hover){.hero .line:hover{color:var(--deep)}}
+@media (min-width:901px){
+  .proof .quotes{grid-template-columns:1fr 1fr;gap:48px;align-content:start}
+  .ventures{grid-template-columns:1fr 1fr}
+  .ventures h2,.first{grid-column:1/-1}
+  .first{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .venture+.venture{position:relative;border-top:0}
+  .venture:nth-of-type(even)::before{content:"";position:absolute;top:0;left:0;width:calc(200% + 48px);border-top:1px solid var(--line)}
+  .venture .say{flex:1;display:flex;flex-direction:column}
+  .venture .say>.go:last-child{margin-top:auto;padding-top:12px}
+}
+@media (max-width:360px){.proof .see .btn{width:100%;padding-left:10px;padding-right:10px;font-size:16px;white-space:normal}}
+/* on a slow first visit the lettering loads after the jump and the page gets shorter: leave room for that */
+@media (max-width:900px){#contact{scroll-margin-top:32px}}
+@media (min-width:900px){.foot .wrap{grid-template-columns:1fr auto}}
+@media (max-width:480px){.hero .acts{display:grid;justify-content:center}}
